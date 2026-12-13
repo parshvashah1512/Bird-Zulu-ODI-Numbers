@@ -8,6 +8,9 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 FIRST_YEAR = 1971
 LAST_YEAR = 2026
+PLAYER_ID_ALIASES = {
+    200059: 200595,  # Nithish Kumar Reddy and Nitish Kumar Reddy are the same player.
+}
 TEAM_ABBREVIATIONS = {
     "Afghanistan": "AFG", "Africa XI": "AFR XI", "Asia XI": "ASIA XI",
     "Australia": "AUS", "Bangladesh": "BAN", "Bermuda": "BER",
@@ -33,6 +36,25 @@ BOWLING_TYPE_OVERRIDES = {
     "AG Cremer": "Spin",
     "HMRKB Herath": "Spin",
     "MG Erasmus": "Spin",
+    "M Prasidh Krishna": "Pace",
+    "R Vinay Kumar": "Pace",
+    "Harshit Rana": "Pace",
+    "Gurnoor Brar": "Pace",
+    "Auqib Nabi": "Pace",
+    "Prince Yadav": "Pace",
+    "A Kamboj": "Pace",
+    "Nitish Kumar Reddy": "Pace",
+    "Nithish Kumar Reddy": "Pace",
+    "Yash Thakur": "Pace",
+    "Lalchand Rajput": "Pace",
+    "CV Varun": "Spin",
+    "Harsh Dubey": "Spin",
+    "R Parag": "Spin",
+    "Naman Dhir": "Spin",
+    "GK Bose": "Spin",
+    "B Sai Sudharsan": "Spin",
+    "Gurkeerat Singh": "Spin",
+    "Saba Karim": "Not classified",
 }
 
 st.set_page_config(page_title="Bird & Zulu ODI Numbers", layout="centered")
@@ -69,6 +91,7 @@ def load_data():
     name_map = player_names.drop_duplicates("player_id").set_index("player_id")["player_name"]
 
     batting["player_id"] = pd.to_numeric(batting["batsman"], errors="coerce")
+    batting["player_id"] = batting["player_id"].replace(PLAYER_ID_ALIASES)
     # The scorecard CSV preserves the order of each innings' batting card.
     batting["batting_position"] = batting.groupby(
         ["Match ID", "innings", "team"], sort=False
@@ -89,6 +112,7 @@ def load_data():
     batting["innings_count"] = 1
 
     bowling["player_id"] = pd.to_numeric(bowling["bowler id"], errors="coerce")
+    bowling["player_id"] = bowling["player_id"].replace(PLAYER_ID_ALIASES)
     for col in ["balls", "conceded", "wickets"]:
         bowling[col] = pd.to_numeric(bowling[col], errors="coerce")
     bowling = bowling.dropna(subset=["player_id", "balls", "conceded", "wickets"]).copy()
@@ -121,6 +145,7 @@ def load_data():
     override_types = bowling["player"].map(BOWLING_TYPE_OVERRIDES)
     has_override = override_types.notna()
     bowling.loc[has_override, "bowling_type"] = override_types.loc[has_override]
+    bowling.loc[bowling["player"].eq("Saba Karim"), "bowling_type"] = "Not classified"
     bowling["team"] = bowling["team"].fillna("Unknown")
     bowling["innings_count"] = 1
 
@@ -315,7 +340,7 @@ with opposition_col:
 selected_bowling_type = "All styles"
 if mode == "Bowling":
     selected_bowling_type = st.selectbox(
-        "Bowling style", ["All styles", "Pace", "Spin", "Unknown"],
+        "Bowling style", ["All styles", "Pace", "Spin", "Unknown", "Not classified"],
         help="Classified from the bowler's recorded bowling style.",
         key="bowling_style_filter_v2",
     )
@@ -368,11 +393,15 @@ if mode == "Batting":
         st.stop()
     st.subheader("Batting Leaderboard")
     st.caption(
-        "Players are ranked by runs within each year." if by_year
+        "Years are shown newest first; players are ranked by runs within each year." if by_year
         else "Players are ranked by career runs. Zulu average and strike rate are also shown."
     )
     table = table.loc[(table["Runs"] >= min_runs) & (table["Inns"] >= min_inns)].copy()
-    table = table.sort_values((["year", "Runs"] if by_year else ["Runs"]), ascending=([True, False] if by_year else False), na_position="last")
+    table = table.sort_values(
+        ["year", "Runs"] if by_year else ["Runs"],
+        ascending=[False, False] if by_year else False,
+        na_position="last",
+    )
     if by_year:
         table.insert(0, "Rank", table.groupby("year").cumcount() + 1)
         table = table.rename(columns={"year": "Year"})
@@ -417,11 +446,15 @@ else:
         st.stop()
     st.subheader("Bowling Leaderboard")
     st.caption(
-        "Players are ranked by wickets within each year." if by_year
+        "Years are shown newest first; players are ranked by wickets within each year." if by_year
         else "Players are ranked by career wickets. Bird average, strike rate and economy are also shown."
     )
     table = table.loc[(table["Wickets"] >= min_wickets) & (table["Inns"] >= min_inns) & (table["Balls"] >= min_balls)].copy()
-    table = table.sort_values((["year", "Wickets"] if by_year else ["Wickets"]), ascending=([True, False] if by_year else False), na_position="last")
+    table = table.sort_values(
+        ["year", "Wickets"] if by_year else ["Wickets"],
+        ascending=[False, False] if by_year else False,
+        na_position="last",
+    )
     if by_year:
         table.insert(0, "Rank", table.groupby("year").cumcount() + 1)
         table = table.rename(columns={"year": "Year"})
