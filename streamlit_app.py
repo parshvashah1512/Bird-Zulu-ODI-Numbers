@@ -31,7 +31,10 @@ def load_data():
     match_ids_in_register = int(matches["Match ID"].nunique())
     matches = matches.dropna(subset=["Match Date"]).copy()
     matches["year"] = matches["Match Date"].dt.year.astype(int)
-    matches = matches[["Match ID", "Match Date", "year"]].drop_duplicates("Match ID")
+    matches = matches[[
+        "Match ID", "Match Date", "year", "Team1 Name", "Team2 Name", "Match Venue (Country)",
+        "Match Winner", "Match Result Text",
+    ]].drop_duplicates("Match ID")
 
     player_names = players.dropna(subset=["player_id"]).copy()
     player_names["player_id"] = pd.to_numeric(player_names["player_id"], errors="coerce")
@@ -40,12 +43,20 @@ def load_data():
     name_map = player_names.drop_duplicates("player_id").set_index("player_id")["player_name"]
 
     batting["player_id"] = pd.to_numeric(batting["batsman"], errors="coerce")
+    # The scorecard CSV preserves the order of each innings' batting card.
+    batting["batting_position"] = batting.groupby(
+        ["Match ID", "innings", "team"], sort=False
+    ).cumcount() + 1
     for col in ["runs", "balls"]:
         batting[col] = pd.to_numeric(batting[col], errors="coerce")
     batting["is_out"] = batting["isOut"].astype(str).str.lower().eq("true").astype(int)
     batting = batting.dropna(subset=["player_id", "runs", "balls"]).copy()
     batting["player_id"] = batting["player_id"].astype("int64")
     batting = batting.merge(matches, on="Match ID", how="inner", validate="many_to_one")
+    batting["opposition"] = pd.NA
+    batting.loc[batting["team"].eq(batting["Team1 Name"]), "opposition"] = batting["Team2 Name"]
+    batting.loc[batting["team"].eq(batting["Team2 Name"]), "opposition"] = batting["Team1 Name"]
+    batting["host_country"] = batting["Match Venue (Country)"].fillna("Unknown")
     batting["player"] = batting["player_id"].map(name_map)
     batting["player"] = batting["player"].fillna(batting["player_id"].map(lambda x: f"Player ID {x}"))
     batting["innings_count"] = 1
@@ -56,6 +67,13 @@ def load_data():
     bowling = bowling.dropna(subset=["player_id", "balls", "conceded", "wickets"]).copy()
     bowling["player_id"] = bowling["player_id"].astype("int64")
     bowling = bowling.merge(matches, on="Match ID", how="inner", validate="many_to_one")
+    bowling["opposition"] = bowling["opposition"].fillna(
+        bowling["Team1 Name"].where(bowling["team"].eq(bowling["Team2 Name"]))
+    )
+    bowling["opposition"] = bowling["opposition"].fillna(
+        bowling["Team2 Name"].where(bowling["team"].eq(bowling["Team1 Name"]))
+    )
+    bowling["host_country"] = bowling["Match Venue (Country)"].fillna("Unknown")
     bowling["player"] = bowling["player_id"].map(name_map)
     bowling["player"] = bowling["player"].fillna(bowling["player_id"].map(lambda x: f"Player ID {x}"))
     bowling["team"] = bowling["team"].fillna("Unknown")
@@ -89,8 +107,27 @@ def era_key(years):
     return years
 
 
-def make_batting_table(batting, career_years, target_years):
+def filter_match_rows(rows, teams=None, oppositions=None, host_countries=None, innings=None, positions=None):
+    filtered = rows
+    if teams:
+        filtered = filtered.loc[filtered["team"].isin(teams)]
+    if oppositions:
+        filtered = filtered.loc[filtered["opposition"].isin(oppositions)]
+    if host_countries:
+        filtered = filtered.loc[filtered["host_country"].isin(host_countries)]
+    if innings:
+        filtered = filtered.loc[filtered["innings"].isin(innings)]
+    if positions:
+        filtered = filtered.loc[filtered["batting_position"].isin(positions)]
+    return filtered
+
+
+def make_batting_table(
+    batting, career_years, target_years, teams=None, oppositions=None,
+    host_countries=None, innings=None, positions=None,
+):
     base = batting.loc[batting["year"].between(*career_years)].copy()
+    base = filter_match_rows(base, teams, oppositions, host_countries, innings, positions)
     target = batting.loc[batting["year"].between(*target_years)]
     target_runs = target["runs"].sum()
     target_outs = target["is_out"].sum()
@@ -126,8 +163,12 @@ def make_batting_table(batting, career_years, target_years):
     return out, {"avg": target_avg, "sr": target_sr}
 
 
-def make_bowling_table(bowling, career_years, target_years):
+def make_bowling_table(
+    bowling, career_years, target_years, teams=None, oppositions=None,
+    host_countries=None, innings=None,
+):
     base = bowling.loc[bowling["year"].between(*career_years)].copy()
+    base = filter_match_rows(base, teams, oppositions, host_countries, innings)
     target = bowling.loc[bowling["year"].between(*target_years)]
     target_runs = target["conceded"].sum()
     target_wickets = target["wickets"].sum()
@@ -200,6 +241,28 @@ with st.sidebar:
         help="Choose the years used as the ODI comparison baseline.",
     )
 
+    selected_teams = st.multiselect(
+        "Team", sorted(players_in_mode["team"].dropna().astype(str).unique()),
+        help="Leave empty to include every team.",
+    )
+    selected_oppositions = st.multiselect(
+        "Opposition", sorted(players_in_mode["opposition"].dropna().astype(str).unique()),
+        help="Leave empty to include every opposition.",
+    )
+    selected_host_countries = st.multiselect(
+        "Host Country", sorted(players_in_mode["host_country"].dropna().astype(str).unique()),
+        help="Choose the country where the match was played. Leave empty to include all countries.",
+    )
+    selected_innings_labels = st.multiselect("Innings", ["1st innings", "2nd innings"])
+    selected_innings = [1 if value == "1st innings" else 2 for value in selected_innings_labels]
+
+    selected_positions = []
+    if mode == "Batting":
+        selected_positions = st.multiselect(
+            "Batting Position", list(range(1, 12)),
+            help="Leave empty to include every batting position.",
+        )
+
     if mode == "Batting":
         min_runs = st.number_input("Minimum Runs Scored", min_value=0, value=1000, step=100)
         min_inns = st.number_input("Minimum Innings Batted", min_value=0, value=30, step=5)
@@ -211,16 +274,23 @@ with st.sidebar:
 st.title("Bird & Zulu ODI Numbers")
 
 if mode == "Batting":
-    table, target_stats = make_batting_table(batting, career_years, target_years)
+    table, target_stats = make_batting_table(
+        batting, career_years, target_years,
+        teams=selected_teams,
+        oppositions=selected_oppositions,
+        host_countries=selected_host_countries,
+        innings=selected_innings,
+        positions=selected_positions,
+    )
     if target_stats is None:
         st.warning("There is not enough batting data in the selected comparison era.")
         st.stop()
     st.subheader("Batting Leaderboard")
-    st.caption("Compare batters by raw ODI figures and era-adjusted Zulu average and strike rate.")
+    st.caption("Ranked by runs scored. Zulu average and strike rate are included for comparison.")
     table = table.loc[(table["Runs"] >= min_runs) & (table["Inns"] >= min_inns)].copy()
     if selected_player is not None:
         table = table.loc[table["Player"] == selected_player].copy()
-    table = table.sort_values("Zulu Avg", ascending=False, na_position="last")
+    table = table.sort_values("Runs", ascending=False, na_position="last")
     table.insert(0, "Rank", range(1, len(table) + 1))
     shown = table[["Rank", "Player", "Teams", "Inns", "Runs", "Balls", "Outs", "Average", "Strike Rate", "Zulu Avg", "Zulu SR"]]
     shown = shown.rename(columns={
@@ -246,16 +316,22 @@ if mode == "Batting":
     )
     st.download_button("Download table as CSV", shown.to_csv(index=False).encode("utf-8"), "zulu_numbers_batting.csv", "text/csv")
 else:
-    table, target_stats = make_bowling_table(bowling, career_years, target_years)
+    table, target_stats = make_bowling_table(
+        bowling, career_years, target_years,
+        teams=selected_teams,
+        oppositions=selected_oppositions,
+        host_countries=selected_host_countries,
+        innings=selected_innings,
+    )
     if target_stats is None:
         st.warning("There is not enough bowling data in the selected comparison era.")
         st.stop()
     st.subheader("Bowling Leaderboard")
-    st.caption("Compare bowlers by raw ODI figures and era-adjusted Bird average, strike rate and economy rate.")
+    st.caption("Ranked by wickets taken. Bird average, strike rate and economy are included for comparison.")
     table = table.loc[(table["Wickets"] >= min_wickets) & (table["Inns"] >= min_inns) & (table["Balls"] >= min_balls)].copy()
     if selected_player is not None:
         table = table.loc[table["Player"] == selected_player].copy()
-    table = table.sort_values("Bird Avg", ascending=True, na_position="last")
+    table = table.sort_values("Wickets", ascending=False, na_position="last")
     table.insert(0, "Rank", range(1, len(table) + 1))
     shown = table[["Rank", "Player", "Teams", "Inns", "Wickets", "Balls", "Runs_Conceded", "Average", "Strike Rate", "Economy", "Bird Avg", "Bird SR", "Bird Economy"]]
     shown = shown.rename(columns={
