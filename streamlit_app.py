@@ -9,7 +9,7 @@ DATA = ROOT / "data"
 FIRST_YEAR = 1971
 LAST_YEAR = 2026
 
-st.set_page_config(page_title="Bird & Zulu ODI Numbers", layout="wide")
+st.set_page_config(page_title="Bird & Zulu ODI Numbers", layout="centered")
 
 
 @st.cache_data(show_spinner="Loading ODI scorecards…")
@@ -124,7 +124,7 @@ def filter_match_rows(rows, teams=None, oppositions=None, host_countries=None, i
 
 def make_batting_table(
     batting, career_years, target_years, teams=None, oppositions=None,
-    host_countries=None, innings=None, positions=None,
+    host_countries=None, innings=None, positions=None, by_year=False,
 ):
     base = batting.loc[batting["year"].between(*career_years)].copy()
     base = filter_match_rows(base, teams, oppositions, host_countries, innings, positions)
@@ -150,7 +150,8 @@ def make_batting_table(
     base["runs_for_avg"] = base["runs"] * target_avg / base["base_avg"]
     base["runs_for_sr"] = base["runs"] * target_sr / base["base_sr"]
 
-    out = base.groupby("player_id", as_index=False).agg(
+    group_columns = ["player_id"] + (["year"] if by_year else [])
+    out = base.groupby(group_columns, as_index=False).agg(
         Player=("player", "first"),
         Teams=("team", lambda s: ", ".join(sorted(set(s.dropna().astype(str))))),
         Inns=("innings_count", "sum"), Runs=("runs", "sum"), Balls=("balls", "sum"), Outs=("is_out", "sum"),
@@ -165,7 +166,7 @@ def make_batting_table(
 
 def make_bowling_table(
     bowling, career_years, target_years, teams=None, oppositions=None,
-    host_countries=None, innings=None,
+    host_countries=None, innings=None, by_year=False,
 ):
     base = bowling.loc[bowling["year"].between(*career_years)].copy()
     base = filter_match_rows(base, teams, oppositions, host_countries, innings)
@@ -194,7 +195,8 @@ def make_bowling_table(
     base["runs_for_econ"] = base["conceded"] * target_econ / base["base_econ"]
     base["wickets_for_sr"] = base["wickets"] * base["base_sr"] / target_sr
 
-    out = base.groupby("player_id", as_index=False).agg(
+    group_columns = ["player_id"] + (["year"] if by_year else [])
+    out = base.groupby(group_columns, as_index=False).agg(
         Player=("player", "first"),
         Teams=("team", lambda s: ", ".join(sorted(set(s.dropna().astype(str))))),
         Inns=("innings_count", "sum"), Wickets=("wickets", "sum"), Balls=("balls", "sum"),
@@ -217,61 +219,66 @@ except FileNotFoundError as exc:
     st.error(f"Could not find a required source file: {exc.filename}")
     st.stop()
 
-with st.sidebar:
-    st.title("Filters")
-    mode = st.radio("Performance Analysis", ["Batting", "Bowling"])
-    player_scope = st.radio("Player Scope", ["All Players", "Individual Player"])
-
-    if mode == "Batting":
-        players_in_mode = batting
-    else:
-        players_in_mode = bowling
-
-    selected_player = None
-    if player_scope == "Individual Player":
-        player_options = sorted(players_in_mode["player"].dropna().unique().tolist())
-        selected_player = st.selectbox("Player", player_options)
-
-    career_years = st.slider(
-        "Career Years", FIRST_YEAR, LAST_YEAR, (FIRST_YEAR, LAST_YEAR),
-        help="Choose the years to include in the player's career figures.",
-    )
-    target_years = st.slider(
-        "Comparison Era", FIRST_YEAR, LAST_YEAR, (2016, LAST_YEAR),
-        help="Choose the years used as the ODI comparison baseline.",
-    )
-
-    selected_teams = st.multiselect(
-        "Team", sorted(players_in_mode["team"].dropna().astype(str).unique()),
-        help="Leave empty to include every team.",
-    )
-    selected_oppositions = st.multiselect(
-        "Opposition", sorted(players_in_mode["opposition"].dropna().astype(str).unique()),
-        help="Leave empty to include every opposition.",
-    )
-    selected_host_countries = st.multiselect(
-        "Host Country", sorted(players_in_mode["host_country"].dropna().astype(str).unique()),
-        help="Choose the country where the match was played. Leave empty to include all countries.",
-    )
-    selected_innings_labels = st.multiselect("Innings", ["1st innings", "2nd innings"])
-    selected_innings = [1 if value == "1st innings" else 2 for value in selected_innings_labels]
-
-    selected_positions = []
-    if mode == "Batting":
-        selected_positions = st.multiselect(
-            "Batting Position", list(range(1, 12)),
-            help="Leave empty to include every batting position.",
-        )
-
-    if mode == "Batting":
-        min_runs = st.number_input("Minimum Runs Scored", min_value=0, value=1000, step=100)
-        min_inns = st.number_input("Minimum Innings Batted", min_value=0, value=30, step=5)
-    else:
-        min_wickets = st.number_input("Minimum Wickets Taken", min_value=0, value=50, step=5)
-        min_inns = st.number_input("Minimum Bowling Innings", min_value=0, value=30, step=5)
-        min_balls = st.number_input("Minimum Balls Bowled", min_value=0, value=600, step=60)
-
 st.title("Bird & Zulu ODI Numbers")
+mode = st.selectbox("Batting or Bowling", ["Batting", "Bowling"])
+career_years = st.slider(
+    "Select years", FIRST_YEAR, LAST_YEAR, (FIRST_YEAR, LAST_YEAR),
+    help="Choose the years included in the player figures.",
+)
+if mode == "Batting":
+    players_in_mode = batting
+else:
+    players_in_mode = bowling
+
+view = st.selectbox("Overall or By Year", ["Overall", "By Year"])
+by_year = view == "By Year"
+target_years = st.slider(
+    "Comparison era", FIRST_YEAR, LAST_YEAR, (2016, LAST_YEAR),
+    help="Choose the years used as the ODI comparison baseline.",
+)
+selected_teams = st.multiselect(
+    "Team", sorted(players_in_mode["team"].dropna().astype(str).unique()),
+    help="Leave empty to include every team.",
+)
+selected_oppositions = st.multiselect(
+    "Opposition", sorted(players_in_mode["opposition"].dropna().astype(str).unique()),
+    help="Leave empty to include every opposition.",
+)
+selected_host_countries = st.multiselect(
+    "Host country", sorted(players_in_mode["host_country"].dropna().astype(str).unique()),
+    help="Leave empty to include every host country.",
+)
+selected_innings_labels = st.multiselect("Innings", ["1st innings", "2nd innings"])
+selected_innings = [1 if value == "1st innings" else 2 for value in selected_innings_labels]
+selected_positions = []
+if mode == "Batting":
+    selected_positions = st.multiselect(
+        "Batting position", list(range(1, 12)),
+        help="Positions are inferred from the batting-card order. Leave empty to include all positions.",
+    )
+
+if mode == "Batting":
+    min_runs = st.number_input(
+        "Minimum runs scored", min_value=0, value=250 if by_year else 1000,
+        step=50 if by_year else 100, key=f"min_runs_{view}",
+    )
+    min_inns = st.number_input(
+        "Minimum innings batted", min_value=0, value=10 if by_year else 30,
+        step=1 if by_year else 5, key=f"min_batting_inns_{view}",
+    )
+else:
+    min_wickets = st.number_input(
+        "Minimum wickets taken", min_value=0, value=15 if by_year else 50,
+        step=1 if by_year else 5, key=f"min_wickets_{view}",
+    )
+    min_inns = st.number_input(
+        "Minimum bowling innings", min_value=0, value=10 if by_year else 30,
+        step=1 if by_year else 5, key=f"min_bowling_inns_{view}",
+    )
+    min_balls = st.number_input(
+        "Minimum balls bowled", min_value=0, value=120 if by_year else 600,
+        step=12 if by_year else 60, key=f"min_bowling_balls_{view}",
+    )
 
 if mode == "Batting":
     table, target_stats = make_batting_table(
@@ -281,18 +288,25 @@ if mode == "Batting":
         host_countries=selected_host_countries,
         innings=selected_innings,
         positions=selected_positions,
+        by_year=by_year,
     )
     if target_stats is None:
         st.warning("There is not enough batting data in the selected comparison era.")
         st.stop()
     st.subheader("Batting Leaderboard")
-    st.caption("Ranked by runs scored. Zulu average and strike rate are included for comparison.")
+    st.caption(
+        "Ranked by runs scored within each year." if by_year
+        else "Ranked by career runs scored. Zulu average and strike rate are included for comparison."
+    )
     table = table.loc[(table["Runs"] >= min_runs) & (table["Inns"] >= min_inns)].copy()
-    if selected_player is not None:
-        table = table.loc[table["Player"] == selected_player].copy()
-    table = table.sort_values("Runs", ascending=False, na_position="last")
-    table.insert(0, "Rank", range(1, len(table) + 1))
-    shown = table[["Rank", "Player", "Teams", "Inns", "Runs", "Balls", "Outs", "Average", "Strike Rate", "Zulu Avg", "Zulu SR"]]
+    table = table.sort_values((["year", "Runs"] if by_year else ["Runs"]), ascending=([True, False] if by_year else False), na_position="last")
+    if by_year:
+        table.insert(0, "Rank", table.groupby("year").cumcount() + 1)
+        table = table.rename(columns={"year": "Year"})
+        shown = table[["Rank", "Year", "Player", "Teams", "Inns", "Runs", "Balls", "Outs", "Average", "Strike Rate", "Zulu Avg", "Zulu SR"]]
+    else:
+        table.insert(0, "Rank", range(1, len(table) + 1))
+        shown = table[["Rank", "Player", "Teams", "Inns", "Runs", "Balls", "Outs", "Average", "Strike Rate", "Zulu Avg", "Zulu SR"]]
     shown = shown.rename(columns={
         "Inns": "Innings", "Balls": "Balls faced", "Outs": "Dismissals",
         "Average": "Batting average", "Strike Rate": "Batting strike rate",
@@ -304,6 +318,7 @@ if mode == "Batting":
         use_container_width=True,
         column_config={
             "Rank": st.column_config.NumberColumn("Rank", format="%d"),
+            "Year": st.column_config.NumberColumn("Year", format="%d"),
             "Innings": st.column_config.NumberColumn("Innings", format="%d"),
             "Runs": st.column_config.NumberColumn("Runs Scored", format="%d"),
             "Balls faced": st.column_config.NumberColumn("Balls Faced", format="%d"),
@@ -322,18 +337,25 @@ else:
         oppositions=selected_oppositions,
         host_countries=selected_host_countries,
         innings=selected_innings,
+        by_year=by_year,
     )
     if target_stats is None:
         st.warning("There is not enough bowling data in the selected comparison era.")
         st.stop()
     st.subheader("Bowling Leaderboard")
-    st.caption("Ranked by wickets taken. Bird average, strike rate and economy are included for comparison.")
+    st.caption(
+        "Ranked by wickets taken within each year." if by_year
+        else "Ranked by career wickets taken. Bird average, strike rate and economy are included for comparison."
+    )
     table = table.loc[(table["Wickets"] >= min_wickets) & (table["Inns"] >= min_inns) & (table["Balls"] >= min_balls)].copy()
-    if selected_player is not None:
-        table = table.loc[table["Player"] == selected_player].copy()
-    table = table.sort_values("Wickets", ascending=False, na_position="last")
-    table.insert(0, "Rank", range(1, len(table) + 1))
-    shown = table[["Rank", "Player", "Teams", "Inns", "Wickets", "Balls", "Runs_Conceded", "Average", "Strike Rate", "Economy", "Bird Avg", "Bird SR", "Bird Economy"]]
+    table = table.sort_values((["year", "Wickets"] if by_year else ["Wickets"]), ascending=([True, False] if by_year else False), na_position="last")
+    if by_year:
+        table.insert(0, "Rank", table.groupby("year").cumcount() + 1)
+        table = table.rename(columns={"year": "Year"})
+        shown = table[["Rank", "Year", "Player", "Teams", "Inns", "Wickets", "Balls", "Runs_Conceded", "Average", "Strike Rate", "Economy", "Bird Avg", "Bird SR", "Bird Economy"]]
+    else:
+        table.insert(0, "Rank", range(1, len(table) + 1))
+        shown = table[["Rank", "Player", "Teams", "Inns", "Wickets", "Balls", "Runs_Conceded", "Average", "Strike Rate", "Economy", "Bird Avg", "Bird SR", "Bird Economy"]]
     shown = shown.rename(columns={
         "Inns": "Innings", "Balls": "Balls bowled", "Runs_Conceded": "Runs conceded",
         "Average": "Bowling average", "Strike Rate": "Bowling strike rate",
@@ -346,6 +368,7 @@ else:
         use_container_width=True,
         column_config={
             "Rank": st.column_config.NumberColumn("Rank", format="%d"),
+            "Year": st.column_config.NumberColumn("Year", format="%d"),
             "Innings": st.column_config.NumberColumn("Innings", format="%d"),
             "Wickets": st.column_config.NumberColumn("Wickets", format="%d"),
             "Balls bowled": st.column_config.NumberColumn("Balls Bowled", format="%d"),
