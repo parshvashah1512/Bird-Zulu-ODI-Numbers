@@ -55,7 +55,319 @@ BOWLING_TYPE_OVERRIDES = {
     "B Sai Sudharsan": "Spin",
     "Gurkeerat Singh": "Spin",
     "Saba Karim": "Unclassified",
+    # Exact scorecard names for a few players whose source names differ from
+    # the abbreviated forms used in the manual classification lists.
+    "Mohammad Nawaz (3)": "Spin",
+    "MS Tshabalala": "Spin",
+    "Jai Moondra": "Pace",
+    "A Senaratne": "Spin",
+    "Jack Brassell": "Pace",
+    "Ziaur Rahman (Afghanistan, 2019 to 2026)": "Pace",
+    "Roshan Mahanama": "Pace",
+    "Arvind Kandappah": "Pace",
+    "Asif Iqbal (1)": "Pace",
 }
+ADDITIONAL_PACE_BOWLERS = frozenset("""
+K Klein
+JT Brassell
+JA Morkel
+DT Johnston
+CBRLS Kumara
+Nahid Rana
+AAP Atkinson
+J Theron
+Hassnain Shah
+Zahid Shirzad
+CAK Rajitha
+KTGD Prasad
+XC Bartlett
+NG Smith
+PWA Mulder
+DAS Gunaratne
+DNT Zoysa
+MD Shanaka
+C Bosch
+Khuzaima Tanveer
+NK Yadav
+Kepler Wessels
+Shubham Ranjane
+SC van Schalkwyk
+UWMBCA Welegedara
+JJ Davidson
+AD Mascarenhas
+ZGF Foulkes
+M Heingo
+E Malinga
+HN Ya France
+R Ugarkar
+RAP Nissanka
+C Cassell
+J Moondra
+Shah Faisal
+S Baker
+MKDI Amerasinghe
+PLS Gamage
+J Edwards
+KT Maphaka
+OEG Baartman
+Muhammad Rohid
+PM Liyanagamage
+NT Nyamhuri
+VO Lawes
+Bilal Sami
+Muhammad Arfan
+Akif Javed
+AM Guruge
+JF Kloppenburg
+L McCarthy
+NB Mahwire
+KDC Clarke
+J Miyaji
+Mike Rindel
+LJ Robertson
+M Beardman
+WF Stelling
+SMA Priyanjan
+Zahid Ali
+Newman Nyamhuri
+AO Suji
+JC Balt
+LR Morris
+Byron McDonough
+RJ Kirtley
+Bilal Hassun
+H Dhami
+E Bosch
+J Drysdale
+Liam McCarthy
+N Mokoena
+Jack Nel
+Mehmood Quaraishy
+LHD Dilhara
+Scott Cameron
+Ansal Nazar
+E Masuku
+E Masuku (Ernest Masuku)
+Ernest Masuku
+Naveed Zadran
+U Bhagwan
+Irfan Khan
+R Dhakal
+SW Currie
+TL Fernando
+JA Turner
+Aakash Chand
+HP Rinke
+KADM Fernando
+MKGCP Lakshitha
+AD Nath
+L Scott
+AS Hundal
+HT Crocombe
+SK Springer
+MJ Owen
+Razaullah
+Muzahir Raza
+W Sutherland
+CJ Dala
+IJL Trott
+Lalit Bhandari
+Tushar Imran
+Mthokozisi Shezi
+Jamie Smith
+Zainullah Ihsan
+JL Louw
+Jock Edwards
+Rashid Khan (Nepal)
+MG Kariata
+Shadley van Schalkwyk
+J Blades
+HE van der Dussen
+Shahnawaz Dhani
+Richard Reid
+KHRK Fernando
+Gyanendra Malla
+Sameer Zia
+R Chopra
+Jonathan Smit
+Jasdeep Singh
+CA Reid
+Ziaur Rahman
+R Appidi
+BD McDonough
+T Mayes
+W Smith
+PD Blignaut
+J Neill
+C Wickramasinghe
+M Shiraz
+Bruce Edgar
+Desmond Haynes
+Richard Austin
+Jeff Crowe
+Geoff Marsh
+Carlisle Best
+KG Perera
+Glenn Trimble
+M Mpongwana
+T van Vuuren
+Aqif Farooq
+G Richardson
+J Webb
+Noorullah Ayobi
+Waldo Smith
+Arjun Kumal
+Waseem Muhammad
+O Jones
+H Kaushik
+Omid Shafi Rahman
+Codi Yusuf
+RMMP Rathnayake
+S Sajeev
+Bashir Ahmad
+Edson Silva
+CKB Kulasekara
+Tony Ura
+Dennico Hollis
+Johnson Charles
+Azeem Pitcher
+Mohammad Mithun
+KC Karan
+Max Heingo
+Jordan Neill
+Tinotenda Maposa
+Asif Iqbal
+Shamsur Rahman
+FRMD Gunatilleke
+Chris Foggo
+Craig Cumming
+JPR Lamsam
+RL Hayes
+Craig Spearman
+Kennedy Otieno
+FDM Karunaratne
+MJ Fourie
+WCA Ganegama
+Don Pringle
+John Jameson
+""".splitlines())
+ADDITIONAL_SPIN_BOWLERS = frozenset("""
+Harmeet Singh
+S Shrivastava
+AM Ghazanfar
+BMAJ Mendis
+HMCM Bandara
+PADLR Sandakan
+RM Haq
+JR Lennox
+KIC Asalanka
+Nangeyalia Khan
+Mohammad Nawaz
+ZB Lion-Cachet
+WK McCallan
+MDK Perera
+Manjural Islam Rana
+Sheel Patel
+RDM Leverock
+SS Kang
+C Connolly
+WD Balaji Rao
+Dhruv Parashar
+Sukhjinder Singh
+MA Aponso
+G Hoey
+JG Bethell
+TAM Siriwardana
+M Levitt
+Muhammad Shahdad
+MD Gunathilaka
+Gavin Hoey
+S Colombage
+Haider Ali
+PHKD Mendis
+GSNFG Jayasuriya
+B Siddharth
+K Sonavale
+Meet Bhavsar
+CT Mutombodzi
+John Kariko
+N Peter
+P Subrayen
+HDPK Dharmasena
+Graeme Beard
+Nicholas Kirton
+IS Sohi
+Abhishesh Gautam
+AR Bisht
+AJ Burger
+M Musinguzi
+Adeeb Usmani
+Abhishek Gautam
+Nqabayomzi Peter
+HDRL Thirimanne
+Maaz Sadaqat
+PC de Silva
+Chris Cowdrey
+SHT Kandamby
+MADI Hemantha
+Mohammed Qasim
+Donovan Ferreira
+T Short
+Muhammad Mohsin (UAE)
+Muhammad Mohsin
+Mohammad Mohsin (USA)
+Mohammad Mohsin
+Hassan Khan
+Shivam Sharma
+J Ramanandi
+DT Doram
+WP Myburgh
+AS Hansra
+Bilal Tahir
+U Suri
+Saqib Ali
+Stephen Fleming
+OJ Peake
+MNM Aslam
+Scott van Breda
+Rashid Zia
+PM Pushpakumara
+Surya Tamang
+David Hookes
+KMC Bandara
+Monank Patel
+Usman Ghani
+YS Samra
+SL Verma
+AT Nidamanuru
+Zuhaib Zubair
+NGRP Jayasuriya
+PHT Kaushal
+Steve Smith
+Raqibul Hasan
+DR Mousley
+Simon Atai
+Zikria Islam
+Rahmanullah Gurbaz
+AWJ Auguste
+Utkarsh Srivastava
+LN Rajbanshi
+G Bajwa
+Musa Ahmed
+LN Saishiv
+T Mufudza
+S Malla
+Al Islam
+Sediqullah Atal
+P Rathnayake
+Tom Banton
+Yodhin Punja
+Harishankar Shah
+A Shamshudeen
+Tamim Iqbal
+KNA Bandara
+WS Jayantha
+""".splitlines())
 
 st.set_page_config(page_title="Bird & Zulu ODI Numbers", layout="centered")
 
@@ -145,6 +457,8 @@ def load_data():
     override_types = bowling["player"].map(BOWLING_TYPE_OVERRIDES)
     has_override = override_types.notna()
     bowling.loc[has_override, "bowling_type"] = override_types.loc[has_override]
+    bowling.loc[bowling["player"].isin(ADDITIONAL_PACE_BOWLERS), "bowling_type"] = "Pace"
+    bowling.loc[bowling["player"].isin(ADDITIONAL_SPIN_BOWLERS), "bowling_type"] = "Spin"
     bowling.loc[bowling["player"].eq("Saba Karim"), "bowling_type"] = "Unclassified"
     bowling["team"] = bowling["team"].fillna("Unknown")
     bowling["innings_count"] = 1
@@ -340,7 +654,7 @@ with opposition_col:
 selected_bowling_type = "All Styles"
 if mode == "Bowling":
     selected_bowling_type = st.selectbox(
-        "Bowling Style", ["All Styles", "Pace", "Spin", "Unknown", "Unclassified"],
+        "Bowling Style", ["All Styles", "Pace", "Spin", "Unclassified"],
         help="Classified from the bowler's recorded bowling style.",
         key="bowling_style_filter_v2",
     )
