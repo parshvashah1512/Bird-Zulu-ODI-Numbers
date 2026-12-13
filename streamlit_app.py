@@ -9,29 +9,21 @@ DATA = ROOT / "data"
 FIRST_YEAR = 1971
 LAST_YEAR = 2026
 
-st.set_page_config(page_title="Bird & Zulu ODI Numbers", page_icon="🏏", layout="wide")
+st.set_page_config(page_title="Bird & Zulu ODI Numbers", page_icon="🏏", layout="centered")
 st.markdown(
     """
     <style>
-    .stApp { background: #f5f7f8; color: #12212b; }
-    [data-testid="stHeader"] { background: rgba(245,247,248,.92); }
-    [data-testid="stSidebar"] { background: #eef2f3; border-right: 1px solid #dce4e7; }
-    .block-container { padding-top: 1.2rem; padding-bottom: 2.5rem; max-width: 1500px; }
-    .hero {
-        background: linear-gradient(115deg, #102d3a 0%, #194b50 65%, #23745f 100%);
-        border-radius: 18px; padding: 1.45rem 1.7rem; margin: 0 0 1.2rem 0;
-        color: #f6fbfa; box-shadow: 0 8px 24px rgba(16,45,58,.14);
-    }
-    .hero-eyebrow { color: #a9d9c8; font-size: .72rem; font-weight: 700; letter-spacing: .14em; }
-    .hero-title { font-size: 2rem; line-height: 1.15; font-weight: 750; margin: .25rem 0 .45rem; }
-    .hero-copy { color: #d2e3e1; font-size: .98rem; margin: 0; }
-    [data-testid="stMetric"] {
-        background: #fff; border: 1px solid #e0e7e9; padding: .85rem 1rem;
-        border-radius: 14px; box-shadow: 0 2px 8px rgba(15,43,52,.04);
-    }
-    [data-testid="stMetricLabel"] { color: #63757e; }
-    h2, h3 { color: #183641; }
-    div[data-testid="stDataFrame"] { border: 1px solid #e0e7e9; border-radius: 12px; overflow: hidden; }
+    .stApp { background: #ffffff; color: #262730; }
+    [data-testid="stHeader"] { background: rgba(255,255,255,.96); }
+    [data-testid="stSidebar"] { display: none; }
+    .block-container { padding-top: 3.4rem; padding-bottom: 2rem; max-width: 760px; }
+    h1 { font-size: 2.35rem !important; font-weight: 700 !important; letter-spacing: -.035em; margin-bottom: 1.2rem !important; }
+    h2, h3 { color: #262730; }
+    [data-testid="stSlider"] [data-baseweb="slider"] [role="slider"] { background-color: #c13b50; border-color: #c13b50; }
+    [data-testid="stSlider"] [data-baseweb="slider"] div[data-testid="stTickBar"] { background: #c13b50; }
+    div[data-testid="stDataFrame"] { border: 0; }
+    div[data-testid="stDataFrame"] [data-testid="stTable"] { border: 0; }
+    .stDownloadButton button { border-radius: 4px; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -207,42 +199,33 @@ except FileNotFoundError as exc:
     st.error(f"Could not find a required source file: {exc.filename}")
     st.stop()
 
-st.sidebar.markdown("### Explore the model")
-mode = st.sidebar.radio("Discipline", ["Batting · Zulu Numbers", "Bowling · Bird Numbers"])
-st.markdown(
-    """
-    <section class="hero">
-      <div class="hero-eyebrow">ONE-DAY INTERNATIONALS · ERA-ADJUSTED PERFORMANCE</div>
-      <div class="hero-title">Bird &amp; Zulu ODI Numbers</div>
-      <p class="hero-copy">Compare batting and bowling careers across ODI eras with transparent, adjustable baselines.</p>
-    </section>
-    """,
-    unsafe_allow_html=True,
-)
-summary = st.columns(4)
-summary[0].metric("Registered ODIs", f"{audit['match_ids_in_register']:,}")
-summary[1].metric("Matches with player cards", f"{audit['matches_with_player_cards']:,}")
-summary[2].metric("Batting innings rows", f"{audit['usable_batting_rows']:,}")
-summary[3].metric("Bowling innings rows", f"{audit['usable_bowling_rows']:,}")
-
-career_years = st.sidebar.slider(
-    "Career years included", FIRST_YEAR, LAST_YEAR, (FIRST_YEAR, LAST_YEAR),
+st.title("Bird & Zulu ODI Numbers")
+mode = st.selectbox("Batting or Bowling:", ["Batting · Zulu Numbers", "Bowling · Bird Numbers"])
+career_years = st.slider(
+    "Select career years:", FIRST_YEAR, LAST_YEAR, (FIRST_YEAR, LAST_YEAR),
     help="Select which years of each player's career enter the displayed career figures.",
 )
-target_years = st.sidebar.slider(
-    "Target era baseline", FIRST_YEAR, LAST_YEAR, (2016, LAST_YEAR),
+players_in_mode = batting if mode.startswith("Batting") else bowling
+player_options = ["Everyone"] + sorted(players_in_mode["player"].dropna().unique().tolist())
+selected_player = st.selectbox("Individual player or Everyone:", player_options, index=0)
+if mode.startswith("Batting"):
+    max_player_runs = int(batting.groupby("player_id")["runs"].sum().max())
+    min_runs = st.slider("Select minimum runs:", 0, max(1000, max_player_runs), 1000, step=100)
+else:
+    max_player_wickets = int(bowling.groupby("player_id")["wickets"].sum().max())
+    min_wickets = st.slider("Select minimum wickets:", 0, max(50, max_player_wickets), 50, step=5)
+
+target_years = st.slider(
+    "Select era adjustment baseline:", FIRST_YEAR, LAST_YEAR, (2016, LAST_YEAR),
     help="The pooled ODI baseline used to translate each career block.",
 )
-block_choice = st.sidebar.selectbox(
+block_choice = st.selectbox(
     "Origin-era baseline grouping", ["5-year blocks", "10-year blocks", "Individual years"], index=0,
     help="Calendar blocks group the years used for the era baseline. A 2005–09 block does not mean a player began in 2005.",
 )
 block_size = {"5-year blocks": 5, "10-year blocks": 10, "Individual years": 1}[block_choice]
 
-st.caption(
-    f"Scorecards currently span {batting['Match Date'].min().date()} to {batting['Match Date'].max().date()}. "
-    "Optional boundary and dot-ball splits are incomplete for older scorecards; full historical delivery, line, length, and pace data are not available."
-)
+st.caption(f"ODI scorecard coverage: {batting['Match Date'].min().date()} to {batting['Match Date'].max().date()}.")
 
 if mode.startswith("Batting"):
     table, target_stats = make_batting_table(batting, career_years, target_years, block_size)
@@ -251,14 +234,12 @@ if mode.startswith("Batting"):
         st.stop()
     st.subheader("Batting leaderboard")
     st.caption("Zulu average and strike rate translate each innings to the selected target-era baseline.")
-    c1, c2 = st.columns(2)
-    c1.metric(f"Target-era batting average · {target_years[0]}–{target_years[1]}", f"{target_stats['avg']:.2f}")
-    c2.metric(f"Target-era batting strike rate · {target_years[0]}–{target_years[1]}", f"{target_stats['sr']:.2f}")
     metric = st.selectbox("Rank by", ["Zulu Avg", "Zulu SR", "Runs", "Average", "Strike Rate"], index=0)
-    min_runs = st.number_input("Minimum runs", min_value=0, value=1000, step=100)
     min_inns = st.number_input("Minimum innings", min_value=0, value=30, step=5)
     batter_search = st.text_input("Find a batter", placeholder="Type a player name")
     table = table.loc[(table["Runs"] >= min_runs) & (table["Inns"] >= min_inns)].copy()
+    if selected_player != "Everyone":
+        table = table.loc[table["Player"] == selected_player].copy()
     if batter_search.strip():
         table = table.loc[table["Player"].str.contains(batter_search.strip(), case=False, na=False)].copy()
     table = table.sort_values(metric, ascending=False, na_position="last")
@@ -279,14 +260,6 @@ if mode.startswith("Batting"):
         },
     )
     st.download_button("Download rankings as CSV", shown.to_csv(index=False).encode("utf-8"), "zulu_numbers_batting.csv", "text/csv")
-    if not table.empty:
-        if metric in ["Zulu SR", "Strike Rate"]:
-            chart = table.head(15).set_index("Player")[["Strike Rate", "Zulu SR"]]
-            st.subheader("Raw strike rate vs Zulu strike rate · top 15")
-        else:
-            chart = table.head(15).set_index("Player")[["Average", "Zulu Avg"]]
-            st.subheader("Raw average vs Zulu average · top 15")
-        st.bar_chart(chart)
 else:
     table, target_stats = make_bowling_table(bowling, career_years, target_years, block_size)
     if target_stats is None:
@@ -294,15 +267,13 @@ else:
         st.stop()
     st.subheader("Bowling leaderboard")
     st.caption("Bird average, strike rate, and economy translate each spell to the selected target-era baseline.")
-    c1, c2, c3 = st.columns(3)
-    c1.metric(f"Target-era bowling average · {target_years[0]}–{target_years[1]}", f"{target_stats['avg']:.2f}")
-    c2.metric(f"Target-era bowling strike rate · {target_years[0]}–{target_years[1]}", f"{target_stats['sr']:.2f}")
-    c3.metric(f"Target-era economy · {target_years[0]}–{target_years[1]}", f"{target_stats['econ']:.2f}")
     metric = st.selectbox("Rank by", ["Bird Avg", "Bird SR", "Bird Economy", "Wickets", "Average", "Strike Rate", "Economy"], index=0)
-    min_wickets = st.number_input("Minimum wickets", min_value=0, value=50, step=10)
+    min_inns = st.number_input("Minimum innings", min_value=0, value=30, step=5)
     min_balls = st.number_input("Minimum balls bowled", min_value=0, value=600, step=60)
     bowler_search = st.text_input("Find a bowler", placeholder="Type a player name")
-    table = table.loc[(table["Wickets"] >= min_wickets) & (table["Balls"] >= min_balls)].copy()
+    table = table.loc[(table["Wickets"] >= min_wickets) & (table["Inns"] >= min_inns) & (table["Balls"] >= min_balls)].copy()
+    if selected_player != "Everyone":
+        table = table.loc[table["Player"] == selected_player].copy()
     if bowler_search.strip():
         table = table.loc[table["Player"].str.contains(bowler_search.strip(), case=False, na=False)].copy()
     table = table.sort_values(metric, ascending=metric in ["Bird Avg", "Bird SR", "Bird Economy", "Average", "Strike Rate", "Economy"], na_position="last")
@@ -324,17 +295,6 @@ else:
         },
     )
     st.download_button("Download rankings as CSV", shown.to_csv(index=False).encode("utf-8"), "bird_numbers_bowling.csv", "text/csv")
-    if not table.empty:
-        if metric == "Bird SR":
-            chart = table.head(15).set_index("Player")[["Strike Rate", "Bird SR"]]
-            st.subheader("Raw strike rate vs Bird strike rate · top 15")
-        elif metric == "Bird Economy":
-            chart = table.head(15).set_index("Player")[["Economy", "Bird Economy"]]
-            st.subheader("Raw economy vs Bird economy · top 15")
-        else:
-            chart = table.head(15).set_index("Player")[["Average", "Bird Avg"]]
-            st.subheader("Raw average vs Bird average · top 15")
-        st.bar_chart(chart)
 
 with st.expander("How the adjustment works"):
     st.markdown(
