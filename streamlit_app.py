@@ -46,7 +46,7 @@ def load_data():
     matches = matches.dropna(subset=["Match Date"]).copy()
     matches["year"] = matches["Match Date"].dt.year.astype(int)
     matches = matches[[
-        "Match ID", "Match Date", "year", "Team1 Name", "Team2 Name", "Match Venue (Country)",
+        "Match ID", "Match Date", "year", "Team1 Name", "Team2 Name",
         "Match Winner", "Match Result Text",
     ]].drop_duplicates("Match ID")
 
@@ -72,7 +72,6 @@ def load_data():
     batting.loc[batting["team"].eq(batting["Team2 Name"]), "opposition"] = batting["Team1 Name"]
     batting["team"] = batting["team"].replace(TEAM_ABBREVIATIONS)
     batting["opposition"] = batting["opposition"].replace(TEAM_ABBREVIATIONS)
-    batting["host_country"] = batting["Match Venue (Country)"].replace(r"^\s*$", pd.NA, regex=True).fillna("Unknown")
     batting["player"] = batting["player_id"].map(name_map)
     batting["player"] = batting["player"].fillna(batting["player_id"].map(lambda x: f"Player ID {x}"))
     batting["innings_count"] = 1
@@ -92,7 +91,6 @@ def load_data():
     )
     bowling["team"] = bowling["team"].replace(TEAM_ABBREVIATIONS)
     bowling["opposition"] = bowling["opposition"].replace(TEAM_ABBREVIATIONS)
-    bowling["host_country"] = bowling["Match Venue (Country)"].replace(r"^\s*$", pd.NA, regex=True).fillna("Unknown")
     bowling["player"] = bowling["player_id"].map(name_map)
     bowling["player"] = bowling["player"].fillna(bowling["player_id"].map(lambda x: f"Player ID {x}"))
     bowling["bowling_style"] = bowling["player_id"].map(
@@ -140,7 +138,7 @@ def era_key(years):
 
 
 def filter_match_rows(
-    rows, teams=None, oppositions=None, host_countries=None, innings=None,
+    rows, teams=None, oppositions=None, innings=None,
     positions=None, bowling_type=None,
 ):
     filtered = rows
@@ -148,8 +146,6 @@ def filter_match_rows(
         filtered = filtered.loc[filtered["team"].isin(teams)]
     if oppositions:
         filtered = filtered.loc[filtered["opposition"].isin(oppositions)]
-    if host_countries:
-        filtered = filtered.loc[filtered["host_country"].isin(host_countries)]
     if innings:
         filtered = filtered.loc[filtered["innings"].isin(innings)]
     if positions:
@@ -161,10 +157,10 @@ def filter_match_rows(
 
 def make_batting_table(
     batting, career_years, target_years, teams=None, oppositions=None,
-    host_countries=None, innings=None, positions=None, by_year=False,
+    innings=None, positions=None, by_year=False,
 ):
     base = batting.loc[batting["year"].between(*career_years)].copy()
-    base = filter_match_rows(base, teams, oppositions, host_countries, innings, positions)
+    base = filter_match_rows(base, teams, oppositions, innings, positions)
     target = batting.loc[batting["year"].between(*target_years)]
     target_runs = target["runs"].sum()
     target_outs = target["is_out"].sum()
@@ -207,11 +203,11 @@ def make_batting_table(
 
 def make_bowling_table(
     bowling, career_years, target_years, teams=None, oppositions=None,
-    host_countries=None, innings=None, by_year=False, bowling_type=None,
+    innings=None, by_year=False, bowling_type=None,
 ):
     base = bowling.loc[bowling["year"].between(*career_years)].copy()
     base = filter_match_rows(
-        base, teams, oppositions, host_countries, innings,
+        base, teams, oppositions, innings,
         bowling_type=bowling_type,
     )
     target = bowling.loc[bowling["year"].between(*target_years)]
@@ -273,71 +269,74 @@ mode = st.selectbox("Batting or Bowling", ["Batting", "Bowling"])
 career_years = st.slider(
     "Select years", FIRST_YEAR, LAST_YEAR, (FIRST_YEAR, LAST_YEAR),
     help="Choose the years to include in the statistics.",
+    key="career_years_v2",
 )
 if mode == "Batting":
     players_in_mode = batting
 else:
     players_in_mode = bowling
 
-view = st.selectbox("View", ["Overall", "By Year"])
+view = st.selectbox("View", ["Overall", "By Year"], index=0, key="view_v2")
 by_year = view == "By Year"
 target_years = st.slider(
-    "Select Era Adjustment Baseline (Default is 2016-Now):",
+    "Select era adjustment baseline (default: 2016–present)",
     FIRST_YEAR, LAST_YEAR, (2016, LAST_YEAR),
     help="Choose the ODI seasons used as the adjustment baseline.",
+    key="era_baseline_v2",
 )
-team_col, opposition_col, country_col = st.columns(3)
+team_col, opposition_col = st.columns(2)
 with team_col:
     selected_teams = st.multiselect(
         "Team", sorted(players_in_mode["team"].dropna().astype(str).unique()),
-        help="Leave empty to include every team.",
+        help="Leave blank to include all teams.",
+        key="team_filter_v2",
     )
 with opposition_col:
     selected_oppositions = st.multiselect(
         "Opposition", sorted(players_in_mode["opposition"].dropna().astype(str).unique()),
-        help="Leave empty to include every opposition.",
-    )
-with country_col:
-    selected_host_countries = st.multiselect(
-        "Host country", sorted(players_in_mode["host_country"].dropna().astype(str).unique()),
-        help="Leave empty to include every host country.",
+        help="Leave blank to include all opponents.",
+        key="opposition_filter_v2",
     )
 selected_bowling_type = "All styles"
 if mode == "Bowling":
     selected_bowling_type = st.selectbox(
         "Bowling style", ["All styles", "Pace", "Spin", "Unknown"],
         help="Classified from the bowler's recorded bowling style.",
+        key="bowling_style_filter_v2",
     )
-selected_innings_labels = st.multiselect("Innings", ["1st innings", "2nd innings"])
+selected_innings_labels = st.multiselect(
+    "Innings", ["1st innings", "2nd innings"], key="innings_filter_v2"
+)
 selected_innings = [1 if value == "1st innings" else 2 for value in selected_innings_labels]
 selected_positions = []
 if mode == "Batting":
     selected_positions = st.multiselect(
         "Batting position", list(range(1, 12)),
         help="Positions are inferred from the batting-card order. Leave empty to include all positions.",
+        key="batting_position_filter_v2",
     )
 
 if mode == "Batting":
     min_runs = st.number_input(
-        "Minimum runs scored", min_value=0, value=250 if by_year else 1000,
-        step=50 if by_year else 100, key=f"min_runs_{view}",
+        "Minimum runs scored", min_value=0, value=0,
+        step=50 if by_year else 100, key=f"min_runs_{view}_v2",
     )
     min_inns = st.number_input(
-        "Minimum innings batted", min_value=0, value=10 if by_year else 30,
-        step=1 if by_year else 5, key=f"min_batting_inns_{view}",
+        "Minimum innings batted", min_value=0, value=0,
+        step=1 if by_year else 5, key=f"min_batting_inns_{view}_v2",
     )
 else:
     min_wickets = st.number_input(
-        "Minimum wickets taken", min_value=0, value=15 if by_year else 50,
-        step=1 if by_year else 5, key=f"min_wickets_{view}",
+        "Minimum wickets taken", min_value=0, value=0,
+        step=1 if by_year else 5, key=f"min_wickets_{view}_v2",
     )
     min_inns = st.number_input(
-        "Minimum bowling innings", min_value=0, value=10 if by_year else 30,
-        step=1 if by_year else 5, key=f"min_bowling_inns_{view}",
+        "Minimum bowling innings", min_value=0, value=0,
+        step=1 if by_year else 5, key=f"min_bowling_inns_{view}_v2",
     )
     min_balls = st.number_input(
-        "Minimum balls bowled", min_value=0, value=120 if by_year else 600,
-        step=12 if by_year else 60, key=f"min_bowling_balls_{view}",
+        "Minimum balls bowled", min_value=0, value=0,
+        step=12 if by_year else 60, key=f"min_bowling_balls_{view}_v2",
     )
 
 if mode == "Batting":
@@ -345,7 +344,6 @@ if mode == "Batting":
         batting, career_years, target_years,
         teams=selected_teams,
         oppositions=selected_oppositions,
-        host_countries=selected_host_countries,
         innings=selected_innings,
         positions=selected_positions,
         by_year=by_year,
@@ -395,7 +393,6 @@ else:
         bowling, career_years, target_years,
         teams=selected_teams,
         oppositions=selected_oppositions,
-        host_countries=selected_host_countries,
         innings=selected_innings,
         by_year=by_year,
         bowling_type=selected_bowling_type,
