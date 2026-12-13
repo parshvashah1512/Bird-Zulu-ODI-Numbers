@@ -72,7 +72,7 @@ def load_data():
     batting.loc[batting["team"].eq(batting["Team2 Name"]), "opposition"] = batting["Team1 Name"]
     batting["team"] = batting["team"].replace(TEAM_ABBREVIATIONS)
     batting["opposition"] = batting["opposition"].replace(TEAM_ABBREVIATIONS)
-    batting["host_country"] = batting["Match Venue (Country)"].fillna("Unknown")
+    batting["host_country"] = batting["Match Venue (Country)"].replace(r"^\s*$", pd.NA, regex=True).fillna("Unknown")
     batting["player"] = batting["player_id"].map(name_map)
     batting["player"] = batting["player"].fillna(batting["player_id"].map(lambda x: f"Player ID {x}"))
     batting["innings_count"] = 1
@@ -83,6 +83,7 @@ def load_data():
     bowling = bowling.dropna(subset=["player_id", "balls", "conceded", "wickets"]).copy()
     bowling["player_id"] = bowling["player_id"].astype("int64")
     bowling = bowling.merge(matches, on="Match ID", how="inner", validate="many_to_one")
+    bowling["opposition"] = bowling["opposition"].replace(r"^\s*$", pd.NA, regex=True)
     bowling["opposition"] = bowling["opposition"].fillna(
         bowling["Team1 Name"].where(bowling["team"].eq(bowling["Team2 Name"]))
     )
@@ -91,9 +92,22 @@ def load_data():
     )
     bowling["team"] = bowling["team"].replace(TEAM_ABBREVIATIONS)
     bowling["opposition"] = bowling["opposition"].replace(TEAM_ABBREVIATIONS)
-    bowling["host_country"] = bowling["Match Venue (Country)"].fillna("Unknown")
+    bowling["host_country"] = bowling["Match Venue (Country)"].replace(r"^\s*$", pd.NA, regex=True).fillna("Unknown")
     bowling["player"] = bowling["player_id"].map(name_map)
     bowling["player"] = bowling["player"].fillna(bowling["player_id"].map(lambda x: f"Player ID {x}"))
+    bowling["bowling_style"] = bowling["player_id"].map(
+        player_names.drop_duplicates("player_id").set_index("player_id")["bowling_style"]
+    )
+    style_text = bowling["bowling_style"].fillna("").str.lower().str.replace("-", " ", regex=False)
+    spin_pattern = r"offbreak|legbreak|orthodox|wrist\s*spin|googly|chinaman|slow"
+    pace_pattern = r"medium|fast|seam"
+    bowling["bowling_type"] = "Unknown"
+    bowling.loc[style_text.str.contains(spin_pattern, regex=True), "bowling_type"] = "Spin"
+    bowling.loc[
+        style_text.str.contains(pace_pattern, regex=True)
+        & ~style_text.str.contains(spin_pattern, regex=True),
+        "bowling_type",
+    ] = "Pace"
     bowling["team"] = bowling["team"].fillna("Unknown")
     bowling["innings_count"] = 1
 
@@ -127,7 +141,7 @@ def era_key(years):
 
 def filter_match_rows(
     rows, teams=None, oppositions=None, host_countries=None, innings=None,
-    positions=None, keeper_filter="All players",
+    positions=None, bowling_type=None,
 ):
     filtered = rows
     if teams:
@@ -140,25 +154,17 @@ def filter_match_rows(
         filtered = filtered.loc[filtered["innings"].isin(innings)]
     if positions:
         filtered = filtered.loc[filtered["batting_position"].isin(positions)]
-    if keeper_filter != "All players" and "designated_wicketkeeper" in filtered.columns:
-        is_keeper = keeper_filter == "Wicketkeepers only"
-        filtered = filtered.loc[
-            filtered["designated_wicketkeeper"].astype(str).str.lower().isin(
-                ["true", "1", "yes"] if is_keeper else ["false", "0", "no"]
-            )
-        ]
+    if bowling_type and bowling_type != "All styles":
+        filtered = filtered.loc[filtered["bowling_type"].eq(bowling_type)]
     return filtered
 
 
 def make_batting_table(
     batting, career_years, target_years, teams=None, oppositions=None,
     host_countries=None, innings=None, positions=None, by_year=False,
-    keeper_filter="All players",
 ):
     base = batting.loc[batting["year"].between(*career_years)].copy()
-    base = filter_match_rows(
-        base, teams, oppositions, host_countries, innings, positions, keeper_filter
-    )
+    base = filter_match_rows(base, teams, oppositions, host_countries, innings, positions)
     target = batting.loc[batting["year"].between(*target_years)]
     target_runs = target["runs"].sum()
     target_outs = target["is_out"].sum()
@@ -188,6 +194,10 @@ def make_batting_table(
         Inns=("innings_count", "sum"), Runs=("runs", "sum"), Balls=("balls", "sum"), Outs=("is_out", "sum"),
         Avg_Runs_Adj=("runs_for_avg", "sum"), SR_Runs_Adj=("runs_for_sr", "sum"),
     )
+    duplicate_names = out["Player"].duplicated(keep=False)
+    out.loc[duplicate_names, "Player"] = (
+        out.loc[duplicate_names, "Player"] + " (" + out.loc[duplicate_names, "Teams"] + ")"
+    )
     out["Average"] = out["Runs"] / out["Outs"].replace(0, pd.NA)
     out["Strike Rate"] = 100 * out["Runs"] / out["Balls"].replace(0, pd.NA)
     out["Zulu Avg"] = out["Avg_Runs_Adj"] / out["Outs"].replace(0, pd.NA)
@@ -197,13 +207,12 @@ def make_batting_table(
 
 def make_bowling_table(
     bowling, career_years, target_years, teams=None, oppositions=None,
-    host_countries=None, innings=None, by_year=False,
-    keeper_filter="All players",
+    host_countries=None, innings=None, by_year=False, bowling_type=None,
 ):
     base = bowling.loc[bowling["year"].between(*career_years)].copy()
     base = filter_match_rows(
         base, teams, oppositions, host_countries, innings,
-        keeper_filter=keeper_filter,
+        bowling_type=bowling_type,
     )
     target = bowling.loc[bowling["year"].between(*target_years)]
     target_runs = target["conceded"].sum()
@@ -238,6 +247,11 @@ def make_bowling_table(
         Runs_Conceded=("conceded", "sum"), Runs_Adj=("runs_for_avg", "sum"),
         Runs_Adj_Econ=("runs_for_econ", "sum"),
         Wickets_Adj=("wickets_for_sr", "sum"),
+        Bowling_Type=("bowling_type", "first"),
+    )
+    duplicate_names = out["Player"].duplicated(keep=False)
+    out.loc[duplicate_names, "Player"] = (
+        out.loc[duplicate_names, "Player"] + " (" + out.loc[duplicate_names, "Teams"] + ")"
     )
     out["Average"] = out["Runs_Conceded"] / out["Wickets"].replace(0, pd.NA)
     out["Strike Rate"] = out["Balls"] / out["Wickets"].replace(0, pd.NA)
@@ -272,27 +286,28 @@ target_years = st.slider(
     FIRST_YEAR, LAST_YEAR, (2016, LAST_YEAR),
     help="Choose the ODI seasons used as the adjustment baseline.",
 )
-selected_teams = st.multiselect(
-    "Team", sorted(players_in_mode["team"].dropna().astype(str).unique()),
-    help="Leave empty to include every team.",
-)
-selected_oppositions = st.multiselect(
-    "Opposition", sorted(players_in_mode["opposition"].dropna().astype(str).unique()),
-    help="Leave empty to include every opposition.",
-)
-selected_host_countries = st.multiselect(
-    "Host country", sorted(players_in_mode["host_country"].dropna().astype(str).unique()),
-    help="Leave empty to include every host country.",
-)
-keeper_data_available = "designated_wicketkeeper" in players_in_mode.columns
-keeper_filter = st.selectbox(
-    "Designated wicketkeeper",
-    ["All players", "Wicketkeepers only", "Non-wicketkeepers only"],
-    disabled=not keeper_data_available,
-    help=("Filter by the player designated as wicketkeeper for each match."
-          if keeper_data_available else
-          "The current ODI files do not record the designated wicketkeeper for each match, so this filter is unavailable."),
-)
+team_col, opposition_col, country_col = st.columns(3)
+with team_col:
+    selected_teams = st.multiselect(
+        "Team", sorted(players_in_mode["team"].dropna().astype(str).unique()),
+        help="Leave empty to include every team.",
+    )
+with opposition_col:
+    selected_oppositions = st.multiselect(
+        "Opposition", sorted(players_in_mode["opposition"].dropna().astype(str).unique()),
+        help="Leave empty to include every opposition.",
+    )
+with country_col:
+    selected_host_countries = st.multiselect(
+        "Host country", sorted(players_in_mode["host_country"].dropna().astype(str).unique()),
+        help="Leave empty to include every host country.",
+    )
+selected_bowling_type = "All styles"
+if mode == "Bowling":
+    selected_bowling_type = st.selectbox(
+        "Bowling style", ["All styles", "Pace", "Spin", "Unknown"],
+        help="Classified from the bowler's recorded bowling style.",
+    )
 selected_innings_labels = st.multiselect("Innings", ["1st innings", "2nd innings"])
 selected_innings = [1 if value == "1st innings" else 2 for value in selected_innings_labels]
 selected_positions = []
@@ -334,7 +349,6 @@ if mode == "Batting":
         innings=selected_innings,
         positions=selected_positions,
         by_year=by_year,
-        keeper_filter=keeper_filter,
     )
     if target_stats is None:
         st.warning("No batting data is available for the selected adjustment baseline.")
@@ -384,7 +398,7 @@ else:
         host_countries=selected_host_countries,
         innings=selected_innings,
         by_year=by_year,
-        keeper_filter=keeper_filter,
+        bowling_type=selected_bowling_type,
     )
     if target_stats is None:
         st.warning("No bowling data is available for the selected adjustment baseline.")
@@ -399,12 +413,12 @@ else:
     if by_year:
         table.insert(0, "Rank", table.groupby("year").cumcount() + 1)
         table = table.rename(columns={"year": "Year"})
-        shown = table[["Rank", "Year", "Player", "Teams", "Inns", "Wickets", "Balls", "Runs_Conceded", "Average", "Strike Rate", "Economy", "Bird Avg", "Bird SR", "Bird Economy"]]
+        shown = table[["Rank", "Year", "Player", "Teams", "Bowling_Type", "Inns", "Wickets", "Balls", "Runs_Conceded", "Average", "Strike Rate", "Economy", "Bird Avg", "Bird SR", "Bird Economy"]]
     else:
         table.insert(0, "Rank", range(1, len(table) + 1))
-        shown = table[["Rank", "Player", "Teams", "Inns", "Wickets", "Balls", "Runs_Conceded", "Average", "Strike Rate", "Economy", "Bird Avg", "Bird SR", "Bird Economy"]]
+        shown = table[["Rank", "Player", "Teams", "Bowling_Type", "Inns", "Wickets", "Balls", "Runs_Conceded", "Average", "Strike Rate", "Economy", "Bird Avg", "Bird SR", "Bird Economy"]]
     shown = shown.rename(columns={
-        "Inns": "Innings", "Balls": "Balls bowled", "Runs_Conceded": "Runs conceded",
+        "Inns": "Innings", "Bowling_Type": "Bowling type", "Balls": "Balls bowled", "Runs_Conceded": "Runs conceded",
         "Average": "Bowling average", "Strike Rate": "Bowling strike rate",
         "Economy": "Economy rate", "Bird Avg": "Bird average",
         "Bird SR": "Bird strike rate", "Bird Economy": "Bird economy",
