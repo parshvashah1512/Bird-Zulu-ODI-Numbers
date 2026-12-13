@@ -13,24 +13,35 @@ st.set_page_config(page_title="Bird & Zulu ODI Numbers", page_icon="🏏", layou
 st.markdown(
     """
     <style>
-    :root { color-scheme: light !important; }
+    :root {
+        color-scheme: light !important;
+        --background-color: #ffffff !important;
+        --secondary-background-color: #ffffff !important;
+        --text-color: #111111 !important;
+        --primary-color: #c13b50 !important;
+    }
     html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"], .stApp {
-        background: #ffffff !important; color: #262730 !important;
+        background: #ffffff !important; color: #111111 !important;
     }
     [data-testid="stHeader"] { background: #ffffff !important; }
     [data-testid="stSidebar"] { display: none; }
     .block-container { padding-top: 3.2rem; padding-bottom: 2rem; max-width: 760px; }
-    h1 { color: #262730 !important; font-size: 2.35rem !important; font-weight: 700 !important; letter-spacing: -.035em; margin-bottom: 1.2rem !important; }
-    h2, h3, p, label, [data-testid="stWidgetLabel"], [data-testid="stCaptionContainer"] { color: #262730 !important; }
-    [data-baseweb="select"] > div, [data-baseweb="input"] > div, input, textarea {
-        background: #ffffff !important; color: #262730 !important; border-color: #d0d0d0 !important;
+    h1, h2, h3, p, label, [data-testid="stWidgetLabel"], [data-testid="stCaptionContainer"], [data-testid="stMarkdownContainer"] {
+        color: #111111 !important;
     }
-    [data-baseweb="select"] *, [data-baseweb="input"] *, input, textarea { color: #262730 !important; }
-    [data-testid="stExpander"] details { background: #ffffff !important; border: 1px solid #dedede !important; }
+    [data-baseweb="select"] > div, [data-baseweb="input"] > div, [data-testid="stTextInput"] input, input, textarea {
+        background: #ffffff !important; color: #111111 !important; border-color: #d0d0d0 !important;
+        box-shadow: none !important;
+    }
+    [data-baseweb="select"] *, [data-baseweb="input"] *, input, textarea { color: #111111 !important; }
+    [data-testid="stExpander"] details,
+    [data-testid="stDataFrame"], [data-testid="stTable"],
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        background: #ffffff !important; color: #111111 !important; border-color: #dedede !important;
+    }
     [data-testid="stSlider"] [data-baseweb="slider"] [role="slider"] { background-color: #c13b50 !important; border-color: #c13b50 !important; }
-    [data-testid="stSlider"] [data-baseweb="slider"] div[data-testid="stTickBar"] { background: #c13b50 !important; }
-    div[data-testid="stDataFrame"] { border: 0 !important; }
-    .stDownloadButton button { color: #262730 !important; background: #ffffff !important; border: 1px solid #d0d0d0 !important; border-radius: 4px; }
+    [data-testid="stSlider"] [data-baseweb="slider"] [data-testid="stSliderTrack"] { background: #dedede !important; }
+    .stDownloadButton button { color: #111111 !important; background: #ffffff !important; border: 1px solid #d0d0d0 !important; border-radius: 4px; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -195,6 +206,15 @@ def make_bowling_table(bowling, career_years, target_years):
     return out, {"avg": target_avg, "sr": target_sr, "econ": target_econ}
 
 
+def style_leaderboard(frame):
+    return frame.style.set_properties(**{"background-color": "#FFFFFF", "color": "#111111"}).set_table_styles(
+        [
+            {"selector": "th", "props": [("background-color", "#FFFFFF"), ("color", "#111111"), ("border-bottom", "1px solid #D7D7D7")]},
+            {"selector": "td", "props": [("background-color", "#FFFFFF"), ("color", "#111111")]},
+        ]
+    )
+
+
 try:
     batting, bowling, audit = load_data()
 except FileNotFoundError as exc:
@@ -202,110 +222,111 @@ except FileNotFoundError as exc:
     st.stop()
 
 st.title("Bird & Zulu ODI Numbers")
-mode = st.selectbox("Batting or Bowling:", ["Batting · Zulu Numbers", "Bowling · Bird Numbers"])
+mode = st.selectbox("View", ["Batting · Zulu", "Bowling · Bird"])
 career_years = st.slider(
-    "Select career years:", FIRST_YEAR, LAST_YEAR, (FIRST_YEAR, LAST_YEAR),
-    help="Select which years of each player's career enter the displayed career figures.",
+    "Career years", FIRST_YEAR, LAST_YEAR, (FIRST_YEAR, LAST_YEAR),
+    help="Choose the years to include in each player's career statistics.",
 )
 players_in_mode = batting if mode.startswith("Batting") else bowling
-player_options = ["Everyone"] + sorted(players_in_mode["player"].dropna().unique().tolist())
-selected_player = st.selectbox("Individual player or Everyone:", player_options, index=0)
+player_options = ["All players"] + sorted(players_in_mode["player"].dropna().unique().tolist())
+selected_player = st.selectbox("Player", player_options, index=0)
 if mode.startswith("Batting"):
     max_player_runs = int(batting.groupby("player_id")["runs"].sum().max())
-    min_runs = st.slider("Select minimum runs:", 0, max(1000, max_player_runs), 1000, step=100)
+    min_runs = st.slider("Minimum career runs", 0, max(1000, max_player_runs), 1000, step=100)
 else:
     max_player_wickets = int(bowling.groupby("player_id")["wickets"].sum().max())
-    min_wickets = st.slider("Select minimum wickets:", 0, max(50, max_player_wickets), 50, step=5)
+    min_wickets = st.slider("Minimum career wickets", 0, max(50, max_player_wickets), 50, step=5)
 
 target_years = st.slider(
-    "Select era adjustment baseline:", FIRST_YEAR, LAST_YEAR, (2016, LAST_YEAR),
-    help="The ODI averages from this date range are the comparison baseline.",
+    "Comparison era", FIRST_YEAR, LAST_YEAR, (2016, LAST_YEAR),
+    help="Choose the years whose ODI averages will be used as the baseline.",
 )
 # Compare each player's performance with the ODI baseline in that same calendar year.
 
 if mode.startswith("Batting"):
     table, target_stats = make_batting_table(batting, career_years, target_years)
     if target_stats is None:
-        st.warning("The selected target era does not have enough batting exposure to calculate a baseline.")
+        st.warning("There is not enough batting data in the selected comparison era.")
         st.stop()
     st.subheader("Batting leaderboard")
-    st.caption("Zulu average and strike rate translate each innings to the selected target-era baseline.")
-    metric = st.selectbox("Rank by", ["Zulu Avg", "Zulu SR", "Runs", "Average", "Strike Rate"], index=0)
+    st.caption("Batting figures are adjusted to the selected comparison era and ranked by Zulu average.")
     max_innings = int(table["Inns"].max()) if not table.empty else 30
-    min_inns = st.slider("Select minimum innings:", 0, max(30, max_innings), 30, step=5)
+    min_inns = st.slider("Minimum innings played", 0, max(30, max_innings), 30, step=5)
     table = table.loc[(table["Runs"] >= min_runs) & (table["Inns"] >= min_inns)].copy()
-    if selected_player != "Everyone":
+    if selected_player != "All players":
         table = table.loc[table["Player"] == selected_player].copy()
-    table = table.sort_values(metric, ascending=False, na_position="last")
+    table = table.sort_values("Zulu Avg", ascending=False, na_position="last")
     table.insert(0, "Rank", range(1, len(table) + 1))
     shown = table[["Rank", "Player", "Teams", "Inns", "Runs", "Balls", "Outs", "Average", "Strike Rate", "Zulu Avg", "Zulu SR"]]
-    styled_shown = shown.style.set_properties(**{"background-color": "#FFFFFF", "color": "#111111"}).set_table_styles(
-        [{"selector": "th", "props": [("background-color", "#FFFFFF"), ("color", "#111111"), ("border-bottom", "1px solid #D7D7D7")]},
-         {"selector": "td", "props": [("background-color", "#FFFFFF"), ("color", "#111111")] }]
-    )
+    shown = shown.rename(columns={
+        "Inns": "Innings", "Balls": "Balls faced", "Outs": "Dismissals",
+        "Average": "Batting average", "Strike Rate": "Batting strike rate",
+        "Zulu Avg": "Zulu average", "Zulu SR": "Zulu strike rate",
+    })
     st.dataframe(
-        styled_shown,
+        style_leaderboard(shown),
         hide_index=True,
         use_container_width=True,
+        row_height=36,
         column_config={
             "Rank": st.column_config.NumberColumn("Rank", format="%d"),
-            "Average": st.column_config.NumberColumn("Average", format="%.2f"),
-            "Strike Rate": st.column_config.NumberColumn("Strike rate", format="%.2f"),
-            "Zulu Avg": st.column_config.NumberColumn("Zulu average", format="%.2f"),
-            "Zulu SR": st.column_config.NumberColumn("Zulu strike rate", format="%.2f"),
+            "Batting average": st.column_config.NumberColumn("Batting average", format="%.2f"),
+            "Batting strike rate": st.column_config.NumberColumn("Batting strike rate", format="%.2f"),
+            "Zulu average": st.column_config.NumberColumn("Zulu average", format="%.2f"),
+            "Zulu strike rate": st.column_config.NumberColumn("Zulu strike rate", format="%.2f"),
         },
     )
-    st.download_button("Download rankings as CSV", shown.to_csv(index=False).encode("utf-8"), "zulu_numbers_batting.csv", "text/csv")
+    st.download_button("Download CSV", shown.to_csv(index=False).encode("utf-8"), "zulu_numbers_batting.csv", "text/csv")
 else:
     table, target_stats = make_bowling_table(bowling, career_years, target_years)
     if target_stats is None:
-        st.warning("The selected target era does not have enough bowling exposure to calculate a baseline.")
+        st.warning("There is not enough bowling data in the selected comparison era.")
         st.stop()
     st.subheader("Bowling leaderboard")
-    st.caption("Bird average, strike rate, and economy translate each spell to the selected target-era baseline.")
-    metric = st.selectbox("Rank by", ["Bird Avg", "Bird SR", "Bird Economy", "Wickets", "Average", "Strike Rate", "Economy"], index=0)
+    st.caption("Bowling figures are adjusted to the selected comparison era and ranked by Bird average.")
     max_innings = int(table["Inns"].max()) if not table.empty else 30
     max_balls = int(table["Balls"].max()) if not table.empty else 600
-    min_inns = st.slider("Select minimum innings:", 0, max(30, max_innings), 30, step=5)
-    min_balls = st.slider("Select minimum balls bowled:", 0, max(600, max_balls), 600, step=60)
+    min_inns = st.slider("Minimum innings played", 0, max(30, max_innings), 30, step=5)
+    min_balls = st.slider("Minimum balls bowled", 0, max(600, max_balls), 600, step=60)
     table = table.loc[(table["Wickets"] >= min_wickets) & (table["Inns"] >= min_inns) & (table["Balls"] >= min_balls)].copy()
-    if selected_player != "Everyone":
+    if selected_player != "All players":
         table = table.loc[table["Player"] == selected_player].copy()
-    table = table.sort_values(metric, ascending=metric in ["Bird Avg", "Bird SR", "Bird Economy", "Average", "Strike Rate", "Economy"], na_position="last")
+    table = table.sort_values("Bird Avg", ascending=True, na_position="last")
     table.insert(0, "Rank", range(1, len(table) + 1))
     shown = table[["Rank", "Player", "Teams", "Inns", "Wickets", "Balls", "Runs_Conceded", "Average", "Strike Rate", "Economy", "Bird Avg", "Bird SR", "Bird Economy"]]
-    shown = shown.rename(columns={"Runs_Conceded": "Runs Conceded"})
-    styled_shown = shown.style.set_properties(**{"background-color": "#FFFFFF", "color": "#111111"}).set_table_styles(
-        [{"selector": "th", "props": [("background-color", "#FFFFFF"), ("color", "#111111"), ("border-bottom", "1px solid #D7D7D7")]},
-         {"selector": "td", "props": [("background-color", "#FFFFFF"), ("color", "#111111")] }]
-    )
+    shown = shown.rename(columns={
+        "Inns": "Innings", "Balls": "Balls bowled", "Runs_Conceded": "Runs conceded",
+        "Average": "Bowling average", "Strike Rate": "Bowling strike rate",
+        "Economy": "Economy rate", "Bird Avg": "Bird average",
+        "Bird SR": "Bird strike rate", "Bird Economy": "Bird economy",
+    })
     st.dataframe(
-        styled_shown,
+        style_leaderboard(shown),
         hide_index=True,
         use_container_width=True,
+        row_height=36,
         column_config={
             "Rank": st.column_config.NumberColumn("Rank", format="%d"),
-            "Average": st.column_config.NumberColumn("Average", format="%.2f"),
-            "Strike Rate": st.column_config.NumberColumn("Strike rate", format="%.2f"),
-            "Economy": st.column_config.NumberColumn("Economy", format="%.2f"),
-            "Bird Avg": st.column_config.NumberColumn("Bird average", format="%.2f"),
-            "Bird SR": st.column_config.NumberColumn("Bird strike rate", format="%.2f"),
-            "Bird Economy": st.column_config.NumberColumn("Bird economy", format="%.2f"),
+            "Bowling average": st.column_config.NumberColumn("Bowling average", format="%.2f"),
+            "Bowling strike rate": st.column_config.NumberColumn("Bowling strike rate", format="%.2f"),
+            "Economy rate": st.column_config.NumberColumn("Economy rate", format="%.2f"),
+            "Bird average": st.column_config.NumberColumn("Bird average", format="%.2f"),
+            "Bird strike rate": st.column_config.NumberColumn("Bird strike rate", format="%.2f"),
+            "Bird economy": st.column_config.NumberColumn("Bird economy", format="%.2f"),
         },
     )
-    st.download_button("Download rankings as CSV", shown.to_csv(index=False).encode("utf-8"), "bird_numbers_bowling.csv", "text/csv")
+    st.download_button("Download CSV", shown.to_csv(index=False).encode("utf-8"), "bird_numbers_bowling.csv", "text/csv")
 
-with st.expander("How the adjustment works"):
+with st.expander("How the adjustments work"):
     st.markdown(
         """
-        The app compares a player with the ODI baseline for the period they played, then translates that relative performance to the selected target-era baseline. """
-    )
-    st.markdown(
-        """
-        - **Zulu average / strike rate:** each player's runs in a calendar year are scaled by the selected target-era batting baseline divided by that year's ODI batting baseline. Outs and balls faced remain the denominators.
-        - **Bird average:** each player's runs conceded in a calendar year are scaled by the selected target-era bowling-average baseline relative to that year's ODI baseline; wickets remain the denominator.
-        - **Bird strike rate:** wickets are translated using that calendar year's ODI strike-rate baseline compared with the target-era baseline; balls remain the exposure.
-        - **Bird economy:** runs conceded in each calendar year are scaled by the target-era economy baseline relative to that year's ODI baseline; legal balls remain the exposure.
-        The calculation uses scorecard data. It does not include delivery-by-delivery context.
+        The model adjusts each career year for that year's ODI conditions, then expresses the results against the comparison era you selected.
+
+        - **Zulu average and strike rate:** Runs are adjusted for each year's ODI batting average and strike rate. Dismissals and balls faced stay unchanged.
+        - **Bird average:** Runs conceded are adjusted for each year's ODI bowling average. Wickets stay unchanged.
+        - **Bird strike rate:** Wickets are adjusted for the difference between each year's and the comparison era's ODI bowling strike rates. Balls bowled stay unchanged.
+        - **Bird economy:** Runs conceded are adjusted for each year's ODI economy rate. Legal balls bowled stay unchanged.
+
+        The model uses scorecard statistics. It does not use ball-by-ball data.
         """
     )
