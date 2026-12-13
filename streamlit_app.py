@@ -631,6 +631,28 @@ if mode == "Batting":
 else:
     players_in_mode = bowling
 
+player_records = players_in_mode[["player_id", "player", "team"]].dropna(subset=["player_id"]).drop_duplicates()
+name_by_id = player_records.groupby("player_id")["player"].first().to_dict()
+teams_by_id = player_records.groupby("player_id")["team"].agg(
+    lambda values: ", ".join(sorted(set(values.dropna().astype(str))))
+).to_dict()
+name_counts = player_records.groupby("player_id")["player"].first().value_counts()
+player_labels = {}
+for player_id, name in name_by_id.items():
+    label = str(name)
+    if name_counts.get(name, 0) > 1:
+        teams = teams_by_id.get(player_id, "")
+        label = f"{label} ({teams})" if teams else f"{label} (ID {player_id})"
+    player_labels[player_id] = label
+player_ids = sorted(player_labels, key=lambda player_id: player_labels[player_id].casefold())
+selected_player_id = st.selectbox(
+    "Player",
+    [None, *player_ids],
+    format_func=lambda player_id: "All players" if player_id is None else player_labels[player_id],
+    help="Show everyone or select one player.",
+    key="player_scope_v2",
+)
+
 view = st.selectbox("View", ["Overall", "By Year"], index=0, key="view_v2")
 by_year = view == "By Year"
 target_years = st.slider(
@@ -706,10 +728,12 @@ if mode == "Batting":
     if target_stats is None:
         st.warning("No batting data is available for the selected adjustment baseline.")
         st.stop()
+    if selected_player_id is not None:
+        table = table.loc[table["player_id"].eq(selected_player_id)].copy()
     st.subheader("Batting Leaderboard")
     st.caption(
         "Player-year rows are ranked by runs scored, highest first." if by_year
-        else "Players are ranked by career runs scored. Zulu Average and Zulu Strike Rate are also shown."
+        else "Players are ranked by career runs scored. Zulu Average and Zulu SR are also shown."
     )
     table = table.loc[(table["Runs"] >= min_runs) & (table["Inns"] >= min_inns)].copy()
     table = table.sort_values(
@@ -727,8 +751,8 @@ if mode == "Batting":
     shown = shown.rename(columns={
         "Teams": "Team(s)",
         "Inns": "Innings", "Balls": "Balls faced", "Outs": "Dismissals",
-        "Average": "Average", "Strike Rate": "Batting strike rate",
-        "Zulu Avg": "Zulu average", "Zulu SR": "Zulu strike rate",
+        "Average": "Average", "Strike Rate": "SR",
+        "Zulu Avg": "Zulu average", "Zulu SR": "Zulu SR",
     })
     st.dataframe(
         shown,
@@ -742,9 +766,9 @@ if mode == "Batting":
             "Balls faced": st.column_config.NumberColumn("Balls Faced", format="%d"),
             "Dismissals": st.column_config.NumberColumn("Dismissals", format="%d"),
             "Average": st.column_config.NumberColumn("Average", format="%.2f"),
-            "Batting strike rate": st.column_config.NumberColumn("Strike Rate", format="%.2f"),
+            "SR": st.column_config.NumberColumn("SR", format="%.2f"),
             "Zulu average": st.column_config.NumberColumn("Zulu Average", format="%.2f"),
-            "Zulu strike rate": st.column_config.NumberColumn("Zulu Strike Rate", format="%.2f"),
+            "Zulu SR": st.column_config.NumberColumn("Zulu SR", format="%.2f"),
         },
     )
     st.download_button("Download CSV", shown.to_csv(index=False).encode("utf-8"), "zulu_numbers_batting.csv", "text/csv")
@@ -760,10 +784,12 @@ else:
     if target_stats is None:
         st.warning("No bowling data is available for the selected adjustment baseline.")
         st.stop()
+    if selected_player_id is not None:
+        table = table.loc[table["player_id"].eq(selected_player_id)].copy()
     st.subheader("Bowling Leaderboard")
     st.caption(
         "Player-year rows are ranked by wickets taken, highest first." if by_year
-        else "Players are ranked by career wickets. Bird Average, Bird Strike Rate and Bird Economy are also shown."
+        else "Players are ranked by career wickets. Bird Average, Bird SR and Bird ER are also shown."
     )
     table = table.loc[(table["Wickets"] >= min_wickets) & (table["Inns"] >= min_inns) & (table["Balls"] >= min_balls)].copy()
     table = table.sort_values(
@@ -780,9 +806,9 @@ else:
         shown = table[["Rank", "Player", "Teams", "Bowling_Type", "Inns", "Wickets", "Balls", "Runs_Conceded", "Average", "Strike Rate", "Economy", "Bird Avg", "Bird SR", "Bird Economy"]]
     shown = shown.rename(columns={
         "Teams": "Team(s)", "Inns": "Innings", "Bowling_Type": "Bowling Style", "Balls": "Balls bowled", "Runs_Conceded": "Runs conceded",
-        "Average": "Bowling average", "Strike Rate": "Bowling strike rate",
-        "Economy": "Economy rate", "Bird Avg": "Bird average",
-        "Bird SR": "Bird strike rate", "Bird Economy": "Bird economy",
+        "Average": "Bowling average", "Strike Rate": "SR",
+        "Economy": "ER", "Bird Avg": "Bird average",
+        "Bird SR": "Bird SR", "Bird Economy": "Bird ER",
     })
     st.dataframe(
         shown,
@@ -796,11 +822,11 @@ else:
             "Balls bowled": st.column_config.NumberColumn("Balls Bowled", format="%d"),
             "Runs conceded": st.column_config.NumberColumn("Runs Conceded", format="%d"),
             "Bowling average": st.column_config.NumberColumn("Bowling Average", format="%.2f"),
-            "Bowling strike rate": st.column_config.NumberColumn("Bowling Strike Rate", format="%.2f"),
-            "Economy rate": st.column_config.NumberColumn("Economy Rate", format="%.2f"),
+            "SR": st.column_config.NumberColumn("SR", format="%.2f"),
+            "ER": st.column_config.NumberColumn("ER", format="%.2f"),
             "Bird average": st.column_config.NumberColumn("Bird Average", format="%.2f"),
-            "Bird strike rate": st.column_config.NumberColumn("Bird Strike Rate", format="%.2f"),
-            "Bird economy": st.column_config.NumberColumn("Bird Economy", format="%.2f"),
+            "Bird SR": st.column_config.NumberColumn("Bird SR", format="%.2f"),
+            "Bird ER": st.column_config.NumberColumn("Bird ER", format="%.2f"),
         },
     )
     st.download_button("Download CSV", shown.to_csv(index=False).encode("utf-8"), "bird_numbers_bowling.csv", "text/csv")
@@ -810,10 +836,10 @@ with st.expander("How the adjustments work"):
         """
         For each year of a player's career, the model adjusts their figures for that season's ODI conditions and scales them to the selected baseline.
 
-        - **Zulu average and strike rate:** Runs are adjusted for each year's ODI batting average and strike rate. Dismissals and balls faced remain unchanged.
+        - **Zulu Average and Zulu SR:** Runs are adjusted for each year's ODI batting average and SR. Dismissals and balls faced remain unchanged.
         - **Bird average:** Runs conceded are adjusted for each year's ODI bowling average. Wickets remain unchanged.
-        - **Bird strike rate:** Wickets are adjusted using the ratio between the career year's and baseline's ODI bowling strike rates. Balls bowled remain unchanged.
-        - **Bird economy:** Runs conceded are adjusted for each year's ODI economy rate. Legal balls bowled remain unchanged.
+        - **Bird SR:** Wickets are adjusted using the ratio between the career year's and baseline's ODI bowling SR. Balls bowled remain unchanged.
+        - **Bird ER:** Runs conceded are adjusted for each year's ODI ER. Legal balls bowled remain unchanged.
 
         The model uses scorecard statistics, not ball-by-ball data.
         """
