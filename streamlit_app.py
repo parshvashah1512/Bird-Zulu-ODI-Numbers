@@ -148,8 +148,6 @@ def make_batting_table(batting, career_years, target_years):
     out["Strike Rate"] = 100 * out["Runs"] / out["Balls"].replace(0, pd.NA)
     out["Zulu Avg"] = out["Avg_Runs_Adj"] / out["Outs"].replace(0, pd.NA)
     out["Zulu SR"] = 100 * out["SR_Runs_Adj"] / out["Balls"].replace(0, pd.NA)
-    out["Avg vs target %"] = 100 * (out["Zulu Avg"] / target_avg - 1)
-    out["SR vs target %"] = 100 * (out["Zulu SR"] / target_sr - 1)
     return out, {"avg": target_avg, "sr": target_sr}
 
 
@@ -194,9 +192,6 @@ def make_bowling_table(bowling, career_years, target_years):
     out["Bird Avg"] = out["Runs_Adj"] / out["Wickets"].replace(0, pd.NA)
     out["Bird SR"] = out["Balls"] / out["Wickets_Adj"].replace(0, pd.NA)
     out["Bird Economy"] = 6 * out["Runs_Adj_Econ"] / out["Balls"].replace(0, pd.NA)
-    out["Avg vs target %"] = 100 * (1 - out["Bird Avg"] / target_avg)
-    out["SR vs target %"] = 100 * (1 - out["Bird SR"] / target_sr)
-    out["Econ vs target %"] = 100 * (1 - out["Bird Economy"] / target_econ)
     return out, {"avg": target_avg, "sr": target_sr, "econ": target_econ}
 
 
@@ -228,8 +223,6 @@ target_years = st.slider(
 )
 # Compare each player's performance with the ODI baseline in that same calendar year.
 
-st.caption(f"ODI scorecard coverage: {batting['Match Date'].min().date()} to {batting['Match Date'].max().date()}.")
-
 if mode.startswith("Batting"):
     table, target_stats = make_batting_table(batting, career_years, target_years)
     if target_stats is None:
@@ -245,9 +238,13 @@ if mode.startswith("Batting"):
         table = table.loc[table["Player"] == selected_player].copy()
     table = table.sort_values(metric, ascending=False, na_position="last")
     table.insert(0, "Rank", range(1, len(table) + 1))
-    shown = table[["Rank", "Player", "Teams", "Inns", "Runs", "Balls", "Outs", "Average", "Strike Rate", "Zulu Avg", "Zulu SR", "Avg vs target %", "SR vs target %"]]
+    shown = table[["Rank", "Player", "Teams", "Inns", "Runs", "Balls", "Outs", "Average", "Strike Rate", "Zulu Avg", "Zulu SR"]]
+    styled_shown = shown.style.set_properties(**{"background-color": "#FFFFFF", "color": "#111111"}).set_table_styles(
+        [{"selector": "th", "props": [("background-color", "#FFFFFF"), ("color", "#111111"), ("border-bottom", "1px solid #D7D7D7")]},
+         {"selector": "td", "props": [("background-color", "#FFFFFF"), ("color", "#111111")] }]
+    )
     st.dataframe(
-        shown,
+        styled_shown,
         hide_index=True,
         use_container_width=True,
         column_config={
@@ -256,8 +253,6 @@ if mode.startswith("Batting"):
             "Strike Rate": st.column_config.NumberColumn("Strike rate", format="%.2f"),
             "Zulu Avg": st.column_config.NumberColumn("Zulu average", format="%.2f"),
             "Zulu SR": st.column_config.NumberColumn("Zulu strike rate", format="%.2f"),
-            "Avg vs target %": st.column_config.NumberColumn("Avg vs target (%)", format="%.2f%%"),
-            "SR vs target %": st.column_config.NumberColumn("SR vs target (%)", format="%.2f%%"),
         },
     )
     st.download_button("Download rankings as CSV", shown.to_csv(index=False).encode("utf-8"), "zulu_numbers_batting.csv", "text/csv")
@@ -278,10 +273,14 @@ else:
         table = table.loc[table["Player"] == selected_player].copy()
     table = table.sort_values(metric, ascending=metric in ["Bird Avg", "Bird SR", "Bird Economy", "Average", "Strike Rate", "Economy"], na_position="last")
     table.insert(0, "Rank", range(1, len(table) + 1))
-    shown = table[["Rank", "Player", "Teams", "Inns", "Wickets", "Balls", "Runs_Conceded", "Average", "Strike Rate", "Economy", "Bird Avg", "Bird SR", "Bird Economy", "Avg vs target %", "SR vs target %", "Econ vs target %"]]
+    shown = table[["Rank", "Player", "Teams", "Inns", "Wickets", "Balls", "Runs_Conceded", "Average", "Strike Rate", "Economy", "Bird Avg", "Bird SR", "Bird Economy"]]
     shown = shown.rename(columns={"Runs_Conceded": "Runs Conceded"})
+    styled_shown = shown.style.set_properties(**{"background-color": "#FFFFFF", "color": "#111111"}).set_table_styles(
+        [{"selector": "th", "props": [("background-color", "#FFFFFF"), ("color", "#111111"), ("border-bottom", "1px solid #D7D7D7")]},
+         {"selector": "td", "props": [("background-color", "#FFFFFF"), ("color", "#111111")] }]
+    )
     st.dataframe(
-        shown,
+        styled_shown,
         hide_index=True,
         use_container_width=True,
         column_config={
@@ -307,29 +306,6 @@ with st.expander("How the adjustment works"):
         - **Bird average:** each player's runs conceded in a calendar year are scaled by the selected target-era bowling-average baseline relative to that year's ODI baseline; wickets remain the denominator.
         - **Bird strike rate:** wickets are translated using that calendar year's ODI strike-rate baseline compared with the target-era baseline; balls remain the exposure.
         - **Bird economy:** runs conceded in each calendar year are scaled by the target-era economy baseline relative to that year's ODI baseline; legal balls remain the exposure.
-        - **Positive “vs target %” means better than the target-era average.** For bowling average and strike rate, lower raw values are better.
-
         The calculation uses scorecard data. It does not include delivery-by-delivery context.
         """
     )
-
-with st.expander("Data coverage and checks"):
-    st.write(f"Unique match IDs in register: {audit['match_ids_in_register']:,}")
-    st.write(f"Dated matches used: {audit['dated_matches']:,}")
-    st.write(f"Matches with batting or bowling player cards: {audit['matches_with_player_cards']:,}")
-    st.write(f"Usable batting rows / unique batters: {audit['usable_batting_rows']:,} / {audit['batters_with_rows']:,}")
-    st.write(f"Usable bowling rows / unique bowlers: {audit['usable_bowling_rows']:,} / {audit['bowlers_with_rows']:,}")
-    st.write(f"Afghanistan matches added to the register: {audit['afghanistan_match_rows']:,}")
-    st.write(f"Afghanistan scorecard rows loaded: {audit['afghanistan_batting_scorecard_rows']:,} batting, {audit['afghanistan_bowling_scorecard_rows']:,} bowling")
-    st.write(f"Afghanistan matches with player scorecards: {audit['afghanistan_matches_with_scorecards']:,} of {audit['afghanistan_match_rows']:,}")
-    st.write(f"Additional no-result ODI records without player scorecards: {audit['result_only_matches_added']:,}")
-    st.write(f"Coverage dates: {batting['Match Date'].min().date()} to {batting['Match Date'].max().date()}")
-    st.write(f"Blank match rows excluded: {audit['blank_match_rows']:,}")
-    st.write(f"Unplayed batting rows excluded: {audit['unplayed_batting_rows_removed']:,}")
-    st.write(f"Blank bowling rows excluded: {audit['blank_bowling_rows_removed']:,}")
-    st.write(f"Unmatched batter IDs: {audit['unmapped_batters']:,}")
-    st.write(f"Unmatched bowler IDs: {audit['unmapped_bowlers']:,}")
-    st.write(f"Played batting rows missing fours or sixes: {audit['batting_boundary_splits_missing']:,}")
-    st.write(f"Bowling rows missing dots, fours, or sixes: {audit['bowling_splits_missing']:,}")
-    st.write("Cricsheet delivery archive rebuilt: 2,641 matches, 2002-06-27 to 2026-12-10")
-    st.caption("Core scorecard inputs used by Zulu/Bird (runs, balls, outs, wickets, and runs conceded) are required for each usable row. Historical scorecards do not provide every optional split; Afghanistan scorecards also omit bowling dot and boundary splits.")
