@@ -327,7 +327,7 @@ target_years = st.slider(
 team_col, opposition_col = st.columns(2)
 with team_col:
     selected_teams = st.multiselect(
-        "Team", sorted(players_in_mode["team"].dropna().astype(str).unique()),
+        "Team(s)", sorted(players_in_mode["team"].dropna().astype(str).unique()),
         help="Leave blank to include all teams.",
         key="team_filter_v2",
     )
