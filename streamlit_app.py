@@ -8,6 +8,20 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 FIRST_YEAR = 1971
 LAST_YEAR = 2026
+TEAM_ABBREVIATIONS = {
+    "Afghanistan": "AFG", "Africa XI": "AFR XI", "Asia XI": "ASIA XI",
+    "Australia": "AUS", "Bangladesh": "BAN", "Bermuda": "BER",
+    "Canada": "CAN", "East Africa": "EAF", "England": "ENG",
+    "Hong Kong": "HK", "ICC World XI": "ICC XI", "India": "IND",
+    "Ireland": "IRE", "Italy": "ITA", "Jersey": "JER", "Kenya": "KEN",
+    "Kuwait": "KUW", "Namibia": "NAM", "Nepal": "NEP",
+    "Netherlands": "NED", "New Zealand": "NZ", "Oman": "OMA",
+    "P.N.G.": "PNG", "Pakistan": "PAK", "Scotland": "SCO",
+    "South Africa": "SA", "Sri Lanka": "SL", "U.A.E.": "UAE",
+    "United Arab Emirates": "UAE", "U.S.A.": "USA",
+    "United States of America": "USA", "Uganda": "UGA",
+    "West Indies": "WI", "Zimbabwe": "ZIM",
+}
 
 st.set_page_config(page_title="Bird & Zulu ODI Numbers", layout="centered")
 
@@ -56,6 +70,8 @@ def load_data():
     batting["opposition"] = pd.NA
     batting.loc[batting["team"].eq(batting["Team1 Name"]), "opposition"] = batting["Team2 Name"]
     batting.loc[batting["team"].eq(batting["Team2 Name"]), "opposition"] = batting["Team1 Name"]
+    batting["team"] = batting["team"].replace(TEAM_ABBREVIATIONS)
+    batting["opposition"] = batting["opposition"].replace(TEAM_ABBREVIATIONS)
     batting["host_country"] = batting["Match Venue (Country)"].fillna("Unknown")
     batting["player"] = batting["player_id"].map(name_map)
     batting["player"] = batting["player"].fillna(batting["player_id"].map(lambda x: f"Player ID {x}"))
@@ -73,6 +89,8 @@ def load_data():
     bowling["opposition"] = bowling["opposition"].fillna(
         bowling["Team2 Name"].where(bowling["team"].eq(bowling["Team1 Name"]))
     )
+    bowling["team"] = bowling["team"].replace(TEAM_ABBREVIATIONS)
+    bowling["opposition"] = bowling["opposition"].replace(TEAM_ABBREVIATIONS)
     bowling["host_country"] = bowling["Match Venue (Country)"].fillna("Unknown")
     bowling["player"] = bowling["player_id"].map(name_map)
     bowling["player"] = bowling["player"].fillna(bowling["player_id"].map(lambda x: f"Player ID {x}"))
@@ -107,7 +125,10 @@ def era_key(years):
     return years
 
 
-def filter_match_rows(rows, teams=None, oppositions=None, host_countries=None, innings=None, positions=None):
+def filter_match_rows(
+    rows, teams=None, oppositions=None, host_countries=None, innings=None,
+    positions=None, keeper_filter="All players",
+):
     filtered = rows
     if teams:
         filtered = filtered.loc[filtered["team"].isin(teams)]
@@ -119,15 +140,25 @@ def filter_match_rows(rows, teams=None, oppositions=None, host_countries=None, i
         filtered = filtered.loc[filtered["innings"].isin(innings)]
     if positions:
         filtered = filtered.loc[filtered["batting_position"].isin(positions)]
+    if keeper_filter != "All players" and "designated_wicketkeeper" in filtered.columns:
+        is_keeper = keeper_filter == "Wicketkeepers only"
+        filtered = filtered.loc[
+            filtered["designated_wicketkeeper"].astype(str).str.lower().isin(
+                ["true", "1", "yes"] if is_keeper else ["false", "0", "no"]
+            )
+        ]
     return filtered
 
 
 def make_batting_table(
     batting, career_years, target_years, teams=None, oppositions=None,
     host_countries=None, innings=None, positions=None, by_year=False,
+    keeper_filter="All players",
 ):
     base = batting.loc[batting["year"].between(*career_years)].copy()
-    base = filter_match_rows(base, teams, oppositions, host_countries, innings, positions)
+    base = filter_match_rows(
+        base, teams, oppositions, host_countries, innings, positions, keeper_filter
+    )
     target = batting.loc[batting["year"].between(*target_years)]
     target_runs = target["runs"].sum()
     target_outs = target["is_out"].sum()
@@ -167,9 +198,13 @@ def make_batting_table(
 def make_bowling_table(
     bowling, career_years, target_years, teams=None, oppositions=None,
     host_countries=None, innings=None, by_year=False,
+    keeper_filter="All players",
 ):
     base = bowling.loc[bowling["year"].between(*career_years)].copy()
-    base = filter_match_rows(base, teams, oppositions, host_countries, innings)
+    base = filter_match_rows(
+        base, teams, oppositions, host_countries, innings,
+        keeper_filter=keeper_filter,
+    )
     target = bowling.loc[bowling["year"].between(*target_years)]
     target_runs = target["conceded"].sum()
     target_wickets = target["wickets"].sum()
@@ -223,18 +258,19 @@ st.title("Bird & Zulu ODI Numbers")
 mode = st.selectbox("Batting or Bowling", ["Batting", "Bowling"])
 career_years = st.slider(
     "Select years", FIRST_YEAR, LAST_YEAR, (FIRST_YEAR, LAST_YEAR),
-    help="Choose the years included in the player figures.",
+    help="Choose the years to include in the statistics.",
 )
 if mode == "Batting":
     players_in_mode = batting
 else:
     players_in_mode = bowling
 
-view = st.selectbox("Overall or By Year", ["Overall", "By Year"])
+view = st.selectbox("View", ["Overall", "By Year"])
 by_year = view == "By Year"
 target_years = st.slider(
-    "Comparison era", FIRST_YEAR, LAST_YEAR, (2016, LAST_YEAR),
-    help="Choose the years used as the ODI comparison baseline.",
+    "Select Era Adjustment Baseline (Default is 2016-Now):",
+    FIRST_YEAR, LAST_YEAR, (2016, LAST_YEAR),
+    help="Choose the ODI seasons used as the adjustment baseline.",
 )
 selected_teams = st.multiselect(
     "Team", sorted(players_in_mode["team"].dropna().astype(str).unique()),
@@ -247,6 +283,15 @@ selected_oppositions = st.multiselect(
 selected_host_countries = st.multiselect(
     "Host country", sorted(players_in_mode["host_country"].dropna().astype(str).unique()),
     help="Leave empty to include every host country.",
+)
+keeper_data_available = "designated_wicketkeeper" in players_in_mode.columns
+keeper_filter = st.selectbox(
+    "Designated wicketkeeper",
+    ["All players", "Wicketkeepers only", "Non-wicketkeepers only"],
+    disabled=not keeper_data_available,
+    help=("Filter by the player designated as wicketkeeper for each match."
+          if keeper_data_available else
+          "The current ODI files do not record the designated wicketkeeper for each match, so this filter is unavailable."),
 )
 selected_innings_labels = st.multiselect("Innings", ["1st innings", "2nd innings"])
 selected_innings = [1 if value == "1st innings" else 2 for value in selected_innings_labels]
@@ -289,14 +334,15 @@ if mode == "Batting":
         innings=selected_innings,
         positions=selected_positions,
         by_year=by_year,
+        keeper_filter=keeper_filter,
     )
     if target_stats is None:
-        st.warning("There is not enough batting data in the selected comparison era.")
+        st.warning("No batting data is available for the selected adjustment baseline.")
         st.stop()
     st.subheader("Batting Leaderboard")
     st.caption(
-        "Ranked by runs scored within each year." if by_year
-        else "Ranked by career runs scored. Zulu average and strike rate are included for comparison."
+        "Players are ranked by runs within each year." if by_year
+        else "Players are ranked by career runs. Zulu average and strike rate are also shown."
     )
     table = table.loc[(table["Runs"] >= min_runs) & (table["Inns"] >= min_inns)].copy()
     table = table.sort_values((["year", "Runs"] if by_year else ["Runs"]), ascending=([True, False] if by_year else False), na_position="last")
@@ -329,7 +375,7 @@ if mode == "Batting":
             "Zulu strike rate": st.column_config.NumberColumn("Zulu Strike Rate", format="%.2f"),
         },
     )
-    st.download_button("Download table as CSV", shown.to_csv(index=False).encode("utf-8"), "zulu_numbers_batting.csv", "text/csv")
+    st.download_button("Download CSV", shown.to_csv(index=False).encode("utf-8"), "zulu_numbers_batting.csv", "text/csv")
 else:
     table, target_stats = make_bowling_table(
         bowling, career_years, target_years,
@@ -338,14 +384,15 @@ else:
         host_countries=selected_host_countries,
         innings=selected_innings,
         by_year=by_year,
+        keeper_filter=keeper_filter,
     )
     if target_stats is None:
-        st.warning("There is not enough bowling data in the selected comparison era.")
+        st.warning("No bowling data is available for the selected adjustment baseline.")
         st.stop()
     st.subheader("Bowling Leaderboard")
     st.caption(
-        "Ranked by wickets taken within each year." if by_year
-        else "Ranked by career wickets taken. Bird average, strike rate and economy are included for comparison."
+        "Players are ranked by wickets within each year." if by_year
+        else "Players are ranked by career wickets. Bird average, strike rate and economy are also shown."
     )
     table = table.loc[(table["Wickets"] >= min_wickets) & (table["Inns"] >= min_inns) & (table["Balls"] >= min_balls)].copy()
     table = table.sort_values((["year", "Wickets"] if by_year else ["Wickets"]), ascending=([True, False] if by_year else False), na_position="last")
@@ -381,18 +428,18 @@ else:
             "Bird economy": st.column_config.NumberColumn("Bird Economy", format="%.2f"),
         },
     )
-    st.download_button("Download table as CSV", shown.to_csv(index=False).encode("utf-8"), "bird_numbers_bowling.csv", "text/csv")
+    st.download_button("Download CSV", shown.to_csv(index=False).encode("utf-8"), "bird_numbers_bowling.csv", "text/csv")
 
 with st.expander("How the adjustments work"):
     st.markdown(
         """
-        The model adjusts each career year for that year's ODI conditions, then expresses the results against the comparison era you selected.
+        For each year of a player's career, the model adjusts their figures for that season's ODI conditions and scales them to the selected baseline.
 
-        - **Zulu average and strike rate:** Runs are adjusted for each year's ODI batting average and strike rate. Dismissals and balls faced stay unchanged.
-        - **Bird average:** Runs conceded are adjusted for each year's ODI bowling average. Wickets stay unchanged.
-        - **Bird strike rate:** Wickets are adjusted using the ratio between each career year's and the comparison era's ODI bowling strike rates. Balls bowled stay unchanged.
-        - **Bird economy:** Runs conceded are adjusted for each year's ODI economy rate. Legal balls bowled stay unchanged.
+        - **Zulu average and strike rate:** Runs are adjusted for each year's ODI batting average and strike rate. Dismissals and balls faced remain unchanged.
+        - **Bird average:** Runs conceded are adjusted for each year's ODI bowling average. Wickets remain unchanged.
+        - **Bird strike rate:** Wickets are adjusted using the ratio between the career year's and baseline's ODI bowling strike rates. Balls bowled remain unchanged.
+        - **Bird economy:** Runs conceded are adjusted for each year's ODI economy rate. Legal balls bowled remain unchanged.
 
-        The model uses scorecard statistics. It does not use ball-by-ball data.
+        The model uses scorecard statistics, not ball-by-ball data.
         """
     )
