@@ -22,6 +22,18 @@ TEAM_ABBREVIATIONS = {
     "United States of America": "USA", "Uganda": "UGA",
     "West Indies": "WI", "Zimbabwe": "ZIM",
 }
+BOWLING_TYPE_OVERRIDES = {
+    "NLTC Perera": "Pace",
+    "MF Maharoof": "Pace",
+    "CRD Fernando": "Pace",
+    "RAS Lakmal": "Pace",
+    "WB Rankin": "Pace",
+    "PVD Chameera": "Pace",
+    "PWH de Silva": "Spin",
+    "AG Cremer": "Spin",
+    "HMRKB Herath": "Spin",
+    "MG Erasmus": "Spin",
+}
 
 st.set_page_config(page_title="Bird & Zulu ODI Numbers", layout="centered")
 
@@ -97,7 +109,7 @@ def load_data():
         player_names.drop_duplicates("player_id").set_index("player_id")["bowling_style"]
     )
     style_text = bowling["bowling_style"].fillna("").str.lower().str.replace("-", " ", regex=False)
-    spin_pattern = r"offbreak|legbreak|orthodox|wrist\s*spin|googly|chinaman|slow"
+    spin_pattern = r"off\s*break|leg\s*break|orthodox|wrist\s*spin|googly|chinaman|slow"
     pace_pattern = r"medium|fast|seam"
     bowling["bowling_type"] = "Unknown"
     bowling.loc[style_text.str.contains(spin_pattern, regex=True), "bowling_type"] = "Spin"
@@ -106,6 +118,9 @@ def load_data():
         & ~style_text.str.contains(spin_pattern, regex=True),
         "bowling_type",
     ] = "Pace"
+    override_types = bowling["player"].map(BOWLING_TYPE_OVERRIDES)
+    has_override = override_types.notna()
+    bowling.loc[has_override, "bowling_type"] = override_types.loc[has_override]
     bowling["team"] = bowling["team"].fillna("Unknown")
     bowling["innings_count"] = 1
 
