@@ -1,9 +1,7 @@
 from pathlib import Path
-from html import escape
 
 import pandas as pd
 import streamlit as st
-import streamlit.components.v1 as components
 
 
 ROOT = Path(__file__).resolve().parent
@@ -11,48 +9,7 @@ DATA = ROOT / "data"
 FIRST_YEAR = 1971
 LAST_YEAR = 2026
 
-st.set_page_config(page_title="Bird & Zulu ODI Numbers", page_icon="🏏", layout="centered")
-st.markdown(
-    """
-    <style>
-    :root {
-        color-scheme: light !important;
-        --background-color: #ffffff !important;
-        --secondary-background-color: #ffffff !important;
-        --text-color: #111111 !important;
-        --primary-color: #c13b50 !important;
-    }
-    html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"], .stApp {
-        background: #ffffff !important; color: #111111 !important;
-    }
-    [data-testid="stHeader"] { background: #ffffff !important; }
-    [data-testid="stSidebar"] { display: none; }
-    .block-container { padding-top: 3.2rem; padding-bottom: 2rem; max-width: 760px; }
-    h1, h2, h3, p, label, [data-testid="stWidgetLabel"], [data-testid="stCaptionContainer"], [data-testid="stMarkdownContainer"] {
-        color: #111111 !important;
-    }
-    [data-baseweb="select"] > div, [data-baseweb="input"] > div, [data-testid="stTextInput"] input, input, textarea {
-        background: #ffffff !important; color: #111111 !important; border-color: #d0d0d0 !important;
-        box-shadow: none !important;
-    }
-    [data-baseweb="select"] *, [data-baseweb="input"] *, input, textarea {
-        background-color: #ffffff !important; color: #111111 !important;
-    }
-    [data-baseweb="select"] svg, [data-baseweb="select"] svg * {
-        color: #111111 !important; fill: #111111 !important; stroke: #111111 !important;
-    }
-    [data-testid="stExpander"] details,
-    [data-testid="stDataFrame"], [data-testid="stTable"],
-    [data-testid="stVerticalBlockBorderWrapper"] {
-        background: #ffffff !important; color: #111111 !important; border-color: #dedede !important;
-    }
-    [data-testid="stSlider"] [data-baseweb="slider"] [role="slider"] { background-color: #c13b50 !important; border-color: #c13b50 !important; }
-    [data-testid="stSlider"] [data-baseweb="slider"] [data-testid="stSliderTrack"] { background: #dedede !important; }
-    .stDownloadButton button { color: #111111 !important; background: #ffffff !important; border: 1px solid #d0d0d0 !important; border-radius: 4px; }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+st.set_page_config(page_title="Bird & Zulu ODI Numbers", layout="wide")
 
 
 @st.cache_data(show_spinner="Loading ODI scorecards…")
@@ -213,79 +170,55 @@ def make_bowling_table(bowling, career_years, target_years):
     return out, {"avg": target_avg, "sr": target_sr, "econ": target_econ}
 
 
-def render_leaderboard(frame, integer_columns, decimal_columns):
-    headers = "".join(f"<th>{escape(str(column))}</th>" for column in frame.columns)
-    rows = []
-    for values in frame.itertuples(index=False, name=None):
-        cells = []
-        for column, value in zip(frame.columns, values):
-            if pd.isna(value):
-                text = ""
-            elif column in integer_columns:
-                text = f"{int(value):,}"
-            elif column in decimal_columns:
-                text = f"{float(value):.2f}"
-            else:
-                text = str(value)
-            cells.append(f"<td>{escape(text)}</td>")
-        rows.append("<tr>" + "".join(cells) + "</tr>")
-
-    table_html = f"""
-    <!doctype html><html><head><meta charset="utf-8"><style>
-    * {{ box-sizing: border-box; }}
-    html, body {{ margin: 0; padding: 0; background: #fff; color: #111; font: 14px Arial, sans-serif; }}
-    .table-wrap {{ width: 100%; height: 500px; overflow: auto; background: #fff; }}
-    table {{ border-collapse: collapse; width: max-content; min-width: 100%; background: #fff; }}
-    thead th {{ position: sticky; top: 0; z-index: 1; background: #fff !important; color: #111 !important; }}
-    th, td {{ padding: 10px 12px; border-bottom: 1px solid #dedede; text-align: left; white-space: nowrap; background: #fff !important; color: #111 !important; }}
-    th {{ font-weight: 600; border-bottom: 1px solid #bdbdbd; }}
-    td:first-child, th:first-child {{ text-align: right; }}
-    tr:hover td {{ background: #fff !important; }}
-    </style></head><body><div class="table-wrap"><table><thead><tr>{headers}</tr></thead>
-    <tbody>{''.join(rows)}</tbody></table></div></body></html>
-    """
-    components.html(table_html, height=510, scrolling=False)
-
-
 try:
     batting, bowling, audit = load_data()
 except FileNotFoundError as exc:
     st.error(f"Could not find a required source file: {exc.filename}")
     st.stop()
 
+with st.sidebar:
+    st.title("Filters")
+    mode = st.radio("Performance Analysis", ["Batting", "Bowling"])
+    player_scope = st.radio("Player Scope", ["All Players", "Individual Player"])
+
+    if mode == "Batting":
+        players_in_mode = batting
+    else:
+        players_in_mode = bowling
+
+    selected_player = None
+    if player_scope == "Individual Player":
+        player_options = sorted(players_in_mode["player"].dropna().unique().tolist())
+        selected_player = st.selectbox("Player", player_options)
+
+    career_years = st.slider(
+        "Career Years", FIRST_YEAR, LAST_YEAR, (FIRST_YEAR, LAST_YEAR),
+        help="Choose the years to include in the player's career figures.",
+    )
+    target_years = st.slider(
+        "Comparison Era", FIRST_YEAR, LAST_YEAR, (2016, LAST_YEAR),
+        help="Choose the years used as the ODI comparison baseline.",
+    )
+
+    if mode == "Batting":
+        min_runs = st.number_input("Minimum Runs Scored", min_value=0, value=1000, step=100)
+        min_inns = st.number_input("Minimum Innings Batted", min_value=0, value=30, step=5)
+    else:
+        min_wickets = st.number_input("Minimum Wickets Taken", min_value=0, value=50, step=5)
+        min_inns = st.number_input("Minimum Bowling Innings", min_value=0, value=30, step=5)
+        min_balls = st.number_input("Minimum Balls Bowled", min_value=0, value=600, step=60)
+
 st.title("Bird & Zulu ODI Numbers")
-mode = st.selectbox("View", ["Batting · Zulu", "Bowling · Bird"])
-career_years = st.slider(
-    "Career years", FIRST_YEAR, LAST_YEAR, (FIRST_YEAR, LAST_YEAR),
-    help="Choose the years to include in each player's career statistics.",
-)
-players_in_mode = batting if mode.startswith("Batting") else bowling
-player_options = ["All players"] + sorted(players_in_mode["player"].dropna().unique().tolist())
-selected_player = st.selectbox("Player", player_options, index=0)
-if mode.startswith("Batting"):
-    max_player_runs = int(batting.groupby("player_id")["runs"].sum().max())
-    min_runs = st.slider("Minimum career runs", 0, max(1000, max_player_runs), 1000, step=100)
-else:
-    max_player_wickets = int(bowling.groupby("player_id")["wickets"].sum().max())
-    min_wickets = st.slider("Minimum career wickets", 0, max(50, max_player_wickets), 50, step=5)
 
-target_years = st.slider(
-    "Comparison era", FIRST_YEAR, LAST_YEAR, (2016, LAST_YEAR),
-    help="Choose the years whose ODI averages will be used as the baseline.",
-)
-# Compare each player's performance with the ODI baseline in that same calendar year.
-
-if mode.startswith("Batting"):
+if mode == "Batting":
     table, target_stats = make_batting_table(batting, career_years, target_years)
     if target_stats is None:
         st.warning("There is not enough batting data in the selected comparison era.")
         st.stop()
-    st.subheader("Batting leaderboard")
-    st.caption("Batting figures are adjusted to the selected comparison era.")
-    max_innings = int(table["Inns"].max()) if not table.empty else 30
-    min_inns = st.slider("Minimum innings played", 0, max(30, max_innings), 30, step=5)
+    st.subheader("Batting Leaderboard")
+    st.caption("Compare batters by raw ODI figures and era-adjusted Zulu average and strike rate.")
     table = table.loc[(table["Runs"] >= min_runs) & (table["Inns"] >= min_inns)].copy()
-    if selected_player != "All players":
+    if selected_player is not None:
         table = table.loc[table["Player"] == selected_player].copy()
     table = table.sort_values("Zulu Avg", ascending=False, na_position="last")
     table.insert(0, "Rank", range(1, len(table) + 1))
@@ -295,25 +228,32 @@ if mode.startswith("Batting"):
         "Average": "Batting average", "Strike Rate": "Batting strike rate",
         "Zulu Avg": "Zulu average", "Zulu SR": "Zulu strike rate",
     })
-    render_leaderboard(
+    st.dataframe(
         shown,
-        integer_columns={"Rank", "Innings", "Runs", "Balls faced", "Dismissals"},
-        decimal_columns={"Batting average", "Batting strike rate", "Zulu average", "Zulu strike rate"},
+        hide_index=True,
+        use_container_width=True,
+        column_config={
+            "Rank": st.column_config.NumberColumn("Rank", format="%d"),
+            "Innings": st.column_config.NumberColumn("Innings", format="%d"),
+            "Runs": st.column_config.NumberColumn("Runs Scored", format="%d"),
+            "Balls faced": st.column_config.NumberColumn("Balls Faced", format="%d"),
+            "Dismissals": st.column_config.NumberColumn("Dismissals", format="%d"),
+            "Batting average": st.column_config.NumberColumn("Batting Average", format="%.2f"),
+            "Batting strike rate": st.column_config.NumberColumn("Strike Rate", format="%.2f"),
+            "Zulu average": st.column_config.NumberColumn("Zulu Average", format="%.2f"),
+            "Zulu strike rate": st.column_config.NumberColumn("Zulu Strike Rate", format="%.2f"),
+        },
     )
-    st.download_button("Download CSV", shown.to_csv(index=False).encode("utf-8"), "zulu_numbers_batting.csv", "text/csv")
+    st.download_button("Download table as CSV", shown.to_csv(index=False).encode("utf-8"), "zulu_numbers_batting.csv", "text/csv")
 else:
     table, target_stats = make_bowling_table(bowling, career_years, target_years)
     if target_stats is None:
         st.warning("There is not enough bowling data in the selected comparison era.")
         st.stop()
-    st.subheader("Bowling leaderboard")
-    st.caption("Bowling figures are adjusted to the selected comparison era.")
-    max_innings = int(table["Inns"].max()) if not table.empty else 30
-    max_balls = int(table["Balls"].max()) if not table.empty else 600
-    min_inns = st.slider("Minimum innings played", 0, max(30, max_innings), 30, step=5)
-    min_balls = st.slider("Minimum balls bowled", 0, max(600, max_balls), 600, step=60)
+    st.subheader("Bowling Leaderboard")
+    st.caption("Compare bowlers by raw ODI figures and era-adjusted Bird average, strike rate and economy rate.")
     table = table.loc[(table["Wickets"] >= min_wickets) & (table["Inns"] >= min_inns) & (table["Balls"] >= min_balls)].copy()
-    if selected_player != "All players":
+    if selected_player is not None:
         table = table.loc[table["Player"] == selected_player].copy()
     table = table.sort_values("Bird Avg", ascending=True, na_position="last")
     table.insert(0, "Rank", range(1, len(table) + 1))
@@ -324,12 +264,25 @@ else:
         "Economy": "Economy rate", "Bird Avg": "Bird average",
         "Bird SR": "Bird strike rate", "Bird Economy": "Bird economy",
     })
-    render_leaderboard(
+    st.dataframe(
         shown,
-        integer_columns={"Rank", "Innings", "Wickets", "Balls bowled", "Runs conceded"},
-        decimal_columns={"Bowling average", "Bowling strike rate", "Economy rate", "Bird average", "Bird strike rate", "Bird economy"},
+        hide_index=True,
+        use_container_width=True,
+        column_config={
+            "Rank": st.column_config.NumberColumn("Rank", format="%d"),
+            "Innings": st.column_config.NumberColumn("Innings", format="%d"),
+            "Wickets": st.column_config.NumberColumn("Wickets", format="%d"),
+            "Balls bowled": st.column_config.NumberColumn("Balls Bowled", format="%d"),
+            "Runs conceded": st.column_config.NumberColumn("Runs Conceded", format="%d"),
+            "Bowling average": st.column_config.NumberColumn("Bowling Average", format="%.2f"),
+            "Bowling strike rate": st.column_config.NumberColumn("Bowling Strike Rate", format="%.2f"),
+            "Economy rate": st.column_config.NumberColumn("Economy Rate", format="%.2f"),
+            "Bird average": st.column_config.NumberColumn("Bird Average", format="%.2f"),
+            "Bird strike rate": st.column_config.NumberColumn("Bird Strike Rate", format="%.2f"),
+            "Bird economy": st.column_config.NumberColumn("Bird Economy", format="%.2f"),
+        },
     )
-    st.download_button("Download CSV", shown.to_csv(index=False).encode("utf-8"), "bird_numbers_bowling.csv", "text/csv")
+    st.download_button("Download table as CSV", shown.to_csv(index=False).encode("utf-8"), "bird_numbers_bowling.csv", "text/csv")
 
 with st.expander("How the adjustments work"):
     st.markdown(
