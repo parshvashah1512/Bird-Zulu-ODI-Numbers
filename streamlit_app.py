@@ -831,16 +831,16 @@ else:
     )
     st.download_button("Download CSV", shown.to_csv(index=False).encode("utf-8"), "bird_numbers_bowling.csv", "text/csv")
 
-with st.expander("How the adjustments work"):
+with st.expander("Adjustment Methodology"):
     st.markdown(
         """
-        For each year of a player's career, the model adjusts their figures for that season's ODI conditions and scales them to the selected baseline.
+        For each season of a player’s ODI career, the model normalizes their statistics to the ODI conditions of the selected baseline period.
 
-        - **Zulu Average and Zulu SR:** Runs are adjusted for each year's ODI batting average and SR. Dismissals and balls faced remain unchanged.
-        - **Bird average:** Runs conceded are adjusted for each year's ODI bowling average. Wickets remain unchanged.
-        - **Bird SR:** Wickets are adjusted using the ratio between the career year's and baseline's ODI bowling SR. Balls bowled remain unchanged.
-        - **Bird ER:** Runs conceded are adjusted for each year's ODI ER. Legal balls bowled remain unchanged.
+        - **Zulu Average and Zulu SR:** Runs are adjusted using that season’s ODI batting average and strike rate relative to the baseline. Dismissals and balls faced remain unchanged.
+        - **Bird Average:** Runs conceded are adjusted using that season’s ODI bowling average relative to the baseline. Wickets remain unchanged.
+        - **Bird SR:** Wickets are adjusted using the ratio between that season’s and the baseline’s ODI bowling strike rates. Balls bowled remain unchanged.
+        - **Bird ER:** Runs conceded are adjusted using that season’s ODI economy rate relative to the baseline. Legal balls bowled remain unchanged.
 
-        The model uses scorecard statistics, not ball-by-ball data.
+        The model uses scorecard statistics and season-level ODI averages; it does not use ball-by-ball data.
         """
     )
