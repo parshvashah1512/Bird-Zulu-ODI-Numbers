@@ -393,17 +393,17 @@ if mode == "Batting":
         st.stop()
     st.subheader("Batting Leaderboard")
     st.caption(
-        "Years are shown newest first; players are ranked by runs within each year." if by_year
+        "Player-year rows are ranked by runs scored, highest first." if by_year
         else "Players are ranked by career runs. Zulu average and strike rate are also shown."
     )
     table = table.loc[(table["Runs"] >= min_runs) & (table["Inns"] >= min_inns)].copy()
     table = table.sort_values(
-        ["year", "Runs"] if by_year else ["Runs"],
+        ["Runs", "year"] if by_year else ["Runs"],
         ascending=[False, False] if by_year else False,
         na_position="last",
     )
     if by_year:
-        table.insert(0, "Rank", table.groupby("year").cumcount() + 1)
+        table.insert(0, "Rank", range(1, len(table) + 1))
         table = table.rename(columns={"year": "Year"})
         shown = table[["Rank", "Year", "Player", "Teams", "Inns", "Runs", "Balls", "Outs", "Average", "Strike Rate", "Zulu Avg", "Zulu SR"]]
     else:
@@ -446,17 +446,17 @@ else:
         st.stop()
     st.subheader("Bowling Leaderboard")
     st.caption(
-        "Years are shown newest first; players are ranked by wickets within each year." if by_year
+        "Player-year rows are ranked by wickets taken, highest first." if by_year
         else "Players are ranked by career wickets. Bird average, strike rate and economy are also shown."
     )
     table = table.loc[(table["Wickets"] >= min_wickets) & (table["Inns"] >= min_inns) & (table["Balls"] >= min_balls)].copy()
     table = table.sort_values(
-        ["year", "Wickets"] if by_year else ["Wickets"],
+        ["Wickets", "year"] if by_year else ["Wickets"],
         ascending=[False, False] if by_year else False,
         na_position="last",
     )
     if by_year:
-        table.insert(0, "Rank", table.groupby("year").cumcount() + 1)
+        table.insert(0, "Rank", range(1, len(table) + 1))
         table = table.rename(columns={"year": "Year"})
         shown = table[["Rank", "Year", "Player", "Teams", "Bowling_Type", "Inns", "Wickets", "Balls", "Runs_Conceded", "Average", "Strike Rate", "Economy", "Bird Avg", "Bird SR", "Bird Economy"]]
     else:
