@@ -54,7 +54,6 @@ BOWLING_TYPE_OVERRIDES = {
     "GK Bose": "Spin",
     "B Sai Sudharsan": "Spin",
     "Gurkeerat Singh": "Spin",
-    "Saba Karim": "Unclassified",
     # Exact scorecard names for a few players whose source names differ from
     # the abbreviated forms used in the manual classification lists.
     "Mohammad Nawaz (3)": "Spin",
@@ -441,6 +440,9 @@ def load_data():
     bowling["opposition"] = bowling["opposition"].replace(TEAM_ABBREVIATIONS)
     bowling["player"] = bowling["player_id"].map(name_map)
     bowling["player"] = bowling["player"].fillna(bowling["player_id"].map(lambda x: f"Player ID {x}"))
+    # Saba Karim did not bowl in international cricket; exclude the source's
+    # erroneous bowling-card row rather than showing him as a bowler.
+    bowling = bowling.loc[~bowling["player"].eq("Saba Karim")].copy()
     bowling["bowling_style"] = bowling["player_id"].map(
         player_names.drop_duplicates("player_id").set_index("player_id")["bowling_style"]
     )
@@ -459,7 +461,6 @@ def load_data():
     bowling.loc[has_override, "bowling_type"] = override_types.loc[has_override]
     bowling.loc[bowling["player"].isin(ADDITIONAL_PACE_BOWLERS), "bowling_type"] = "Pace"
     bowling.loc[bowling["player"].isin(ADDITIONAL_SPIN_BOWLERS), "bowling_type"] = "Spin"
-    bowling.loc[bowling["player"].eq("Saba Karim"), "bowling_type"] = "Unclassified"
     bowling["team"] = bowling["team"].fillna("Unknown")
     bowling["innings_count"] = 1
 
@@ -654,7 +655,7 @@ with opposition_col:
 selected_bowling_type = "All Styles"
 if mode == "Bowling":
     selected_bowling_type = st.selectbox(
-        "Bowling Style", ["All Styles", "Pace", "Spin", "Unclassified"],
+        "Bowling Style", ["All Styles", "Pace", "Spin"],
         help="Classified from the bowler's recorded bowling style.",
         key="bowling_style_filter_v2",
     )
