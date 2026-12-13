@@ -13,17 +13,24 @@ st.set_page_config(page_title="Bird & Zulu ODI Numbers", page_icon="🏏", layou
 st.markdown(
     """
     <style>
-    .stApp { background: #ffffff; color: #262730; }
-    [data-testid="stHeader"] { background: rgba(255,255,255,.96); }
+    :root { color-scheme: light !important; }
+    html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"], .stApp {
+        background: #ffffff !important; color: #262730 !important;
+    }
+    [data-testid="stHeader"] { background: #ffffff !important; }
     [data-testid="stSidebar"] { display: none; }
-    .block-container { padding-top: 3.4rem; padding-bottom: 2rem; max-width: 760px; }
-    h1 { font-size: 2.35rem !important; font-weight: 700 !important; letter-spacing: -.035em; margin-bottom: 1.2rem !important; }
-    h2, h3 { color: #262730; }
-    [data-testid="stSlider"] [data-baseweb="slider"] [role="slider"] { background-color: #c13b50; border-color: #c13b50; }
-    [data-testid="stSlider"] [data-baseweb="slider"] div[data-testid="stTickBar"] { background: #c13b50; }
-    div[data-testid="stDataFrame"] { border: 0; }
-    div[data-testid="stDataFrame"] [data-testid="stTable"] { border: 0; }
-    .stDownloadButton button { border-radius: 4px; }
+    .block-container { padding-top: 3.2rem; padding-bottom: 2rem; max-width: 760px; }
+    h1 { color: #262730 !important; font-size: 2.35rem !important; font-weight: 700 !important; letter-spacing: -.035em; margin-bottom: 1.2rem !important; }
+    h2, h3, p, label, [data-testid="stWidgetLabel"], [data-testid="stCaptionContainer"] { color: #262730 !important; }
+    [data-baseweb="select"] > div, [data-baseweb="input"] > div, input, textarea {
+        background: #ffffff !important; color: #262730 !important; border-color: #d0d0d0 !important;
+    }
+    [data-baseweb="select"] *, [data-baseweb="input"] *, input, textarea { color: #262730 !important; }
+    [data-testid="stExpander"] details { background: #ffffff !important; border: 1px solid #dedede !important; }
+    [data-testid="stSlider"] [data-baseweb="slider"] [role="slider"] { background-color: #c13b50 !important; border-color: #c13b50 !important; }
+    [data-testid="stSlider"] [data-baseweb="slider"] div[data-testid="stTickBar"] { background: #c13b50 !important; }
+    div[data-testid="stDataFrame"] { border: 0 !important; }
+    .stDownloadButton button { color: #262730 !important; background: #ffffff !important; border: 1px solid #d0d0d0 !important; border-radius: 4px; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -103,11 +110,11 @@ def load_data():
     return batting, bowling, audit
 
 
-def era_key(years, block_size):
-    return (years // block_size) * block_size
+def era_key(years):
+    return years
 
 
-def make_batting_table(batting, career_years, target_years, block_size):
+def make_batting_table(batting, career_years, target_years):
     base = batting.loc[batting["year"].between(*career_years)].copy()
     target = batting.loc[batting["year"].between(*target_years)]
     target_runs = target["runs"].sum()
@@ -119,13 +126,13 @@ def make_batting_table(batting, career_years, target_years, block_size):
     target_sr = 100 * target_runs / target_balls
 
     all_bat = batting.copy()
-    all_bat["era"] = era_key(all_bat["year"], block_size)
+    all_bat["era"] = era_key(all_bat["year"])
     baselines = all_bat.groupby("era", as_index=False).agg(
         era_runs=("runs", "sum"), era_outs=("is_out", "sum"), era_balls=("balls", "sum")
     )
     baselines["base_avg"] = baselines["era_runs"] / baselines["era_outs"].replace(0, pd.NA)
     baselines["base_sr"] = 100 * baselines["era_runs"] / baselines["era_balls"].replace(0, pd.NA)
-    base["era"] = era_key(base["year"], block_size)
+    base["era"] = era_key(base["year"])
     base = base.merge(baselines[["era", "base_avg", "base_sr"]], on="era", how="left")
     base = base.dropna(subset=["base_avg", "base_sr"])
     base["runs_for_avg"] = base["runs"] * target_avg / base["base_avg"]
@@ -146,7 +153,7 @@ def make_batting_table(batting, career_years, target_years, block_size):
     return out, {"avg": target_avg, "sr": target_sr}
 
 
-def make_bowling_table(bowling, career_years, target_years, block_size):
+def make_bowling_table(bowling, career_years, target_years):
     base = bowling.loc[bowling["year"].between(*career_years)].copy()
     target = bowling.loc[bowling["year"].between(*target_years)]
     target_runs = target["conceded"].sum()
@@ -159,14 +166,14 @@ def make_bowling_table(bowling, career_years, target_years, block_size):
     target_econ = 6 * target_runs / target_balls
 
     all_bowl = bowling.copy()
-    all_bowl["era"] = era_key(all_bowl["year"], block_size)
+    all_bowl["era"] = era_key(all_bowl["year"])
     baselines = all_bowl.groupby("era", as_index=False).agg(
         era_runs=("conceded", "sum"), era_wickets=("wickets", "sum"), era_balls=("balls", "sum")
     )
     baselines["base_avg"] = baselines["era_runs"] / baselines["era_wickets"].replace(0, pd.NA)
     baselines["base_sr"] = baselines["era_balls"] / baselines["era_wickets"].replace(0, pd.NA)
     baselines["base_econ"] = 6 * baselines["era_runs"] / baselines["era_balls"].replace(0, pd.NA)
-    base["era"] = era_key(base["year"], block_size)
+    base["era"] = era_key(base["year"])
     base = base.merge(baselines[["era", "base_avg", "base_sr", "base_econ"]], on="era", how="left")
     base = base.dropna(subset=["base_avg", "base_sr", "base_econ"])
     base["runs_for_avg"] = base["conceded"] * target_avg / base["base_avg"]
@@ -217,31 +224,25 @@ else:
 
 target_years = st.slider(
     "Select era adjustment baseline:", FIRST_YEAR, LAST_YEAR, (2016, LAST_YEAR),
-    help="The pooled ODI baseline used to translate each career block.",
+    help="The ODI averages from this date range are the comparison baseline.",
 )
-block_choice = st.selectbox(
-    "Origin-era baseline grouping", ["5-year blocks", "10-year blocks", "Individual years"], index=0,
-    help="Calendar blocks group the years used for the era baseline. A 2005–09 block does not mean a player began in 2005.",
-)
-block_size = {"5-year blocks": 5, "10-year blocks": 10, "Individual years": 1}[block_choice]
+# Compare each player's performance with the ODI baseline in that same calendar year.
 
 st.caption(f"ODI scorecard coverage: {batting['Match Date'].min().date()} to {batting['Match Date'].max().date()}.")
 
 if mode.startswith("Batting"):
-    table, target_stats = make_batting_table(batting, career_years, target_years, block_size)
+    table, target_stats = make_batting_table(batting, career_years, target_years)
     if target_stats is None:
         st.warning("The selected target era does not have enough batting exposure to calculate a baseline.")
         st.stop()
     st.subheader("Batting leaderboard")
     st.caption("Zulu average and strike rate translate each innings to the selected target-era baseline.")
     metric = st.selectbox("Rank by", ["Zulu Avg", "Zulu SR", "Runs", "Average", "Strike Rate"], index=0)
-    min_inns = st.number_input("Minimum innings", min_value=0, value=30, step=5)
-    batter_search = st.text_input("Find a batter", placeholder="Type a player name")
+    max_innings = int(table["Inns"].max()) if not table.empty else 30
+    min_inns = st.slider("Select minimum innings:", 0, max(30, max_innings), 30, step=5)
     table = table.loc[(table["Runs"] >= min_runs) & (table["Inns"] >= min_inns)].copy()
     if selected_player != "Everyone":
         table = table.loc[table["Player"] == selected_player].copy()
-    if batter_search.strip():
-        table = table.loc[table["Player"].str.contains(batter_search.strip(), case=False, na=False)].copy()
     table = table.sort_values(metric, ascending=False, na_position="last")
     table.insert(0, "Rank", range(1, len(table) + 1))
     shown = table[["Rank", "Player", "Teams", "Inns", "Runs", "Balls", "Outs", "Average", "Strike Rate", "Zulu Avg", "Zulu SR", "Avg vs target %", "SR vs target %"]]
@@ -261,21 +262,20 @@ if mode.startswith("Batting"):
     )
     st.download_button("Download rankings as CSV", shown.to_csv(index=False).encode("utf-8"), "zulu_numbers_batting.csv", "text/csv")
 else:
-    table, target_stats = make_bowling_table(bowling, career_years, target_years, block_size)
+    table, target_stats = make_bowling_table(bowling, career_years, target_years)
     if target_stats is None:
         st.warning("The selected target era does not have enough bowling exposure to calculate a baseline.")
         st.stop()
     st.subheader("Bowling leaderboard")
     st.caption("Bird average, strike rate, and economy translate each spell to the selected target-era baseline.")
     metric = st.selectbox("Rank by", ["Bird Avg", "Bird SR", "Bird Economy", "Wickets", "Average", "Strike Rate", "Economy"], index=0)
-    min_inns = st.number_input("Minimum innings", min_value=0, value=30, step=5)
-    min_balls = st.number_input("Minimum balls bowled", min_value=0, value=600, step=60)
-    bowler_search = st.text_input("Find a bowler", placeholder="Type a player name")
+    max_innings = int(table["Inns"].max()) if not table.empty else 30
+    max_balls = int(table["Balls"].max()) if not table.empty else 600
+    min_inns = st.slider("Select minimum innings:", 0, max(30, max_innings), 30, step=5)
+    min_balls = st.slider("Select minimum balls bowled:", 0, max(600, max_balls), 600, step=60)
     table = table.loc[(table["Wickets"] >= min_wickets) & (table["Inns"] >= min_inns) & (table["Balls"] >= min_balls)].copy()
     if selected_player != "Everyone":
         table = table.loc[table["Player"] == selected_player].copy()
-    if bowler_search.strip():
-        table = table.loc[table["Player"].str.contains(bowler_search.strip(), case=False, na=False)].copy()
     table = table.sort_values(metric, ascending=metric in ["Bird Avg", "Bird SR", "Bird Economy", "Average", "Strike Rate", "Economy"], na_position="last")
     table.insert(0, "Rank", range(1, len(table) + 1))
     shown = table[["Rank", "Player", "Teams", "Inns", "Wickets", "Balls", "Runs_Conceded", "Average", "Strike Rate", "Economy", "Bird Avg", "Bird SR", "Bird Economy", "Avg vs target %", "SR vs target %", "Econ vs target %"]]
@@ -303,13 +303,13 @@ with st.expander("How the adjustment works"):
     )
     st.markdown(
         """
-        - **Zulu average / strike rate:** a player's runs in each origin block are scaled by the target-era batting baseline divided by that block's batting baseline. Adjusted average uses outs; adjusted strike rate uses balls faced. Block labels are calendar groupings, not a player's debut year.
-        - **Bird average:** each player-season’s conceded runs are scaled by the target-era bowling-average baseline relative to that season-block’s baseline; wickets remain the denominator.
-        - **Bird strike rate:** wickets are translated by the ratio of the season-block baseline strike rate to the target-era baseline; balls remain the exposure.
-        - **Bird economy:** each player-season’s conceded runs are scaled by the target-era economy baseline relative to that season-block’s economy baseline; legal balls remain the exposure.
+        - **Zulu average / strike rate:** each player's runs in a calendar year are scaled by the selected target-era batting baseline divided by that year's ODI batting baseline. Outs and balls faced remain the denominators.
+        - **Bird average:** each player's runs conceded in a calendar year are scaled by the selected target-era bowling-average baseline relative to that year's ODI baseline; wickets remain the denominator.
+        - **Bird strike rate:** wickets are translated using that calendar year's ODI strike-rate baseline compared with the target-era baseline; balls remain the exposure.
+        - **Bird economy:** runs conceded in each calendar year are scaled by the target-era economy baseline relative to that year's ODI baseline; legal balls remain the exposure.
         - **Positive “vs target %” means better than the target-era average.** For bowling average and strike rate, lower raw values are better.
 
-        This is a documented implementation of the broad Bird/Zulu idea, not a claim to reproduce Varun Alvakonda’s exact private calculation. It uses scorecard data, not delivery-by-delivery context.
+        The calculation uses scorecard data. It does not include delivery-by-delivery context.
         """
     )
 
