@@ -54,7 +54,7 @@ BOWLING_TYPE_OVERRIDES = {
     "GK Bose": "Spin",
     "B Sai Sudharsan": "Spin",
     "Gurkeerat Singh": "Spin",
-    "Saba Karim": "Not classified",
+    "Saba Karim": "Unclassified",
 }
 
 st.set_page_config(page_title="Bird & Zulu ODI Numbers", layout="centered")
@@ -145,7 +145,7 @@ def load_data():
     override_types = bowling["player"].map(BOWLING_TYPE_OVERRIDES)
     has_override = override_types.notna()
     bowling.loc[has_override, "bowling_type"] = override_types.loc[has_override]
-    bowling.loc[bowling["player"].eq("Saba Karim"), "bowling_type"] = "Not classified"
+    bowling.loc[bowling["player"].eq("Saba Karim"), "bowling_type"] = "Unclassified"
     bowling["team"] = bowling["team"].fillna("Unknown")
     bowling["innings_count"] = 1
 
@@ -190,7 +190,7 @@ def filter_match_rows(
         filtered = filtered.loc[filtered["innings"].isin(innings)]
     if positions:
         filtered = filtered.loc[filtered["batting_position"].isin(positions)]
-    if bowling_type and bowling_type != "All styles":
+    if bowling_type and bowling_type != "All Styles":
         filtered = filtered.loc[filtered["bowling_type"].eq(bowling_type)]
     return filtered
 
@@ -307,7 +307,7 @@ except FileNotFoundError as exc:
 st.title("Bird & Zulu ODI Numbers")
 mode = st.selectbox("Batting or Bowling", ["Batting", "Bowling"])
 career_years = st.slider(
-    "Select years", FIRST_YEAR, LAST_YEAR, (FIRST_YEAR, LAST_YEAR),
+    "Year(s)", FIRST_YEAR, LAST_YEAR, (FIRST_YEAR, LAST_YEAR),
     help="Choose the years to include in the statistics.",
     key="career_years_v2",
 )
@@ -333,14 +333,14 @@ with team_col:
     )
 with opposition_col:
     selected_oppositions = st.multiselect(
-        "Opposition", sorted(players_in_mode["opposition"].dropna().astype(str).unique()),
+        "Opposition(s)", sorted(players_in_mode["opposition"].dropna().astype(str).unique()),
         help="Leave blank to include all opponents.",
         key="opposition_filter_v2",
     )
-selected_bowling_type = "All styles"
+selected_bowling_type = "All Styles"
 if mode == "Bowling":
     selected_bowling_type = st.selectbox(
-        "Bowling style", ["All styles", "Pace", "Spin", "Unknown", "Not classified"],
+        "Bowling Style", ["All Styles", "Pace", "Spin", "Unknown", "Unclassified"],
         help="Classified from the bowler's recorded bowling style.",
         key="bowling_style_filter_v2",
     )
@@ -367,15 +367,15 @@ if mode == "Batting":
     )
 else:
     min_wickets = st.number_input(
-        "Minimum wickets taken", min_value=0, value=0,
+        "Minimum Wickets", min_value=0, value=0,
         step=1 if by_year else 5, key=f"min_wickets_{view}_v2",
     )
     min_inns = st.number_input(
-        "Minimum bowling innings", min_value=0, value=0,
+        "Minimum Bowling Innings", min_value=0, value=0,
         step=1 if by_year else 5, key=f"min_bowling_inns_{view}_v2",
     )
     min_balls = st.number_input(
-        "Minimum balls bowled", min_value=0, value=0,
+        "Minimum Balls Bowled", min_value=0, value=0,
         step=12 if by_year else 60, key=f"min_bowling_balls_{view}_v2",
     )
 
@@ -448,7 +448,7 @@ else:
     st.subheader("Bowling Leaderboard")
     st.caption(
         "Player-year rows are ranked by wickets taken, highest first." if by_year
-        else "Players are ranked by career wickets. Bird average, strike rate and economy are also shown."
+        else "Players are ranked by career wickets. Bird Average, Bird Strike Rate and Bird Economy are also shown."
     )
     table = table.loc[(table["Wickets"] >= min_wickets) & (table["Inns"] >= min_inns) & (table["Balls"] >= min_balls)].copy()
     table = table.sort_values(
@@ -464,7 +464,7 @@ else:
         table.insert(0, "Rank", range(1, len(table) + 1))
         shown = table[["Rank", "Player", "Teams", "Bowling_Type", "Inns", "Wickets", "Balls", "Runs_Conceded", "Average", "Strike Rate", "Economy", "Bird Avg", "Bird SR", "Bird Economy"]]
     shown = shown.rename(columns={
-        "Teams": "Team(s)", "Inns": "Innings", "Bowling_Type": "Bowling type", "Balls": "Balls bowled", "Runs_Conceded": "Runs conceded",
+        "Teams": "Team(s)", "Inns": "Innings", "Bowling_Type": "Bowling Style", "Balls": "Balls bowled", "Runs_Conceded": "Runs conceded",
         "Average": "Bowling average", "Strike Rate": "Bowling strike rate",
         "Economy": "Economy rate", "Bird Avg": "Bird average",
         "Bird SR": "Bird strike rate", "Bird Economy": "Bird economy",
