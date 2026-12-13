@@ -1,0 +1,533 @@
+Match ID,innings,team,batsman,runs,balls,fours,sixes,strikeRate,isOut,wicketType,fielders,bowler
+1416074,1,Sri Lanka,93033,210,139,20,8,151.07,False,not out,,
+1416074,1,Sri Lanka,78231,88,88,8,3,100.0,True,caught,['84865'],67750.0
+1416074,1,Sri Lanka,70888,16,31,1,0,51.61,True,caught,['57022'],46888.0
+1416074,1,Sri Lanka,70890,45,36,4,1,125.0,True,caught,['80247'],67750.0
+1416074,1,Sri Lanka,78229,7,8,0,0,87.5,False,not out,,
+1416074,2,Afghanistan,90143,1,3,0,0,33.33,True,bowled,,80773.0
+1416074,2,Afghanistan,84865,4,7,1,0,57.14,True,caught,['93033'],80773.0
+1416074,2,Afghanistan,66398,7,14,0,0,50.0,True,caught,['70888'],67342.0
+1416074,2,Afghanistan,61861,7,11,1,0,63.63,True,bowled,,80773.0
+1416074,2,Afghanistan,80247,149,115,13,6,129.56,False,not out,,
+1416074,2,Afghanistan,57022,16,7,4,0,228.57,True,caught,['93033'],67342.0
+1416074,2,Afghanistan,46888,136,130,15,3,104.61,True,caught,['80773'],80773.0
+1416074,2,Afghanistan,87051,10,14,1,0,71.42,False,not out,,
+1416075,1,Sri Lanka,93033,18,17,3,0,105.88,True,lbw,,80247.0
+1416075,1,Sri Lanka,78231,5,23,0,0,21.73,True,caught,['57022'],90231.0
+1416075,1,Sri Lanka,70888,61,65,6,1,93.84,True,caught,['90143'],80247.0
+1416075,1,Sri Lanka,70890,52,61,3,0,85.24,True,caught,['46888'],84117.0
+1416075,1,Sri Lanka,78229,97,74,9,2,131.08,False,not out,,
+1416075,1,Sri Lanka,72825,50,48,2,2,104.16,True,caught,['66398'],105215.0
+1416075,1,Sri Lanka,78239,14,13,2,0,107.69,True,caught,['84865'],80247.0
+1416075,2,Afghanistan,90143,8,20,1,0,40.0,True,caught,['70888'],78275.0
+1416075,2,Afghanistan,84865,54,76,6,0,71.05,True,caught,['70888'],78275.0
+1416075,2,Afghanistan,66398,63,69,7,0,91.3,True,lbw,,78239.0
+1416075,2,Afghanistan,61861,9,12,1,0,75.0,True,bowled,,78239.0
+1416075,2,Afghanistan,80247,3,6,0,0,50.0,True,bowled,,80773.0
+1416075,2,Afghanistan,46888,1,4,0,0,25.0,True,lbw,,78239.0
+1416075,2,Afghanistan,87051,4,1,1,0,400.0,True,run out,,
+1416075,2,Afghanistan,57022,0,7,0,0,0.0,True,lbw,,78239.0
+1416075,2,Afghanistan,84117,1,4,0,0,25.0,True,caught,['93033'],79067.0
+1416075,2,Afghanistan,105215,0,1,0,0,0.0,True,lbw,,79067.0
+1416075,2,Afghanistan,90231,0,3,0,0,0.0,False,not out,,
+1416076,1,Afghanistan,90143,48,57,6,1,84.21,True,bowled,,68065.0
+1416076,1,Afghanistan,84865,13,10,3,0,130.0,True,run out,,
+1416076,1,Afghanistan,66398,65,77,7,1,84.41,True,lbw,,102835.0
+1416076,1,Afghanistan,61861,5,8,0,0,62.5,True,caught,['93033'],68065.0
+1416076,1,Afghanistan,80247,54,59,4,0,91.52,True,bowled,,78275.0
+1416076,1,Afghanistan,87051,32,38,2,1,84.21,True,bowled,,102835.0
+1416076,1,Afghanistan,46888,14,21,0,1,66.66,True,caught,['70890'],80773.0
+1416076,1,Afghanistan,70961,4,9,0,0,44.44,True,caught,['78229'],80773.0
+1416076,1,Afghanistan,84117,11,4,1,1,275.0,True,caught,['70890'],80773.0
+1416076,1,Afghanistan,67750,5,5,1,0,100.0,True,bowled,,78275.0
+1416076,1,Afghanistan,90231,0,3,0,0,0.0,False,not out,,
+1416076,2,Sri Lanka,93033,118,101,16,2,116.83,True,caught,['46888'],84117.0
+1416076,2,Sri Lanka,78231,91,66,10,5,137.87,True,caught,['70961'],84117.0
+1416076,2,Sri Lanka,70888,40,29,0,4,137.93,True,bowled,,46888.0
+1416076,2,Sri Lanka,70890,8,5,1,0,160.0,False,not out,,
+1416076,2,Sri Lanka,78229,7,13,0,0,53.84,False,not out,,
+1416081,1,Afghanistan,90143,121,117,8,6,103.41,True,bowled,,67186.0
+1416081,1,Afghanistan,84865,60,93,4,2,64.51,True,bowled,,67186.0
+1416081,1,Afghanistan,80247,19,20,0,1,95.0,True,caught,['69644'],67186.0
+1416081,1,Afghanistan,46888,40,27,3,2,148.14,True,caught,['58407'],58407.0
+1416081,1,Afghanistan,66398,2,5,0,0,40.0,True,caught,['66012'],57785.0
+1416081,1,Afghanistan,61861,50,33,6,1,151.51,False,not out,,
+1416081,1,Afghanistan,57022,8,5,0,1,160.0,False,not out,,
+1416081,2,Ireland,52628,4,18,0,0,22.22,True,bowled,,90231.0
+1416081,2,Ireland,52631,5,9,0,0,55.55,True,caught,['87051'],80247.0
+1416081,2,Ireland,69644,9,19,1,0,47.36,True,bowled,,90231.0
+1416081,2,Ireland,89741,138,147,9,3,93.87,True,caught,['46888'],57022.0
+1416081,2,Ireland,85965,85,76,8,2,111.84,True,caught,['87051'],90231.0
+1416081,2,Ireland,56811,5,10,0,0,50.0,True,caught,[''],105215.0
+1416081,2,Ireland,66012,4,10,0,0,40.0,True,bowled,,90231.0
+1416081,2,Ireland,60322,0,2,0,0,0.0,True,caught,['57022'],80247.0
+1416081,2,Ireland,58407,9,8,1,0,112.5,False,not out,,
+1416081,2,Ireland,67186,2,2,0,0,100.0,False,not out,,
+1416083,1,Afghanistan,90143,51,53,7,1,96.22,True,caught,['60322'],60322.0
+1416083,1,Afghanistan,84865,22,31,3,0,70.96,True,caught,['69644'],56835.0
+1416083,1,Afghanistan,66398,4,9,0,0,44.44,True,caught,['85965'],66012.0
+1416083,1,Afghanistan,61861,69,103,4,0,66.99,True,lbw,,66012.0
+1416083,1,Afghanistan,80247,4,9,0,0,44.44,True,run out,,
+1416083,1,Afghanistan,46888,48,62,3,0,77.41,True,caught,['89741'],67186.0
+1416083,1,Afghanistan,87051,2,4,0,0,50.0,True,bowled,,89741.0
+1416083,1,Afghanistan,200592,10,8,1,0,125.0,True,caught,['85965'],56835.0
+1416083,1,Afghanistan,200576,5,8,0,0,62.5,True,bowled,,66012.0
+1416083,1,Afghanistan,200593,9,7,0,1,128.57,False,not out,,
+1416083,1,Afghanistan,90231,5,7,0,0,71.42,False,not out,,
+1416083,2,Ireland,52628,1,8,0,0,12.5,True,caught,['87051'],90231.0
+1416083,2,Ireland,52631,50,53,4,2,94.33,True,caught,['200576'],46888.0
+1416083,2,Ireland,69644,43,63,5,1,68.25,True,caught,['87051'],
+1416083,2,Ireland,89741,3,14,0,0,21.42,True,lbw,,46888.0
+1416083,2,Ireland,85965,3,7,0,0,42.85,True,caught,[''],46888.0
+1416083,2,Ireland,56811,1,8,0,0,12.5,True,bowled,,
+1416083,2,Ireland,66012,0,5,0,0,0.0,True,lbw,,
+1416083,2,Ireland,60322,0,9,0,0,0.0,True,bowled,,46888.0
+1416083,2,Ireland,56835,8,18,0,1,44.44,True,bowled,,
+1416083,2,Ireland,58407,5,19,0,0,26.31,True,bowled,,46888.0
+1416083,2,Ireland,67186,2,6,0,0,33.33,False,not out,,
+1445818,1,South Africa,50416,9,12,1,0,75.0,True,bowled,,90231.0
+1445818,1,South Africa,74137,11,18,1,0,61.11,True,caught,['61861'],90231.0
+1445818,1,South Africa,70277,2,5,0,0,40.0,True,bowled,,90231.0
+1445818,1,South Africa,69697,0,5,0,0,0.0,True,caught,['46888'],200576.0
+1445818,1,South Africa,69377,10,11,2,0,90.9,True,lbw,,200576.0
+1445818,1,South Africa,200589,0,5,0,0,0.0,True,bowled,,200576.0
+1445818,1,South Africa,74351,52,84,5,1,61.9,True,bowled,,90231.0
+1445818,1,South Africa,66859,0,4,0,0,0.0,True,run out,,
+1445818,1,South Africa,67364,16,34,2,0,47.05,True,bowled,,200510.0
+1445818,1,South Africa,89925,1,18,0,0,5.55,False,not out,,
+1445818,1,South Africa,66941,0,6,0,0,0.0,True,lbw,,200510.0
+1445818,2,Afghanistan,90143,0,3,0,0,0.0,True,caught,['200589'],66941.0
+1445818,2,Afghanistan,95120,16,35,2,0,45.71,True,bowled,,67364.0
+1445818,2,Afghanistan,66398,8,26,0,0,30.76,True,lbw,,67364.0
+1445818,2,Afghanistan,61861,16,29,1,0,55.17,True,lbw,,70277.0
+1445818,2,Afghanistan,80247,25,36,0,2,69.44,False,not out,,
+1445818,2,Afghanistan,57022,34,27,3,2,125.92,False,not out,,
+1445819,1,Afghanistan,90143,105,110,10,3,95.45,True,bowled,,89925.0
+1445819,1,Afghanistan,95120,29,45,1,1,64.44,True,lbw,,70277.0
+1445819,1,Afghanistan,66398,50,66,2,0,75.75,True,stumping,['69377'],200596.0
+1445819,1,Afghanistan,80247,86,50,5,6,172.0,False,not out,,
+1445819,1,Afghanistan,46888,13,19,1,0,68.42,True,caught,['58190'],66941.0
+1445819,1,Afghanistan,79159,6,12,0,0,50.0,False,not out,,
+1445819,2,South Africa,58190,38,47,4,1,80.85,True,caught,['46888'],80247.0
+1445819,2,South Africa,74137,31,44,1,2,70.45,True,caught,['87051'],200510.0
+1445819,2,South Africa,50416,17,34,1,0,50.0,True,bowled,,
+1445819,2,South Africa,70277,21,30,1,0,70.0,True,bowled,,200510.0
+1445819,2,South Africa,69697,5,6,1,0,83.33,True,caught,['46888'],200510.0
+1445819,2,South Africa,69377,2,2,0,0,100.0,True,lbw,,200510.0
+1445819,2,South Africa,74351,2,7,0,0,28.57,True,lbw,,200510.0
+1445819,2,South Africa,67364,0,3,0,0,0.0,True,bowled,,
+1445819,2,South Africa,200596,5,25,0,0,20.0,True,lbw,,
+1445819,2,South Africa,89925,1,4,0,0,25.0,False,not out,,
+1445819,2,South Africa,66941,3,5,0,0,60.0,True,bowled,,
+1445820,1,Afghanistan,90143,89,94,7,4,94.68,True,caught,['50416'],66859.0
+1445820,1,Afghanistan,200577,9,19,1,0,47.36,True,lbw,,66941.0
+1445820,1,Afghanistan,66398,1,6,0,0,16.66,True,run out,,
+1445820,1,Afghanistan,61861,10,17,1,0,58.82,True,run out,,
+1445820,1,Afghanistan,80247,2,4,0,0,50.0,True,bowled,,200596.0
+1445820,1,Afghanistan,87051,4,9,0,0,44.44,True,run out,,
+1445820,1,Afghanistan,46888,5,13,0,0,38.46,True,caught,['69377'],67364.0
+1445820,1,Afghanistan,200592,0,3,0,0,0.0,True,bowled,,66859.0
+1445820,1,Afghanistan,200576,31,15,2,3,206.66,False,not out,,
+1445820,1,Afghanistan,67750,4,20,0,0,20.0,True,bowled,,66941.0
+1445820,1,Afghanistan,200593,1,4,0,0,25.0,True,caught,['70277'],200596.0
+1445820,2,South Africa,74137,26,31,2,1,83.87,True,lbw,,46888.0
+1445820,2,South Africa,58190,22,28,3,0,78.57,True,bowled,,200576.0
+1445820,2,South Africa,50416,18,31,1,0,58.06,True,caught,['87051'],67750.0
+1445820,2,South Africa,70277,69,67,4,3,102.98,False,not out,,
+1445820,2,South Africa,69697,26,42,1,1,61.9,False,not out,,
+1453070,1,Afghanistan,90143,5,7,1,0,71.42,True,caught,['47986'],66808.0
+1453070,1,Afghanistan,103792,21,30,3,0,70.0,True,lbw,,54674.0
+1453070,1,Afghanistan,66398,2,13,0,0,15.38,True,caught,['47986'],54674.0
+1453070,1,Afghanistan,61861,52,92,2,0,56.52,True,bowled,,54674.0
+1453070,1,Afghanistan,80247,0,3,0,0,0.0,True,caught,['47986'],54674.0
+1453070,1,Afghanistan,57022,22,32,3,0,68.75,True,caught,['91219'],66808.0
+1453070,1,Afghanistan,46888,84,79,4,3,106.32,True,caught,['91219'],66808.0
+1453070,1,Afghanistan,79159,10,11,1,0,90.9,True,caught,['54674'],91235.0
+1453070,1,Afghanistan,200592,27,28,2,1,96.42,False,not out,,
+1453070,1,Afghanistan,200576,0,1,0,0,0.0,True,bowled,,66808.0
+1453070,1,Afghanistan,90231,0,2,0,0,0.0,True,run out,,
+1453070,2,Bangladesh,91219,3,5,0,0,60.0,True,bowled,,200576.0
+1453070,2,Bangladesh,61619,33,45,6,0,73.33,True,caught,['90231'],80247.0
+1453070,2,Bangladesh,70872,47,68,4,2,69.11,True,caught,['61861'],46888.0
+1453070,2,Bangladesh,70877,28,51,0,1,54.9,True,caught,['80247'],200576.0
+1453070,2,Bangladesh,91227,11,21,0,0,52.38,True,bowled,,200510.0
+1453070,2,Bangladesh,47352,2,5,0,0,40.0,True,bowled,,200510.0
+1453070,2,Bangladesh,47986,1,3,0,0,33.33,True,stumping,['87051'],200576.0
+1453070,2,Bangladesh,102030,1,2,0,0,50.0,True,lbw,,200576.0
+1453070,2,Bangladesh,66808,0,1,0,0,0.0,True,bowled,,200576.0
+1453070,2,Bangladesh,91235,1,4,0,0,25.0,True,bowled,,200576.0
+1453070,2,Bangladesh,54674,3,3,0,0,100.0,False,not out,,
+1453071,1,Bangladesh,91219,22,17,3,1,129.41,True,caught,['46888'],200576.0
+1453071,1,Bangladesh,61619,35,49,2,2,71.42,True,lbw,,200510.0
+1453071,1,Bangladesh,70872,76,119,6,1,63.86,True,caught,['46888'],
+1453071,1,Bangladesh,70877,22,33,0,0,66.66,True,bowled,,200510.0
+1453071,1,Bangladesh,91227,11,16,1,0,68.75,True,caught,['103792'],
+1453071,1,Bangladesh,47352,3,9,0,0,33.33,True,caught,['80247'],
+1453071,1,Bangladesh,80669,37,27,1,3,137.03,False,not out,,
+1453071,1,Bangladesh,56825,25,24,1,2,104.16,True,bowled,,200576.0
+1453071,1,Bangladesh,66808,2,6,0,0,33.33,False,not out,,
+1453071,2,Afghanistan,90143,2,8,0,0,25.0,True,caught,['61619'],66808.0
+1453071,2,Afghanistan,103792,39,51,5,0,76.47,True,caught,['70877'],56825.0
+1453071,2,Afghanistan,66398,52,76,5,0,68.42,True,run out,,
+1453071,2,Afghanistan,61861,17,40,1,0,42.5,True,caught,['91235'],54674.0
+1453071,2,Afghanistan,80247,0,1,0,0,0.0,True,bowled,,56825.0
+1453071,2,Afghanistan,57022,26,25,4,1,104.0,True,caught,['91227'],91235.0
+1453071,2,Afghanistan,46888,17,21,0,1,80.95,True,bowled,,70877.0
+1453071,2,Afghanistan,79159,14,16,2,0,87.5,True,caught,['47352'],54674.0
+1453071,2,Afghanistan,200592,4,12,0,0,33.33,True,stumping,['80669'],70877.0
+1453071,2,Afghanistan,200576,1,11,0,0,9.09,True,bowled,,56825.0
+1453071,2,Afghanistan,90231,0,0,0,0,0.0,False,not out,,
+1453072,1,Bangladesh,91219,19,29,3,0,65.51,True,caught,['61861'],46888.0
+1453072,1,Bangladesh,61619,24,23,3,0,104.34,True,bowled,,80247.0
+1453072,1,Bangladesh,6266,4,7,1,0,57.14,True,run out,,
+1453072,1,Bangladesh,70877,66,119,4,0,55.46,True,caught,['57022'],80247.0
+1453072,1,Bangladesh,91227,7,14,0,0,50.0,True,caught,['57022'],200510.0
+1453072,1,Bangladesh,47352,98,98,7,3,100.0,True,run out,,
+1453072,1,Bangladesh,80669,1,2,0,0,50.0,True,caught,['90143'],80247.0
+1453072,1,Bangladesh,56825,5,6,0,0,83.33,True,bowled,,80247.0
+1453072,1,Bangladesh,91235,2,2,0,0,100.0,False,not out,,
+1453072,2,Afghanistan,90143,101,120,5,7,84.16,True,caught,['6266'],70877.0
+1453072,2,Afghanistan,103792,14,18,0,0,77.77,True,bowled,,200342.0
+1453072,2,Afghanistan,66398,8,22,0,0,36.36,True,caught,['54674'],54674.0
+1453072,2,Afghanistan,61861,6,21,0,0,28.57,True,caught,['61619'],54674.0
+1453072,2,Afghanistan,80247,70,77,3,5,90.9,False,not out,,
+1453072,2,Afghanistan,57022,1,5,0,0,20.0,True,caught,['80669'],200342.0
+1453072,2,Afghanistan,46888,34,27,5,0,125.92,False,not out,,
+1457923,1,Zimbabwe,200581,15,22,1,0,68.18,True,caught,['87051'],80247.0
+1457923,1,Zimbabwe,88165,6,8,1,0,75.0,True,bowled,,80247.0
+1457923,1,Zimbabwe,95719,0,1,0,0,0.0,True,caught,['46888'],80247.0
+1457923,1,Zimbabwe,88175,12,12,1,0,100.0,True,lbw,,200576.0
+1457923,1,Zimbabwe,47205,1,3,0,0,33.33,False,not out,,
+1457923,1,Zimbabwe,47206,0,3,0,0,0.0,True,caught,['87051'],80247.0
+1457923,1,Zimbabwe,52319,1,7,0,0,14.28,False,not out,,
+1457924,1,Afghanistan,103792,104,128,8,4,81.25,True,caught,['79665'],200594.0
+1457924,1,Afghanistan,200577,84,101,11,1,83.16,True,bowled,,200594.0
+1457924,1,Afghanistan,80247,5,15,0,0,33.33,True,caught,['79665'],200594.0
+1457924,1,Afghanistan,66398,1,5,0,0,20.0,True,caught,['95719'],93761.0
+1457924,1,Afghanistan,61861,29,30,4,0,96.66,False,not out,,
+1457924,1,Afghanistan,46888,18,16,0,1,112.5,True,caught,['47205'],93761.0
+1457924,1,Afghanistan,87051,5,5,0,0,100.0,True,caught,['52319'],79665.0
+1457924,2,Zimbabwe,200581,0,6,0,0,0.0,True,run out,,
+1457924,2,Zimbabwe,88165,3,10,0,0,30.0,True,caught,['87051'],90231.0
+1457924,2,Zimbabwe,88175,1,12,0,0,8.33,True,caught,['103792'],80247.0
+1457924,2,Zimbabwe,47205,4,11,1,0,36.36,True,caught,['103792'],90231.0
+1457924,2,Zimbabwe,47206,16,18,2,0,88.88,True,bowled,,200576.0
+1457924,2,Zimbabwe,52319,19,32,3,0,59.37,False,not out,,
+1457924,2,Zimbabwe,95719,0,2,0,0,0.0,True,caught,['103792'],200576.0
+1457924,2,Zimbabwe,200594,1,5,0,0,20.0,True,bowled,,200593.0
+1457924,2,Zimbabwe,79665,8,8,2,0,100.0,True,caught,['87051'],200593.0
+1457924,2,Zimbabwe,93761,0,1,0,0,0.0,True,lbw,,200593.0
+1457924,2,Zimbabwe,200597,0,2,0,0,0.0,True,stumping,['87051'],200576.0
+1457925,1,Zimbabwe,69879,3,14,0,0,21.42,True,caught,['200582'],200576.0
+1457925,1,Zimbabwe,200581,12,31,1,0,38.7,True,lbw,,200576.0
+1457925,1,Zimbabwe,47205,5,5,1,0,100.0,True,caught,['87051'],80247.0
+1457925,1,Zimbabwe,47206,60,61,6,3,98.36,True,caught,['46888'],200510.0
+1457925,1,Zimbabwe,52319,13,18,2,0,72.22,True,lbw,,200510.0
+1457925,1,Zimbabwe,95719,9,10,0,0,90.0,True,lbw,,200510.0
+1457925,1,Zimbabwe,88165,0,4,0,0,0.0,True,bowled,,200576.0
+1457925,1,Zimbabwe,67884,0,1,0,0,0.0,True,bowled,,200576.0
+1457925,1,Zimbabwe,200594,7,14,1,0,50.0,True,caught,['46888'],200576.0
+1457925,1,Zimbabwe,79665,10,16,1,0,62.5,True,caught,['87051'],67750.0
+1457925,1,Zimbabwe,93761,1,7,0,0,14.28,False,not out,,
+1457925,2,Afghanistan,103792,52,50,4,2,104.0,True,caught,['95719'],93761.0
+1457925,2,Afghanistan,200577,29,66,4,0,43.93,True,bowled,,79665.0
+1457925,2,Afghanistan,66398,17,23,2,0,73.91,False,not out,,
+1457925,2,Afghanistan,61861,20,22,3,0,90.9,False,not out,,
+1466416,1,South Africa,70498,103,106,7,1,97.16,True,run out,,
+1466416,1,South Africa,74137,11,11,2,0,100.0,True,caught,['80247'],46888.0
+1466416,1,South Africa,58190,58,76,5,0,76.31,True,caught,['103792'],46888.0
+1466416,1,South Africa,55398,52,46,3,2,113.04,True,caught,['61861'],105215.0
+1466416,1,South Africa,70277,52,36,6,1,144.44,False,not out,,
+1466416,1,South Africa,53891,14,18,1,0,77.77,True,caught,['66398'],90231.0
+1466416,1,South Africa,73871,0,1,0,0,0.0,True,bowled,,80247.0
+1466416,1,South Africa,74351,12,6,1,1,200.0,False,not out,,
+1466416,2,Afghanistan,90143,10,14,1,0,71.42,True,caught,['50309'],66941.0
+1466416,2,Afghanistan,84865,17,29,1,1,58.62,True,bowled,,67296.0
+1466416,2,Afghanistan,103792,16,32,2,0,50.0,True,run out,,
+1466416,2,Afghanistan,66398,90,92,9,1,97.82,True,caught,['70498'],67296.0
+1466416,2,Afghanistan,61861,0,4,0,0,0.0,True,caught,['58190'],74351.0
+1466416,2,Afghanistan,80247,18,27,3,0,66.66,True,caught,['70498'],67296.0
+1466416,2,Afghanistan,46888,8,17,0,0,47.05,True,caught,['67296'],73871.0
+1466416,2,Afghanistan,57022,13,19,2,0,68.42,True,caught,['58190'],66941.0
+1466416,2,Afghanistan,79159,18,13,3,1,138.46,True,caught,['70277'],50309.0
+1466416,2,Afghanistan,105215,9,15,1,0,60.0,True,bowled,,74351.0
+1466416,2,Afghanistan,90231,0,0,0,0,0.0,False,not out,,
+1466421,1,Afghanistan,90143,6,15,0,0,40.0,True,bowled,,72379.0
+1466421,1,Afghanistan,84865,177,146,12,6,121.23,True,caught,['72379'],59832.0
+1466421,1,Afghanistan,103792,4,4,1,0,100.0,True,lbw,,72379.0
+1466421,1,Afghanistan,66398,4,9,0,0,44.44,True,caught,['49427'],72379.0
+1466421,1,Afghanistan,61861,40,67,3,0,59.7,True,bowled,,49427.0
+1466421,1,Afghanistan,80247,41,31,1,3,132.25,True,caught,['82071'],65029.0
+1466421,1,Afghanistan,46888,40,24,2,3,166.66,True,caught,['52656'],59832.0
+1466421,1,Afghanistan,57022,1,3,0,0,33.33,False,not out,,
+1466421,1,Afghanistan,79159,1,1,0,0,100.0,False,not out,,
+1466421,2,England,72363,12,13,2,0,92.3,True,bowled,,80247.0
+1466421,2,England,65672,38,45,4,0,84.44,True,lbw,,200510.0
+1466421,2,England,97293,9,13,2,0,69.23,True,caught,['80247'],46888.0
+1466421,2,England,52656,120,111,11,1,108.1,True,caught,['90143'],80247.0
+1466421,2,England,84027,25,21,3,0,119.04,True,caught,['46888'],46888.0
+1466421,2,England,53271,38,42,0,2,90.47,True,caught,['66398'],80247.0
+1466421,2,England,59832,10,8,2,0,125.0,True,caught,['90143'],57022.0
+1466421,2,England,65029,32,28,3,0,114.28,True,caught,['46888'],80247.0
+1466421,2,England,72379,14,8,2,0,175.0,True,caught,['46888'],90231.0
+1466421,2,England,49427,5,7,0,0,71.42,True,caught,['84865'],80247.0
+1466421,2,England,56993,2,3,0,0,66.66,False,not out,,
+1466423,1,Afghanistan,90143,0,5,0,0,0.0,True,bowled,,101328.0
+1466423,1,Afghanistan,84865,22,28,2,0,78.57,True,caught,['78285'],58435.0
+1466423,1,Afghanistan,103792,85,95,6,3,89.47,True,caught,['50281'],101328.0
+1466423,1,Afghanistan,66398,12,21,1,0,57.14,True,caught,['72093'],54222.0
+1466423,1,Afghanistan,61861,20,49,1,0,40.81,True,caught,['78285'],58435.0
+1466423,1,Afghanistan,80247,67,63,1,5,106.34,True,caught,['54314'],72565.0
+1466423,1,Afghanistan,46888,1,1,0,0,100.0,True,run out,,
+1466423,1,Afghanistan,57022,4,12,0,0,33.33,True,caught,['72093'],80817.0
+1466423,1,Afghanistan,79159,19,17,2,0,111.76,True,caught,['54222'],72565.0
+1466423,1,Afghanistan,105215,6,8,0,0,75.0,True,caught,['72093'],72565.0
+1466423,1,Afghanistan,90231,0,1,0,0,0.0,False,not out,,
+1466423,2,Australia,70472,20,15,3,1,133.33,True,caught,['57022'],80247.0
+1466423,2,Australia,66190,59,40,9,1,147.5,False,not out,,
+1466423,2,Australia,50281,19,22,2,0,86.36,False,not out,,
+1500393,1,Bangladesh,80555,26,37,5,0,70.27,True,caught,['200510'],
+1500393,1,Bangladesh,91219,10,10,2,0,100.0,True,caught,['90143'],80247.0
+1500393,1,Bangladesh,70872,2,5,0,0,40.0,True,caught,['61861'],80247.0
+1500393,1,Bangladesh,91227,56,85,1,3,65.88,True,run out,,
+1500393,1,Bangladesh,70877,60,87,1,1,68.96,True,lbw,,200510.0
+1500393,1,Bangladesh,80669,10,16,1,0,62.5,True,lbw,,200510.0
+1500393,1,Bangladesh,60030,7,14,0,0,50.0,True,lbw,,200510.0
+1500393,1,Bangladesh,102028,17,23,0,1,73.91,True,caught,['46888'],80247.0
+1500393,1,Bangladesh,85693,5,9,0,0,55.55,True,caught,['84865'],200576.0
+1500393,1,Bangladesh,66808,4,1,1,0,400.0,False,not out,,
+1500393,1,Bangladesh,86627,11,8,1,1,137.5,True,stumping,['90143'],200576.0
+1500393,2,Afghanistan,90143,50,76,1,1,65.78,True,bowled,,70877.0
+1500393,2,Afghanistan,84865,23,25,4,0,92.0,True,stumping,['60030'],86627.0
+1500393,2,Afghanistan,103792,5,15,0,0,33.33,True,caught,['91219'],102028.0
+1500393,2,Afghanistan,66398,50,70,2,0,71.42,True,caught,['70877'],102028.0
+1500393,2,Afghanistan,61861,33,46,2,0,71.73,False,not out,,
+1500393,2,Afghanistan,80247,40,44,6,1,90.9,True,caught,['86627'],102028.0
+1500393,2,Afghanistan,46888,11,8,0,1,137.5,False,not out,,
+1500394,1,Afghanistan,90143,11,11,1,1,100.0,True,caught,['80669'],102028.0
+1500394,1,Afghanistan,84865,95,140,3,1,67.85,True,caught,['102030'],70877.0
+1500394,1,Afghanistan,103792,8,13,1,0,61.53,True,caught,['102028'],86627.0
+1500394,1,Afghanistan,66398,9,12,1,0,75.0,False,not out,,
+1500394,1,Afghanistan,61861,4,12,0,0,33.33,True,bowled,,70877.0
+1500394,1,Afghanistan,80247,0,3,0,0,0.0,True,caught,['91219'],102030.0
+1500394,1,Afghanistan,46888,22,30,0,1,73.33,True,caught,['70877'],102028.0
+1500394,1,Afghanistan,200592,13,24,0,0,54.16,True,run out,,
+1500394,1,Afghanistan,79159,1,2,0,0,50.0,True,caught,['86627'],70877.0
+1500394,1,Afghanistan,200576,22,18,2,1,122.22,True,caught,['80555'],102030.0
+1500394,1,Afghanistan,200579,0,4,0,0,0.0,False,not out,,
+1500394,2,Bangladesh,91219,0,5,0,0,0.0,True,caught,['200579'],80247.0
+1500394,2,Bangladesh,80555,22,23,3,1,95.65,True,caught,['200579'],80247.0
+1500394,2,Bangladesh,70872,7,9,1,0,77.77,True,run out,,
+1500394,2,Bangladesh,91227,24,34,4,0,70.58,True,bowled,,200510.0
+1500394,2,Bangladesh,70877,4,7,0,0,57.14,True,lbw,,80247.0
+1500394,2,Bangladesh,80669,18,43,1,0,41.86,True,caught,['200510'],
+1500394,2,Bangladesh,60030,15,20,2,0,75.0,True,bowled,,200510.0
+1500394,2,Bangladesh,102028,0,1,0,0,0.0,True,lbw,,200510.0
+1500394,2,Bangladesh,102030,5,15,0,0,33.33,True,stumping,['90143'],200510.0
+1500394,2,Bangladesh,86627,0,8,0,0,0.0,True,lbw,,200510.0
+1500394,2,Bangladesh,54674,5,6,0,0,83.33,False,not out,,
+1500395,1,Afghanistan,90143,42,44,5,1,95.45,True,lbw,,86627.0
+1500395,1,Afghanistan,84865,95,111,7,2,85.58,True,run out,,
+1500395,1,Afghanistan,103792,29,47,3,0,61.7,True,caught,['80555'],80555.0
+1500395,1,Afghanistan,61861,2,10,0,0,20.0,True,caught,['91227'],80555.0
+1500395,1,Afghanistan,87051,2,13,0,0,15.38,True,bowled,,80555.0
+1500395,1,Afghanistan,80247,20,21,3,0,95.23,True,bowled,,86627.0
+1500395,1,Afghanistan,46888,62,37,4,5,167.56,False,not out,,
+1500395,1,Afghanistan,79159,8,6,0,1,133.33,True,caught,['91227'],70877.0
+1500395,1,Afghanistan,200592,10,12,0,0,83.33,True,bowled,,85693.0
+1500395,1,Afghanistan,200576,0,1,0,0,0.0,True,bowled,,85693.0
+1500395,1,Afghanistan,200582,0,0,0,0,0.0,False,not out,,
+1500395,2,Bangladesh,80555,43,54,2,3,79.62,True,bowled,,200510.0
+1500395,2,Bangladesh,91277,7,24,0,0,29.16,True,caught,['46888'],80247.0
+1500395,2,Bangladesh,70872,3,16,0,0,18.75,True,bowled,,200582.0
+1500395,2,Bangladesh,91227,7,12,0,0,58.33,True,bowled,,200510.0
+1500395,2,Bangladesh,70877,6,9,0,0,66.66,True,caught,['87051'],200582.0
+1500395,2,Bangladesh,103786,0,1,0,0,0.0,True,run out,,
+1500395,2,Bangladesh,60030,2,6,0,0,33.33,True,lbw,,200510.0
+1500395,2,Bangladesh,102030,4,7,0,0,57.14,True,caught,['90143'],200582.0
+1500395,2,Bangladesh,86627,5,3,1,0,166.66,True,caught,['200582'],200582.0
+1500395,2,Bangladesh,85693,9,23,1,0,39.13,True,caught,['87051'],200582.0
+1500395,2,Bangladesh,200342,2,9,0,0,22.22,False,not out,,
+1527151,1,Afghanistan,90143,102,51,8,8,200.0,True,bowled,,200595.0
+1527151,1,Afghanistan,84865,1,4,0,0,25.0,True,caught,['95316'],200060.0
+1527151,1,Afghanistan,103792,0,2,0,0,0.0,True,lbw,,101430.0
+1527151,1,Afghanistan,66398,3,8,0,0,37.5,True,caught,['200587'],101430.0
+1527151,1,Afghanistan,61861,27,30,3,0,90.0,True,caught,['60530'],200587.0
+1527151,1,Afghanistan,80247,26,16,0,3,162.5,True,stumping,['75325'],200587.0
+1527151,1,Afghanistan,46888,9,14,0,1,64.28,True,caught,['101430'],200595.0
+1527151,1,Afghanistan,79159,9,13,2,0,69.23,True,bowled,,200060.0
+1527151,1,Afghanistan,200576,0,2,0,0,0.0,True,caught,['95316'],200587.0
+1527151,1,Afghanistan,200598,4,8,1,0,50.0,True,caught,['101430'],200060.0
+1527151,1,Afghanistan,104685,1,1,0,0,100.0,False,not out,,
+1527151,2,India,48405,16,16,2,1,100.0,True,run out,,
+1527151,2,India,95316,84,66,11,2,127.27,False,not out,,
+1527151,2,India,75325,34,22,3,1,154.54,True,bowled,,200510.0
+1527151,2,India,71331,12,15,1,0,80.0,True,caught,['104685'],47190.0
+1527151,2,India,60530,39,19,4,3,205.26,False,not out,,
+1527152,1,India,102743,4,9,1,0,44.44,True,caught,[''],104685.0
+1527152,1,India,48405,48,39,6,2,123.07,True,bowled,,200510.0
+1527152,1,India,95316,154,110,22,2,140.0,True,caught,['80259'],
+1527152,1,India,75325,125,79,14,7,158.22,True,caught,['87051'],
+1527152,1,India,71331,26,24,1,1,108.33,True,caught,['84865'],
+1527152,1,India,60530,0,1,0,0,0.0,True,caught,['84865'],
+1527152,1,India,75311,19,19,1,0,100.0,True,caught,['90143'],200510.0
+1527152,1,India,200060,3,7,0,0,42.85,True,caught,['84865'],200510.0
+1527152,1,India,101430,3,4,0,0,75.0,True,caught,['200510'],200576.0
+1527152,1,India,67609,3,3,0,0,100.0,False,not out,,
+1527152,1,India,200458,5,5,0,0,100.0,True,run out,,
+1527152,2,Afghanistan,90143,41,33,7,1,124.24,True,caught,['60530'],200060.0
+1527152,2,Afghanistan,84865,21,31,3,0,67.74,True,caught,['200458'],101430.0
+1527152,2,Afghanistan,103792,42,50,5,1,84.0,True,lbw,,75311.0
+1527152,2,Afghanistan,66398,79,89,8,0,88.76,True,caught,['200060'],200458.0
+1527152,2,Afghanistan,80259,6,6,1,0,100.0,False,not out,,
+1527152,2,Afghanistan,61861,4,2,1,0,200.0,True,bowled,,200060.0
+1527152,2,Afghanistan,200592,6,11,0,0,54.54,True,bowled,,200458.0
+1527152,2,Afghanistan,79159,12,12,2,0,100.0,True,caught,['48405'],101430.0
+1527152,2,Afghanistan,200576,1,2,0,0,50.0,True,caught,['71331'],101430.0
+1527152,2,Afghanistan,104685,9,19,2,0,47.36,True,bowled,,200060.0
+1527152,2,Afghanistan,200582,2,14,0,0,14.28,False,not out,,
+1527153,1,Afghanistan,90143,5,7,1,0,71.42,True,caught,['48405'],84635.0
+1527153,1,Afghanistan,84865,11,18,2,0,61.11,True,caught,['48405'],84635.0
+1527153,1,Afghanistan,66398,5,15,1,0,33.33,True,caught,['48405'],84635.0
+1527153,1,Afghanistan,61861,102,131,13,1,77.86,True,caught,['71331'],84635.0
+1527153,1,Afghanistan,80259,1,5,0,0,20.0,True,caught,['71331'],84635.0
+1527153,1,Afghanistan,80247,50,56,5,2,89.28,True,caught,['84635'],200458.0
+1527153,1,Afghanistan,46888,21,23,1,1,91.3,True,bowled,,200060.0
+1527153,1,Afghanistan,79159,5,7,0,0,71.42,True,caught,['200458'],200587.0
+1527153,1,Afghanistan,200576,1,1,0,0,100.0,True,run out,,
+1527153,1,Afghanistan,67750,0,0,0,0,0.0,True,run out,,
+1527153,1,Afghanistan,200598,1,7,0,0,14.28,False,not out,,
+1527153,2,India,102743,110,86,14,3,127.9,False,not out,,
+1527153,2,India,48405,79,69,9,3,114.49,True,caught,['103792'],46888.0
+1527153,2,India,71331,20,19,0,2,105.26,False,not out,,
+1528551,1,Afghanistan,90143,32,30,6,1,106.66,True,caught,['66012'],200588.0
+1528551,1,Afghanistan,84865,84,97,8,2,86.59,True,caught,['200584'],69644.0
+1528551,1,Afghanistan,103792,45,50,4,1,90.0,True,bowled,,89741.0
+1528551,1,Afghanistan,66398,30,33,4,0,90.9,True,caught,['52628'],200586.0
+1528551,1,Afghanistan,80247,33,24,3,2,137.5,True,caught,['85965'],200588.0
+1528551,1,Afghanistan,80259,16,19,0,0,84.21,True,caught,['200584'],66012.0
+1528551,1,Afghanistan,61861,36,21,3,1,171.42,False,not out,,
+1528551,1,Afghanistan,79159,2,3,0,0,66.66,True,caught,['200583'],66012.0
+1528551,1,Afghanistan,200576,4,5,0,0,80.0,True,run out,,
+1528551,1,Afghanistan,104685,5,2,1,0,250.0,False,not out,,
+1528551,2,Ireland,52628,36,42,7,0,85.71,True,caught,['90143'],200510.0
+1528551,2,Ireland,52631,5,10,1,0,50.0,True,caught,['104685'],80247.0
+1528551,2,Ireland,200584,62,66,6,2,93.93,True,caught,['200576'],80247.0
+1528551,2,Ireland,89741,5,10,0,0,50.0,True,caught,['90143'],200510.0
+1528551,2,Ireland,85965,23,21,3,0,109.52,True,run out,,
+1528551,2,Ireland,69644,23,18,2,1,127.77,True,bowled,,200510.0
+1528551,2,Ireland,200580,27,15,4,1,180.0,True,bowled,,200510.0
+1528551,2,Ireland,66012,3,7,0,0,42.85,True,caught,['66398'],90231.0
+1528551,2,Ireland,200586,1,6,0,0,16.66,False,not out,,
+1528551,2,Ireland,200588,3,6,0,0,50.0,True,caught,['104685'],200510.0
+1528551,2,Ireland,200583,0,2,0,0,0.0,True,bowled,,200510.0
+1528552,1,Ireland,52628,7,17,1,0,41.17,True,caught,['103792'],90231.0
+1528552,1,Ireland,52631,23,31,3,0,74.19,True,caught,['80259'],61859.0
+1528552,1,Ireland,200584,32,52,4,0,61.53,True,lbw,,200510.0
+1528552,1,Ireland,89741,14,27,0,0,51.85,True,bowled,,200510.0
+1528552,1,Ireland,85965,1,2,0,0,50.0,True,lbw,,200576.0
+1528552,1,Ireland,69644,4,11,0,0,36.36,True,caught,['200576'],200576.0
+1528552,1,Ireland,200580,20,29,0,1,68.96,True,caught,['200510'],200576.0
+1528552,1,Ireland,66012,4,8,0,0,50.0,True,bowled,,200510.0
+1528552,1,Ireland,200586,36,67,2,0,53.73,True,bowled,,80247.0
+1528552,1,Ireland,200588,31,33,5,0,93.93,True,caught,['90143'],61859.0
+1528552,1,Ireland,200583,0,2,0,0,0.0,False,not out,,
+1528552,2,Afghanistan,90143,71,77,2,5,92.2,True,caught,['66012'],200586.0
+1528552,2,Afghanistan,84865,12,23,1,0,52.17,True,caught,['52628'],200583.0
+1528552,2,Afghanistan,103792,27,25,5,0,108.0,True,caught,['66012'],200586.0
+1528552,2,Afghanistan,66398,4,8,0,0,50.0,True,bowled,,66012.0
+1528552,2,Afghanistan,61861,22,24,1,1,91.66,True,caught,['200588'],200586.0
+1528552,2,Afghanistan,80259,13,14,1,0,92.85,True,caught,['69644'],200586.0
+1528552,2,Afghanistan,80247,13,29,1,0,44.82,True,caught,['89741'],66012.0
+1528552,2,Afghanistan,79159,37,43,4,0,86.04,False,not out,,
+1528552,2,Afghanistan,61859,4,26,0,0,15.38,False,not out,,
+1528553,1,Afghanistan,90143,12,10,2,0,120.0,True,caught,['89741'],200583.0
+1528553,1,Afghanistan,84865,107,118,11,1,90.67,True,bowled,,200586.0
+1528553,1,Afghanistan,103792,143,120,17,4,119.16,True,caught,['66012'],200586.0
+1528553,1,Afghanistan,80259,24,14,1,2,171.42,True,caught,['52631'],200583.0
+1528553,1,Afghanistan,80247,15,12,0,2,125.0,True,caught,['66012'],200583.0
+1528553,1,Afghanistan,79159,11,10,0,1,110.0,True,caught,['85965'],66012.0
+1528553,1,Afghanistan,61861,7,8,0,0,87.5,False,not out,,
+1528553,1,Afghanistan,66398,2,4,0,0,50.0,True,caught,['52631'],200591.0
+1528553,1,Afghanistan,200576,0,2,0,0,0.0,True,run out,,
+1528553,1,Afghanistan,61859,0,3,0,0,0.0,True,caught,['85965'],66012.0
+1528553,2,Ireland,52628,109,119,9,3,91.59,True,caught,['80259'],200510.0
+1528553,2,Ireland,52631,27,25,3,2,108.0,True,lbw,,200576.0
+1528553,2,Ireland,200584,5,6,1,0,83.33,True,bowled,,61859.0
+1528553,2,Ireland,89741,34,50,3,0,68.0,True,caught,['61859'],80247.0
+1528553,2,Ireland,85965,9,15,0,1,60.0,True,bowled,,200510.0
+1528553,2,Ireland,69644,84,46,8,5,182.6,True,caught,['66398'],61859.0
+1528553,2,Ireland,200580,0,1,0,0,0.0,True,bowled,,200510.0
+1528553,2,Ireland,66012,12,11,0,1,109.09,True,caught,['200510'],80247.0
+1528553,2,Ireland,200586,0,3,0,0,0.0,True,caught,['66398'],61859.0
+1528553,2,Ireland,200591,8,9,1,0,88.88,False,not out,,
+1528553,2,Ireland,200583,3,3,0,0,100.0,True,caught,['103792'],61859.0
+1528554,1,Ireland,52628,13,19,2,0,68.42,True,bowled,,80247.0
+1528554,1,Ireland,52631,20,21,4,0,95.23,True,bowled,,80247.0
+1528554,1,Ireland,200584,22,27,3,0,81.48,True,lbw,,200576.0
+1528554,1,Ireland,89741,53,80,4,0,66.25,True,caught,['104685'],
+1528554,1,Ireland,85965,7,12,1,0,58.33,True,caught,['90143'],200576.0
+1528554,1,Ireland,69644,96,84,7,4,114.28,True,caught,['66398'],104685.0
+1528554,1,Ireland,56811,31,35,3,0,88.57,True,caught,['66398'],80247.0
+1528554,1,Ireland,200590,23,19,1,1,121.05,False,not out,,
+1528554,1,Ireland,200586,6,4,1,0,150.0,False,not out,,
+1528554,2,Afghanistan,90143,14,15,3,0,93.33,True,caught,['56811'],200591.0
+1528554,2,Afghanistan,84865,5,13,1,0,38.46,True,caught,['85965'],200591.0
+1528554,2,Afghanistan,103792,98,112,7,3,87.5,True,caught,['200584'],200591.0
+1528554,2,Afghanistan,66398,143,133,13,2,107.51,False,not out,,
+1528554,2,Afghanistan,80247,24,14,3,1,171.42,True,caught,['200586'],200588.0
+1528554,2,Afghanistan,61861,9,6,1,0,150.0,False,not out,,
+1555118,1,Afghanistan,90143,25,20,3,1,125.0,True,bowled,,200585.0
+1555118,1,Afghanistan,84865,90,96,9,2,93.75,True,caught,['75385'],73599.0
+1555118,1,Afghanistan,103792,102,110,8,1,92.72,True,caught,['75385'],52319.0
+1555118,1,Afghanistan,66398,7,12,1,0,58.33,True,bowled,,200585.0
+1555118,1,Afghanistan,80247,8,9,1,0,88.88,True,caught,['45253'],200585.0
+1555118,1,Afghanistan,61861,28,30,2,0,93.33,True,caught,['64447'],80845.0
+1555118,1,Afghanistan,46888,9,8,0,0,112.5,True,caught,['52319'],73599.0
+1555118,1,Afghanistan,79159,8,7,2,0,114.28,True,bowled,,73599.0
+1555118,1,Afghanistan,200576,6,6,1,0,100.0,True,caught,['67884'],80845.0
+1555118,1,Afghanistan,200598,1,2,0,0,50.0,False,not out,,
+1555118,1,Afghanistan,90231,0,2,0,0,0.0,True,run out,,
+1555118,2,Zimbabwe,95719,31,40,4,1,77.5,True,lbw,,200576.0
+1555118,2,Zimbabwe,200581,0,2,0,0,0.0,True,bowled,,90231.0
+1555118,2,Zimbabwe,75385,2,13,0,0,15.38,True,caught,['90143'],90231.0
+1555118,2,Zimbabwe,45253,1,4,0,0,25.0,True,run out,,
+1555118,2,Zimbabwe,52319,48,80,3,1,60.0,True,bowled,,200510.0
+1555118,2,Zimbabwe,64447,31,63,2,0,49.2,True,lbw,,200510.0
+1555118,2,Zimbabwe,87157,5,7,0,0,71.42,True,lbw,,200510.0
+1555118,2,Zimbabwe,73599,14,10,1,1,140.0,True,caught,['84865'],46888.0
+1555118,2,Zimbabwe,67884,2,11,0,0,18.18,True,run out,,
+1555118,2,Zimbabwe,200585,0,2,0,0,0.0,True,bowled,,200510.0
+1555118,2,Zimbabwe,80845,0,0,0,0,0.0,False,not out,,
+1555119,1,Bangladesh,80555,41,82,2,1,50.0,True,caught,['200592'],46888.0
+1555119,1,Bangladesh,91219,1,6,0,0,16.66,True,caught,['90143'],61859.0
+1555119,1,Bangladesh,61619,0,1,0,0,0.0,True,bowled,,61859.0
+1555119,1,Bangladesh,70872,15,23,3,0,65.21,True,caught,['90143'],80247.0
+1555119,1,Bangladesh,91227,0,2,0,0,0.0,True,caught,['80247'],80247.0
+1555119,1,Bangladesh,102020,70,96,5,2,72.91,True,lbw,,200510.0
+1555119,1,Bangladesh,70877,2,7,0,0,28.57,True,caught,['200592'],200582.0
+1555119,1,Bangladesh,91235,7,14,1,0,50.0,True,bowled,,200510.0
+1555119,1,Bangladesh,200578,0,10,0,0,0.0,True,caught,['46888'],200510.0
+1555119,1,Bangladesh,66808,2,6,0,0,33.33,False,not out,,
+1555119,1,Bangladesh,54674,0,1,0,0,0.0,True,bowled,,200510.0
+1555119,2,Afghanistan,90143,6,8,1,0,75.0,True,bowled,,66808.0
+1555119,2,Afghanistan,84865,34,48,2,0,70.83,True,caught,['70872'],54674.0
+1555119,2,Afghanistan,103792,4,13,1,0,30.76,True,bowled,,66808.0
+1555119,2,Afghanistan,66398,67,90,5,0,74.44,False,not out,,
+1555119,2,Afghanistan,61861,36,54,4,0,66.66,False,not out,,
+1556871,1,Zimbabwe,95719,9,21,2,0,42.85,True,caught,['80247'],80247.0
+1556871,1,Zimbabwe,88165,12,11,1,0,109.09,True,bowled,,90231.0
+1556871,1,Zimbabwe,75385,4,8,1,0,50.0,True,caught,['200576'],90231.0
+1556871,1,Zimbabwe,45253,7,11,0,0,63.63,True,caught,['90143'],200582.0
+1556871,1,Zimbabwe,52319,68,83,3,3,81.92,True,caught,['84865'],200510.0
+1556871,1,Zimbabwe,64447,31,45,2,0,68.88,True,caught,['200582'],46888.0
+1556871,1,Zimbabwe,87157,3,6,0,0,50.0,True,stumping,['90143'],46888.0
+1556871,1,Zimbabwe,73599,1,7,0,0,14.28,True,lbw,,200510.0
+1556871,1,Zimbabwe,200594,0,5,0,0,0.0,True,bowled,,200510.0
+1556871,1,Zimbabwe,67884,8,25,0,0,32.0,True,lbw,,200582.0
+1556871,1,Zimbabwe,80845,17,39,1,1,43.58,False,not out,,
+1556871,2,Afghanistan,90143,36,31,4,2,116.12,True,caught,['87157'],200594.0
+1556871,2,Afghanistan,84865,70,96,4,1,72.91,False,not out,,
+1556871,2,Afghanistan,103792,6,12,1,0,50.0,True,caught,['45253'],200594.0
+1556871,2,Afghanistan,66398,43,63,1,1,68.25,True,caught,['64447'],87157.0
+1556871,2,Afghanistan,61861,7,5,1,0,140.0,False,not out,,
