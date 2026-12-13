@@ -1,7 +1,9 @@
 from pathlib import Path
+from html import escape
 
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 
 ROOT = Path(__file__).resolve().parent
@@ -33,7 +35,12 @@ st.markdown(
         background: #ffffff !important; color: #111111 !important; border-color: #d0d0d0 !important;
         box-shadow: none !important;
     }
-    [data-baseweb="select"] *, [data-baseweb="input"] *, input, textarea { color: #111111 !important; }
+    [data-baseweb="select"] *, [data-baseweb="input"] *, input, textarea {
+        background-color: #ffffff !important; color: #111111 !important;
+    }
+    [data-baseweb="select"] svg, [data-baseweb="select"] svg * {
+        color: #111111 !important; fill: #111111 !important; stroke: #111111 !important;
+    }
     [data-testid="stExpander"] details,
     [data-testid="stDataFrame"], [data-testid="stTable"],
     [data-testid="stVerticalBlockBorderWrapper"] {
@@ -206,13 +213,38 @@ def make_bowling_table(bowling, career_years, target_years):
     return out, {"avg": target_avg, "sr": target_sr, "econ": target_econ}
 
 
-def style_leaderboard(frame):
-    return frame.style.set_properties(**{"background-color": "#FFFFFF", "color": "#111111"}).set_table_styles(
-        [
-            {"selector": "th", "props": [("background-color", "#FFFFFF"), ("color", "#111111"), ("border-bottom", "1px solid #D7D7D7")]},
-            {"selector": "td", "props": [("background-color", "#FFFFFF"), ("color", "#111111")]},
-        ]
-    )
+def render_leaderboard(frame, integer_columns, decimal_columns):
+    headers = "".join(f"<th>{escape(str(column))}</th>" for column in frame.columns)
+    rows = []
+    for values in frame.itertuples(index=False, name=None):
+        cells = []
+        for column, value in zip(frame.columns, values):
+            if pd.isna(value):
+                text = ""
+            elif column in integer_columns:
+                text = f"{int(value):,}"
+            elif column in decimal_columns:
+                text = f"{float(value):.2f}"
+            else:
+                text = str(value)
+            cells.append(f"<td>{escape(text)}</td>")
+        rows.append("<tr>" + "".join(cells) + "</tr>")
+
+    table_html = f"""
+    <!doctype html><html><head><meta charset="utf-8"><style>
+    * {{ box-sizing: border-box; }}
+    html, body {{ margin: 0; padding: 0; background: #fff; color: #111; font: 14px Arial, sans-serif; }}
+    .table-wrap {{ width: 100%; height: 500px; overflow: auto; background: #fff; }}
+    table {{ border-collapse: collapse; width: max-content; min-width: 100%; background: #fff; }}
+    thead th {{ position: sticky; top: 0; z-index: 1; background: #fff !important; color: #111 !important; }}
+    th, td {{ padding: 10px 12px; border-bottom: 1px solid #dedede; text-align: left; white-space: nowrap; background: #fff !important; color: #111 !important; }}
+    th {{ font-weight: 600; border-bottom: 1px solid #bdbdbd; }}
+    td:first-child, th:first-child {{ text-align: right; }}
+    tr:hover td {{ background: #fff !important; }}
+    </style></head><body><div class="table-wrap"><table><thead><tr>{headers}</tr></thead>
+    <tbody>{''.join(rows)}</tbody></table></div></body></html>
+    """
+    components.html(table_html, height=510, scrolling=False)
 
 
 try:
@@ -249,7 +281,7 @@ if mode.startswith("Batting"):
         st.warning("There is not enough batting data in the selected comparison era.")
         st.stop()
     st.subheader("Batting leaderboard")
-    st.caption("Batting figures are adjusted to the selected comparison era and ranked by Zulu average.")
+    st.caption("Batting figures are adjusted to the selected comparison era.")
     max_innings = int(table["Inns"].max()) if not table.empty else 30
     min_inns = st.slider("Minimum innings played", 0, max(30, max_innings), 30, step=5)
     table = table.loc[(table["Runs"] >= min_runs) & (table["Inns"] >= min_inns)].copy()
@@ -263,18 +295,10 @@ if mode.startswith("Batting"):
         "Average": "Batting average", "Strike Rate": "Batting strike rate",
         "Zulu Avg": "Zulu average", "Zulu SR": "Zulu strike rate",
     })
-    st.dataframe(
-        style_leaderboard(shown),
-        hide_index=True,
-        use_container_width=True,
-        row_height=36,
-        column_config={
-            "Rank": st.column_config.NumberColumn("Rank", format="%d"),
-            "Batting average": st.column_config.NumberColumn("Batting average", format="%.2f"),
-            "Batting strike rate": st.column_config.NumberColumn("Batting strike rate", format="%.2f"),
-            "Zulu average": st.column_config.NumberColumn("Zulu average", format="%.2f"),
-            "Zulu strike rate": st.column_config.NumberColumn("Zulu strike rate", format="%.2f"),
-        },
+    render_leaderboard(
+        shown,
+        integer_columns={"Rank", "Innings", "Runs", "Balls faced", "Dismissals"},
+        decimal_columns={"Batting average", "Batting strike rate", "Zulu average", "Zulu strike rate"},
     )
     st.download_button("Download CSV", shown.to_csv(index=False).encode("utf-8"), "zulu_numbers_batting.csv", "text/csv")
 else:
@@ -283,7 +307,7 @@ else:
         st.warning("There is not enough bowling data in the selected comparison era.")
         st.stop()
     st.subheader("Bowling leaderboard")
-    st.caption("Bowling figures are adjusted to the selected comparison era and ranked by Bird average.")
+    st.caption("Bowling figures are adjusted to the selected comparison era.")
     max_innings = int(table["Inns"].max()) if not table.empty else 30
     max_balls = int(table["Balls"].max()) if not table.empty else 600
     min_inns = st.slider("Minimum innings played", 0, max(30, max_innings), 30, step=5)
@@ -300,20 +324,10 @@ else:
         "Economy": "Economy rate", "Bird Avg": "Bird average",
         "Bird SR": "Bird strike rate", "Bird Economy": "Bird economy",
     })
-    st.dataframe(
-        style_leaderboard(shown),
-        hide_index=True,
-        use_container_width=True,
-        row_height=36,
-        column_config={
-            "Rank": st.column_config.NumberColumn("Rank", format="%d"),
-            "Bowling average": st.column_config.NumberColumn("Bowling average", format="%.2f"),
-            "Bowling strike rate": st.column_config.NumberColumn("Bowling strike rate", format="%.2f"),
-            "Economy rate": st.column_config.NumberColumn("Economy rate", format="%.2f"),
-            "Bird average": st.column_config.NumberColumn("Bird average", format="%.2f"),
-            "Bird strike rate": st.column_config.NumberColumn("Bird strike rate", format="%.2f"),
-            "Bird economy": st.column_config.NumberColumn("Bird economy", format="%.2f"),
-        },
+    render_leaderboard(
+        shown,
+        integer_columns={"Rank", "Innings", "Wickets", "Balls bowled", "Runs conceded"},
+        decimal_columns={"Bowling average", "Bowling strike rate", "Economy rate", "Bird average", "Bird strike rate", "Bird economy"},
     )
     st.download_button("Download CSV", shown.to_csv(index=False).encode("utf-8"), "bird_numbers_bowling.csv", "text/csv")
 
@@ -324,7 +338,7 @@ with st.expander("How the adjustments work"):
 
         - **Zulu average and strike rate:** Runs are adjusted for each year's ODI batting average and strike rate. Dismissals and balls faced stay unchanged.
         - **Bird average:** Runs conceded are adjusted for each year's ODI bowling average. Wickets stay unchanged.
-        - **Bird strike rate:** Wickets are adjusted for the difference between each year's and the comparison era's ODI bowling strike rates. Balls bowled stay unchanged.
+        - **Bird strike rate:** Wickets are adjusted using the ratio between each career year's and the comparison era's ODI bowling strike rates. Balls bowled stay unchanged.
         - **Bird economy:** Runs conceded are adjusted for each year's ODI economy rate. Legal balls bowled stay unchanged.
 
         The model uses scorecard statistics. It does not use ball-by-ball data.
