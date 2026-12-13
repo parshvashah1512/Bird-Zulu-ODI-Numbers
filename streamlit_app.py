@@ -319,7 +319,7 @@ else:
 view = st.selectbox("View", ["Overall", "By Year"], index=0, key="view_v2")
 by_year = view == "By Year"
 target_years = st.slider(
-    "Select era adjustment baseline (default: 2016–present)",
+    "Era Adjustment Baseline",
     FIRST_YEAR, LAST_YEAR, (2016, LAST_YEAR),
     help="Choose the ODI seasons used as the adjustment baseline.",
     key="era_baseline_v2",
@@ -345,24 +345,24 @@ if mode == "Bowling":
         key="bowling_style_filter_v2",
     )
 selected_innings_labels = st.multiselect(
-    "Innings", ["1st innings", "2nd innings"], key="innings_filter_v2"
+    "Innings", ["1st Innings", "2nd Innings"], key="innings_filter_v2"
 )
-selected_innings = [1 if value == "1st innings" else 2 for value in selected_innings_labels]
+selected_innings = [1 if value == "1st Innings" else 2 for value in selected_innings_labels]
 selected_positions = []
 if mode == "Batting":
     selected_positions = st.multiselect(
-        "Batting position", list(range(1, 12)),
+        "Batting Position", list(range(1, 12)),
         help="Positions are inferred from the batting-card order. Leave empty to include all positions.",
         key="batting_position_filter_v2",
     )
 
 if mode == "Batting":
     min_runs = st.number_input(
-        "Minimum runs scored", min_value=0, value=0,
+        "Minimum Runs", min_value=0, value=0,
         step=50 if by_year else 100, key=f"min_runs_{view}_v2",
     )
     min_inns = st.number_input(
-        "Minimum innings batted", min_value=0, value=0,
+        "Minimum Innings", min_value=0, value=0,
         step=1 if by_year else 5, key=f"min_batting_inns_{view}_v2",
     )
 else:
@@ -394,7 +394,7 @@ if mode == "Batting":
     st.subheader("Batting Leaderboard")
     st.caption(
         "Player-year rows are ranked by runs scored, highest first." if by_year
-        else "Players are ranked by career runs. Zulu average and strike rate are also shown."
+        else "Players are ranked by career runs scored. Zulu Average and Zulu Strike Rate are also shown."
     )
     table = table.loc[(table["Runs"] >= min_runs) & (table["Inns"] >= min_inns)].copy()
     table = table.sort_values(
@@ -410,8 +410,9 @@ if mode == "Batting":
         table.insert(0, "Rank", range(1, len(table) + 1))
         shown = table[["Rank", "Player", "Teams", "Inns", "Runs", "Balls", "Outs", "Average", "Strike Rate", "Zulu Avg", "Zulu SR"]]
     shown = shown.rename(columns={
+        "Teams": "Team(s)",
         "Inns": "Innings", "Balls": "Balls faced", "Outs": "Dismissals",
-        "Average": "Batting average", "Strike Rate": "Batting strike rate",
+        "Average": "Average", "Strike Rate": "Batting strike rate",
         "Zulu Avg": "Zulu average", "Zulu SR": "Zulu strike rate",
     })
     st.dataframe(
@@ -422,10 +423,10 @@ if mode == "Batting":
             "Rank": st.column_config.NumberColumn("Rank", format="%d"),
             "Year": st.column_config.NumberColumn("Year", format="%d"),
             "Innings": st.column_config.NumberColumn("Innings", format="%d"),
-            "Runs": st.column_config.NumberColumn("Runs Scored", format="%d"),
+            "Runs": st.column_config.NumberColumn("Runs", format="%d"),
             "Balls faced": st.column_config.NumberColumn("Balls Faced", format="%d"),
             "Dismissals": st.column_config.NumberColumn("Dismissals", format="%d"),
-            "Batting average": st.column_config.NumberColumn("Batting Average", format="%.2f"),
+            "Average": st.column_config.NumberColumn("Average", format="%.2f"),
             "Batting strike rate": st.column_config.NumberColumn("Strike Rate", format="%.2f"),
             "Zulu average": st.column_config.NumberColumn("Zulu Average", format="%.2f"),
             "Zulu strike rate": st.column_config.NumberColumn("Zulu Strike Rate", format="%.2f"),
@@ -463,7 +464,7 @@ else:
         table.insert(0, "Rank", range(1, len(table) + 1))
         shown = table[["Rank", "Player", "Teams", "Bowling_Type", "Inns", "Wickets", "Balls", "Runs_Conceded", "Average", "Strike Rate", "Economy", "Bird Avg", "Bird SR", "Bird Economy"]]
     shown = shown.rename(columns={
-        "Inns": "Innings", "Bowling_Type": "Bowling type", "Balls": "Balls bowled", "Runs_Conceded": "Runs conceded",
+        "Teams": "Team(s)", "Inns": "Innings", "Bowling_Type": "Bowling type", "Balls": "Balls bowled", "Runs_Conceded": "Runs conceded",
         "Average": "Bowling average", "Strike Rate": "Bowling strike rate",
         "Economy": "Economy rate", "Bird Avg": "Bird average",
         "Bird SR": "Bird strike rate", "Bird Economy": "Bird economy",
