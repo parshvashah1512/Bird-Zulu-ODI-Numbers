@@ -372,7 +372,7 @@ st.set_page_config(page_title="Bird & Zulu ODI Numbers", layout="centered")
 
 
 @st.cache_data(show_spinner="Loading ODI scorecards…")
-def load_data():
+def load_data(source_signature):
     matches = pd.read_csv(DATA / "odi_Matches_Data.csv", low_memory=False)
     batting = pd.read_csv(DATA / "odi_Batting_Card.csv", low_memory=False)
     bowling = pd.read_csv(DATA / "odi_Bowling_Card.csv", low_memory=False)
@@ -614,7 +614,14 @@ def make_bowling_table(
 
 
 try:
-    batting, bowling, audit = load_data()
+    # Include source file metadata in Streamlit's cache key. This makes an
+    # in-place CSV upload visible without relying on a full app restart.
+    source_signature = tuple(
+        (str(path.relative_to(DATA)), path.stat().st_mtime_ns, path.stat().st_size)
+        for path in sorted(DATA.rglob("*"))
+        if path.is_file()
+    )
+    batting, bowling, audit = load_data(source_signature)
 except FileNotFoundError as exc:
     st.error(f"Could not find a required source file: {exc.filename}")
     st.stop()
