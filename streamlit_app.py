@@ -5,7 +5,19 @@ import streamlit as st
 
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "data"
+DATA_FILES = (
+    "odi_Matches_Data.csv",
+    "odi_Batting_Card.csv",
+    "odi_Bowling_Card.csv",
+    "players_info.csv",
+)
+DATA_DIR = ROOT / "data"
+# Support both a flat GitHub upload and the standard data/ folder layout.
+# If all four scorecard files are at the repository root, use those copies.
+DATA = ROOT if all((ROOT / name).is_file() for name in DATA_FILES) else DATA_DIR
+SOURCE_BACKFILL = DATA / "source_backfill"
+if not SOURCE_BACKFILL.is_dir():
+    SOURCE_BACKFILL = DATA_DIR / "source_backfill"
 FIRST_YEAR = 1971
 LAST_YEAR = 2026
 PLAYER_ID_ALIASES = {
@@ -377,10 +389,10 @@ def load_data(source_signature):
     batting = pd.read_csv(DATA / "odi_Batting_Card.csv", low_memory=False)
     bowling = pd.read_csv(DATA / "odi_Bowling_Card.csv", low_memory=False)
     players = pd.read_csv(DATA / "players_info.csv", low_memory=False)
-    afg_bat = pd.read_csv(DATA / "source_backfill/afghanistan_batting_scorecards.csv")
-    afg_bowl = pd.read_csv(DATA / "source_backfill/afghanistan_bowling_scorecards.csv")
-    afg_matches = pd.read_csv(DATA / "source_backfill/afghanistan_missing_matches.csv")
-    result_only_matches = pd.read_csv(DATA / "source_backfill/official_no_result_matches_2026.csv")
+    afg_bat = pd.read_csv(SOURCE_BACKFILL / "afghanistan_batting_scorecards.csv")
+    afg_bowl = pd.read_csv(SOURCE_BACKFILL / "afghanistan_bowling_scorecards.csv")
+    afg_matches = pd.read_csv(SOURCE_BACKFILL / "afghanistan_missing_matches.csv")
+    result_only_matches = pd.read_csv(SOURCE_BACKFILL / "official_no_result_matches_2026.csv")
 
     # Afghanistan backfill rows are already incorporated in the main card CSVs.
     # Read these source copies only for coverage counts; concatenating them again
