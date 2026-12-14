@@ -1,0 +1,246 @@
+{
+  "historical_source": "User-provided ODI scorecard CSVs",
+  "historical_cutoff": "2023-12-23",
+  "supplemental_source": "User-provided Cricsheet men’s ODI JSON archive covering 2,641 matches from 2002-06-27 through 2026-12-10, used to rebuild batting and bowling cards; one verified USA–Nepal scorecard added for 2024-10-27; two published scorecards transcribed for Dec. 12; three published scorecards transcribed for Dec. 13; 32 Afghanistan match scorecards; and two verified no-result ODI records.",
+  "archive_max_date": "2026-12-10",
+  "archive_matches_after_historical_cutoff": 334,
+  "manual_scorecards_added": 6,
+  "displayed_cutoff": "2026-12-13",
+  "known_gap": "The register contains 5,088 dated men’s ODI match IDs through 2026-12-13, including the verified 2024-10-27 USA–Nepal ODI previously absent from the register. All 5,079 matches with recorded play have usable player-card rows for each innings started: 4,977 have two innings and 102 no-results have one innings. Nine no-results have no usable innings. Current cards contain 89,294 usable batting rows and 60,614 usable bowling rows; core Zulu/Bird inputs are populated for every usable row and all eligible player IDs map to names. The 2,641-match Cricsheet archive was rebuilt. Optional fields remain incomplete: 513 batting rows lack a four/six split; 19,913 bowling rows lack one or more dots/fours/sixes. The supplied archive covers 2,641 of 3,306 registered ODIs since 2002 (79.88%); it is not a complete delivery archive. Line, length, and pace are unavailable. The scorecard reconciliation is refreshed and discrepancies remain visible without overwriting source totals.",
+  "manual_source_note": "The two Dec. 12 scorecards and three Dec. 13 scorecards were entered from published scorecards. Batting boundary counts and dismissal detail are populated where published; delivery-level optional bowling splits are unavailable in the scorecards.",
+  "current_match_rows": 5088,
+  "dec_12_scorecard_corrections": "Team totals and extras corrected; bowler IDs and wickets corrected against completed scorecards.",
+  "match_count_reconciliation": "The match register now has 5,088 dated ODI IDs through 2026-12-13. Three completed Dec. 13 scorecards were added: India v Sri Lanka, Uganda v Kuwait, and Italy v United Arab Emirates. Two Dec. 14 fixtures remain excluded pending final scorecards. Continue checking against official match inventories for any additional omissions.",
+  "afghanistan_missing_matches_added": 32,
+  "afghanistan_batting_series_aggregates": 198,
+  "afghanistan_bowling_series_aggregates": 138,
+  "current_unique_match_ids": 5088,
+  "current_dated_match_ids": 5088,
+  "external_inventory_count_current_listing": 5090,
+  "external_inventory_count_men_only_view": 5088,
+  "afghanistan_player_scorecards_added": 30,
+  "afghanistan_batting_scorecard_rows": 532,
+  "afghanistan_bowling_scorecard_rows": 347,
+  "afghanistan_abandoned_without_scorecards": 2,
+  "afghanistan_bowling_detail_limitation": "Dot-ball and boundary splits are not published in these scorecards.",
+  "series_aggregates_use": "Retained for reconciliation only; not loaded into the app model.",
+  "historical_736451_backfill": "Filled match date, teams, score/result, venue, and scorecards (20 batting rows, 12 bowling rows) from published Crickrida scorecard.",
+  "historical_undated_rows_remaining": 0,
+  "official_no_result_matches_added": 2,
+  "official_match_count_through_cutoff": 5088,
+  "future_fixtures_excluded": 2,
+  "future_fixture_note": "ODIs Nos. 5088 and 5089 are scheduled for Dec. 14, 2026 and remain excluded until their scorecards are final.",
+  "unplayed_non_numbered_fixture": "West Indies v Sri Lanka, 2026-06-08, abandoned without a ball (listed as ODI No. 4972a); excluded from the official numbered ODI count.",
+  "recent_batting_identity_rebuild": {
+    "status": "Superseded by cricsheet_full_archive_rebuild"
+  },
+  "adjusted_bowling_economy": "Bird Economy scales each bowler-season block’s runs conceded by target-era economy divided by the block economy, with legal balls as exposure.",
+  "scorecard_coverage_audit": {
+    "official_dated_match_ids_through_cutoff": 5088,
+    "matches_with_recorded_play": 5079,
+    "matches_with_two_innings_started": 4977,
+    "no_result_matches_with_one_innings_started": 102,
+    "no_result_matches_without_usable_innings": 9,
+    "usable_batting_rows": 89294,
+    "usable_bowling_rows": 60614,
+    "usable_batting_rows_missing_runs_balls_or_out_status": 0,
+    "usable_bowling_rows_missing_balls_conceded_or_wickets": 0,
+    "unmapped_eligible_batter_ids": 0,
+    "unmapped_eligible_bowler_ids": 0,
+    "played_batting_rows_missing_any_boundary_count": 513,
+    "bowling_rows_missing_any_dots_or_boundary_split": 19913,
+    "blank_batting_rows_filtered": 10506,
+    "blank_bowling_rows_filtered": 10,
+    "all_core_card_rows_covering_matches_with_play": true,
+    "cricsheet_archive_matches_rebuilt": 2641,
+    "cricsheet_raw_player_names_mapped": 2066,
+    "batting_card_total_rows": 99800,
+    "bowling_card_total_rows": 60624
+  },
+  "afghanistan_backfill_load_fix": "Afghanistan batting and bowling scorecards were already present in the main card files; duplicate concatenation in the app loader was removed. The source supplement is retained for coverage counts only.",
+  "recent_identity_alias_corrections": {
+    "V Kohli": 49752,
+    "Afghanistan Rashid Khan": 79159,
+    "Rashid Khan (Nepal)": 200603,
+    "DPMD Jayawardene": 6315,
+    "Yousuf Youhana": 6455,
+    "PA de Silva": 1762,
+    "LRPL Taylor": 44930,
+    "WU Tharanga": 11334,
+    "BKG Mendis": 70888,
+    "Steven Smith (match 1466423)": 50281
+  },
+  "optional_detail_coverage": {
+    "played_batting_rows_missing_at_least_one_of_fours_sixes": 513,
+    "bowling_rows_missing_at_least_one_of_dots_fours_sixes": 19913,
+    "fields_not_used_by_adjusted_metrics": [
+      "fours",
+      "sixes",
+      "dots"
+    ],
+    "limitation": "The archive contains delivery-level detail for 2,641 ODIs. Earlier and other scorecard-only records do not publish every boundary or dot-ball split."
+  },
+  "scorecard_total_reconciliation": {
+    "audit_file": "data/source_backfill/innings_scorecard_reconciliation.csv",
+    "started_team_innings": 10056,
+    "innings_with_match_total_and_extras_available": 9148,
+    "innings_where_batter_runs_plus_reported_extras_equal_match_total": 9129,
+    "innings_with_run_total_mismatch": 19,
+    "innings_without_total_or_extras_for_run_check": 908,
+    "innings_with_wicket_total_available": 9207,
+    "innings_where_player_dismissals_equal_match_wickets": 9199,
+    "innings_with_dismissal_count_mismatch": 8,
+    "innings_without_wicket_total_for_check": 849,
+    "interpretation": "Regenerated after adding the missing 2024-10-27 USA–Nepal scorecard, rebuilding the Cricsheet archive, and adding three verified Dec. 13 scorecards. Differences are retained for review; no totals were silently overwritten."
+  },
+  "cricsheet_full_archive_rebuild": {
+    "archive_matches": 2641,
+    "first_date": "2002-06-27",
+    "last_date": "2026-12-10",
+    "batting_rows_rebuilt": 46656,
+    "bowling_rows_rebuilt": 31676,
+    "match_id_resolution": "Archive filename match ID where present; otherwise exact match date and normalized team names, including P.N.G. alias.",
+    "raw_player_names_mapped": 2066,
+    "identity_resolution_counts": {
+      "unique_initial_and_surname": 1143,
+      "exact_canonical_name": 408,
+      "existing_package_id_no_safe_canonical_match": 307,
+      "match_specific_scorecard_statistics_with_name_compatibility": 144,
+      "unique_initials_and_final_two_tokens": 50,
+      "explicit_identity_corrections": 13,
+      "separate_same_name_Nepal_identity": 1
+    },
+    "kohli_player_id": 49752,
+    "rashid_khan_player_id": 79159,
+    "deduplicated_scorecard_ids": {
+      "7381": "4355",
+      "10404": "4073",
+      "200625": "6315",
+      "200701": "6455",
+      "200670": "1762",
+      "200699": "11334",
+      "200017": "70888"
+    },
+    "manifests": [
+      "data/source_backfill/cricsheet_batting_rebuild_manifest.csv",
+      "data/source_backfill/cricsheet_bowling_rebuild_manifest.csv"
+    ],
+    "identity_crosswalk": "data/source_backfill/cricsheet_player_name_id_map.csv",
+    "identity_exceptions": {
+      "Afghanistan Rashid Khan": "Prior synthetic ID 200510 merged into canonical ID 79159; career now 237 wickets, 6,332 balls, 4,481 runs conceded.",
+      "Rashid Khan (Nepal)": "The 2026 Nepal debutant is separate from Afghanistan Rashid Khan; his 1/13 spell remains under player ID 200603.",
+      "scorecard_id_aliases": {
+        "7381": "4355",
+        "10404": "4073",
+        "200625": "6315",
+        "200701": "6455",
+        "200670": "1762",
+        "200699": "11334",
+        "200017": "70888"
+      },
+      "additional_initial_aliases": {
+        "BAW Mendis": "50377",
+        "M Muralitharan": "2041",
+        "GB Hogg": "3328",
+        "SL Malinga": "45105",
+        "WPUJC Vaas": "2166",
+        "DPMD Jayawardene": "6315",
+        "Yousuf Youhana": "6455",
+        "PA de Silva": "1762",
+        "LRPL Taylor": "44930",
+        "WU Tharanga": "11334",
+        "BKG Mendis": "70888"
+      },
+      "DPMD Jayawardene": "Duplicate scorecard identity 200625 merged into Mahela Jayawardene ID 6315. Combined ODI batting card: 12,650 runs from 428 innings, 16,021 balls.",
+      "Yousuf Youhana": "Scorecard alias merged into Mohammad Yousuf ID 6455; combined source-list total is 9,720 runs.",
+      "PA de Silva": "Scorecard alias merged into Aravinda de Silva ID 1762; combined source-list total is 9,284 runs.",
+      "LRPL Taylor": "Cricsheet initials were previously matched to Les Taylor ID 1781. Archive innings are now mapped to Ross Taylor ID 44930; historical Les Taylor scorecard row(s) remain separate.",
+      "WU Tharanga": "Synthetic scorecard ID 200699 merged into Upul Tharanga ID 11334; combined source-list total is 6,951 runs.",
+      "BKG Mendis": "Synthetic scorecard ID 200017 merged into Kusal Mendis ID 70888; combined source-list total is 5,283 runs.",
+      "Steven Smith": "The 19 not out from 22 balls in match 1466423 was stored under Steve Smith ID 1751; corrected to Steven Smith ID 50281."
+    }
+  },
+  "historical_scorecard_name_resolutions": {
+    "1458": "GK Bose",
+    "1486": "Arshad Pervez",
+    "1705": "Y Goonasekera",
+    "1823": "KG Perera",
+    "1958": "TL Fernando",
+    "2135": "AAW Gunawardene",
+    "2193": "RL Hayes",
+    "4175": "P Dharmani",
+    "7862": "AV Kale",
+    "14192": "JL Louw",
+    "24731": "Ramveer Rai",
+    "26635": "FRMD Gunatilleke",
+    "47953": "Sameer Zia",
+    "49052": "Mthokozisi Shezi",
+    "55110": "Alawi Shukri",
+    "55354": "Nizel Fernandes",
+    "60214": "VAB Tewarie",
+    "74663": "Lalit Bhandari",
+    "79405": "Yodhin Punja",
+    "80771": "Sam Heazlett"
+  },
+  "rankings_export": {
+    "calculation": "Bird bowling numbers calculated by the same run/wicket/ball scaling equations documented in the app.",
+    "career_years": "1971-2026 (all registered career years)",
+    "target_years": "2016-2026",
+    "origin_periods": "five-year blocks",
+    "minimum_wickets": 145,
+    "eligible_bowlers": 92,
+    "target_baseline_bowling_average": 32.09161506978697,
+    "target_baseline_bowling_strike_rate": 36.89768076398363,
+    "target_baseline_bowling_economy": 5.218476783144387,
+    "files": [
+      "data/source_backfill/bird_bowling_all_min145.csv",
+      "data/source_backfill/top10_bird_average_min145.csv",
+      "data/source_backfill/top10_bird_strike_rate_min145.csv",
+      "data/source_backfill/top10_bird_economy_min145.csv",
+      "data/source_backfill/selected_bowlers_bird_numbers.csv"
+    ]
+  },
+  "delivery_level_coverage": {
+    "cricsheet_archive_matches": 2641,
+    "cricsheet_start_date": "2002-06-27",
+    "cricsheet_end_date": "2026-12-10",
+    "registered_odis_since_2002": 3306,
+    "archive_coverage_since_2002_percent": 79.8851,
+    "archive_coverage_all_registered_matches_percent": 51.9064,
+    "registered_since_2002_without_archive": 665,
+    "full_delivery_history_before_2002_available": false,
+    "ball_tracking_fields_available": []
+  },
+  "data_coverage_summary_file": "data/source_backfill/full_data_coverage_summary.md",
+  "manual_scorecard_added_2024_10_27": {
+    "match_id": 1450703,
+    "date": "2024-10-27",
+    "match": "Nepal v United States of America",
+    "result": "United States of America won by 3 wickets",
+    "scorecard_source": "https://crickrida.com/matches/nepal-united-states-of-america-2024-10-27-1450703/",
+    "reason": "The register omitted this ODI; adding the full scorecard reconciles Sandeep Lamichhane to 86 bowling innings, 4,810 balls, 3,387 conceded, and 178 wickets."
+  },
+  "identity_aggregate_comparison": {
+    "source": "User-provided bowling leaderboard (cross-checked against player career tables)",
+    "full_career_rows_matching_balls_runs_wickets": 38,
+    "remaining_small_differences": "Ten players differ by 1–2 balls; Mitchell Starc and Mitchell Johnson differ by one conceded run. Career innings and wicket totals match. See the full_data_coverage_summary.md for names and interpretation."
+  },
+  "zulu_batting_source_comparison": {
+    "source": "User-provided top run-scorers markdown file; 99 players",
+    "players_matched_to_model_ids": 99,
+    "raw_run_totals_exact_matches": 98,
+    "raw_run_total_discrepancy": "Kane Williamson: model scorecards total 7,257 runs; source table lists 7,256 (difference +1). No adjustment applied.",
+    "model_settings": {
+      "career_years": [
+        1971,
+        2026
+      ],
+      "target_years": [
+        2016,
+        2026
+      ],
+      "origin_blocks_years": 5
+    },
+    "export": "data/source_backfill/zulu_numbers_top_99_run_scorers.csv"
+  }
+}
