@@ -99799,3 +99799,93 @@ Match ID,innings,team,batsman,runs,balls,fours,sixes,strikeRate,isOut,wicketType
 1408444,2,United Arab Emirates,200105.0,23.0,38.0,3.0,0.0,60.526315789473685,True,caught,Gian Meade,Zain Ali
 1408444,2,United Arab Emirates,200711.0,11.0,8.0,2.0,0.0,137.5,True,bowled,,Zain Ali
 1408444,2,United Arab Emirates,200712.0,20.0,14.0,2.0,1.0,142.85714285714286,False,,,
+1408445,1,Canada,200143,40,38,6,1,105.26315789473684,True,run out,,
+1408445,1,Canada,200156,2,8,0,0,25.0,True,caught,,Karan KC
+1408445,1,Canada,200459,1,3,0,0,33.333333333333336,True,caught,,Rohit Paudel
+1408445,1,Canada,84169,0,1,0,0,0.0,True,run out,,
+1408445,1,Canada,57366,18,61,1,1,29.508196721311474,True,caught,,Lalit Rajbanshi
+1408445,1,Canada,60163,48,64,2,1,75.0,True,caught,,Gulshan Jha
+1408445,1,Canada,80445,61,57,6,2,107.01754385964912,True,bowled,,Gulshan Jha
+1408445,1,Canada,200132,9,18,0,0,50.0,True,bowled,,Sandeep Lamichhane
+1408445,1,Canada,200136,0,7,0,0,0.0,True,lbw,,Sandeep Lamichhane
+1408445,1,Canada,200133,6,10,1,0,60.0,False,,,
+1408445,1,Canada,58923,0,1,0,0,0.0,True,lbw,,Sandeep Lamichhane
+1408445,2,Nepal,79287,91,102,5,4,89.2156862745098,True,caught,,Sukhjinder Singh
+1408445,2,Nepal,94925,12,27,2,0,44.44444444444444,True,lbw,,Sheel Patel
+1408445,2,Nepal,89167,3,6,0,0,50.0,True,caught,,Shivam Sharma
+1408445,2,Nepal,95873,43,53,3,1,81.13207547169812,True,caught,,Kaleem Sana
+1408445,2,Nepal,79281,11,29,0,0,37.93103448275862,False,,,
+1408445,2,Nepal,110886,1,8,0,0,12.5,True,caught,,Sheel Patel
+1408445,2,Nepal,108705,22,16,1,2,137.5,False,,,
+1408446,1,Jersey,106007,10,23,1,0,43.47826086956522,True,lbw,,BM Scholtz
+1408446,1,Jersey,99285,27,16,3,2,168.75,True,caught,,BM Scholtz
+1408446,1,Jersey,106009,0,1,0,0,0.0,True,caught,,JJ Smit
+1408446,1,Jersey,95161,6,15,1,0,40.0,True,caught,,MG Erasmus
+1408446,1,Jersey,99288,2,20,0,0,10.0,True,caught,,BM Scholtz
+1408446,1,Jersey,110208,55,70,3,3,78.57142857142857,True,bowled,,JT Brassell
+1408446,1,Jersey,66026,47,53,6,1,88.67924528301887,True,caught,,JT Brassell
+1408446,1,Jersey,99277,4,14,0,0,28.571428571428573,True,lbw,,WP Myburgh
+1408446,1,Jersey,200572,2,13,0,0,15.384615384615385,True,caught,,M Heingo
+1408446,1,Jersey,71963,2,14,0,0,14.285714285714286,False,,,
+1408446,1,Jersey,200546,3,12,0,0,25.0,True,caught,,WP Myburgh
+1408446,2,Namibia,80905,23,25,3,1,92.0,True,caught,,JAD Lawrenson
+1408446,2,Namibia,200095,94,69,8,5,136.231884057971,True,caught,,J Sumerauer
+1408446,2,Namibia,63683,10,10,2,0,100.0,True,caught,,JAD Lawrenson
+1408446,2,Namibia,200116,19,30,2,0,63.333333333333336,False,,,
+1408446,2,Namibia,70085,4,16,0,0,25.0,True,bowled,,J Sumerauer
+1408446,2,Namibia,200115,8,15,1,0,53.333333333333336,False,,,
+1408447,1,Uganda,200534,13,37,1,0,35.13513513513514,True,caught,,Ali Hasan
+1408447,1,Uganda,200529,21,19,3,1,110.52631578947368,True,lbw,,Grant Stewart
+1408447,1,Uganda,200707,22,25,2,1,88.0,True,caught,,Rakibul Hasan
+1408447,1,Uganda,104950,4,7,0,0,57.142857142857146,True,bowled,,Rakibul Hasan
+1408447,1,Uganda,200533,53,71,3,2,74.64788732394366,True,bowled,,G Stewart
+1408447,1,Uganda,101619,82,99,5,3,82.82828282828282,True,caught,,Ali Hasan
+1408447,1,Uganda,75965,46,37,0,5,124.32432432432432,False,,,
+1408447,1,Uganda,86017,1,2,0,0,50.0,True,caught,,HJ Manenti
+1408447,1,Uganda,200526,6,2,0,1,300.0,True,caught,,HJ Manenti
+1408447,1,Uganda,110343,1,1,0,0,100.0,False,,,
+1408447,2,Italy,112541,7,21,1,0,33.333333333333336,True,caught,,J Miyaji
+1408447,2,Italy,51232,13,20,1,0,65.0,True,bowled,,J Miyaji
+1408447,2,Italy,47730,12,11,2,0,109.0909090909091,True,run out,,
+1408447,2,Italy,112543,106,111,6,4,95.49549549549549,True,bowled,,AR Ramjani
+1408447,2,Italy,200522,59,79,3,1,74.68354430379746,True,caught,,SL Verma
+1408447,2,Italy,106168,43,39,2,2,110.25641025641026,True,lbw,,Alpesh Ramjani
+1408447,2,Italy,200708,15,7,0,2,214.28571428571428,False,,,
+1408447,2,Italy,72423,0,1,0,0,0.0,False,,,
+1408448,1,United Arab Emirates,104989,16,42,1,0,38.095238095238095,True,caught,,Aqif Farooq
+1408448,1,United Arab Emirates,200101,22,51,4,0,43.13725490196079,True,caught,,Aqif Farooq
+1408448,1,United Arab Emirates,200106,52,81,2,1,64.19753086419753,True,caught,,Aqif Farooq
+1408448,1,United Arab Emirates,200105,30,44,2,0,68.18181818181819,True,caught,,Mohamed Shafeeq
+1408448,1,United Arab Emirates,200123,0,2,0,0,0.0,True,caught,,Mohamed Shafeeq
+1408448,1,United Arab Emirates,200108,36,50,1,0,72.0,True,run out,,
+1408448,1,United Arab Emirates,107318,11,7,0,1,157.14285714285714,True,caught,,Meet Bhavsar
+1408448,1,United Arab Emirates,108302,10,6,2,0,166.66666666666666,True,caught,,Mohamed Shafeeq
+1408448,1,United Arab Emirates,200096,7,7,1,0,100.0,True,caught,,Yasin Patel
+1408448,1,United Arab Emirates,106639,1,5,0,0,20.0,False,,,
+1408448,1,United Arab Emirates,200209,2,3,0,0,66.66666666666667,True,bowled,,Yasin Patel
+1408448,2,Kuwait,61175,17,30,2,0,56.666666666666664,True,caught,,Ali Naseer
+1408448,2,Kuwait,114904,126,101,20,4,124.75247524752476,True,caught,,Junaid Siddique
+1408448,2,Kuwait,62225,5,20,0,0,25.0,True,caught,,Aayan Afzal Khan
+1408448,2,Kuwait,104173,37,25,2,2,148.0,False,,,
+1408448,2,Kuwait,79361,7,5,0,1,140.0,False,,,
+1408449,1,India,48405,179,122,16,11,146.72131147540983,True,caught,,Dushmantha Chameera
+1408449,1,India,95316,52,50,6,1,104.0,True,caught,,Dunith Wellalage
+1408449,1,India,49752,11,12,1,0,91.66666666666667,True,caught,,Dilshan Madushanka
+1408449,1,India,75325,64,46,8,2,139.1304347826087,True,caught,,Dilshan Madushanka
+1408449,1,India,60530,34,27,2,1,125.92592592592592,True,bowled,,Asitha Fernando
+1408449,1,India,75311,12,9,2,0,133.33333333333334,True,caught,,Asitha Fernando
+1408449,1,India,200595,29,24,0,1,120.83333333333333,True,caught,,Dasun Shanaka
+1408449,1,India,49247,6,6,0,0,100.0,False,,,
+1408449,1,India,200060,0,3,0,0,0.0,True,bowled,,Dasun Shanaka
+1408449,1,India,87477,0,1,0,0,0.0,False,,,
+1408449,2,Sri Lanka,93033,43,36,4,3,119.44444444444444,True,caught,,Gurnoor Brar
+1408449,2,Sri Lanka,78231,23,22,3,1,104.54545454545455,True,caught,,Mohammed Siraj
+1408449,2,Sri Lanka,70888,10,15,1,0,66.66666666666667,True,lbw,,Gurnoor Brar
+1408449,2,Sri Lanka,200018,8,7,1,0,114.28571428571429,True,caught,,Nitish Kumar Reddy
+1408449,2,Sri Lanka,72825,29,23,3,1,126.08695652173913,True,caught,,Jasprit Bumrah
+1408449,2,Sri Lanka,61690,20,28,1,1,71.42857142857143,True,caught,,Ravindra Jadeja
+1408449,2,Sri Lanka,78239,58,39,8,2,148.71794871794873,True,caught,,Mohammed Siraj
+1408449,2,Sri Lanka,102835,94,65,9,7,144.6153846153846,True,caught,,Jasprit Bumrah
+1408449,2,Sri Lanka,67342,0,1,0,0,0.0,True,hit wicket,,Mohammed Siraj
+1408449,2,Sri Lanka,78275,0,3,0,0,0.0,True,caught,,Nitish Kumar Reddy
+1408449,2,Sri Lanka,79067,0,0,0,0,0,False,,,
