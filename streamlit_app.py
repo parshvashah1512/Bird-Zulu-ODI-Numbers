@@ -664,12 +664,13 @@ for player_id, name in name_by_id.items():
         label = f"{label} ({teams})" if teams else f"{label} (ID {player_id})"
     player_labels[player_id] = label
 player_ids = sorted(player_labels, key=lambda player_id: player_labels[player_id].casefold())
-selected_player_id = st.selectbox(
-    "Player",
-    [None, *player_ids],
-    format_func=lambda player_id: "All players" if player_id is None else player_labels[player_id],
-    help="Show everyone or select one player.",
-    key="player_scope_v2",
+selected_player_ids = st.multiselect(
+    "Player(s)",
+    player_ids,
+    format_func=lambda player_id: player_labels[player_id],
+    placeholder="All players",
+    help="Leave empty to show everyone, or select one or more players.",
+    key="player_scope_v3",
 )
 
 view = st.selectbox("View", ["Overall", "By Year"], index=0, key="view_v2")
@@ -747,8 +748,8 @@ if mode == "Batting":
     if target_stats is None:
         st.warning("No batting data is available for the selected adjustment baseline.")
         st.stop()
-    if selected_player_id is not None:
-        table = table.loc[table["player_id"].eq(selected_player_id)].copy()
+    if selected_player_ids:
+        table = table.loc[table["player_id"].isin(selected_player_ids)].copy()
     st.subheader("Batting Leaderboard")
     st.caption(
         "Player-year rows are ranked by runs scored, highest first." if by_year
@@ -803,8 +804,8 @@ else:
     if target_stats is None:
         st.warning("No bowling data is available for the selected adjustment baseline.")
         st.stop()
-    if selected_player_id is not None:
-        table = table.loc[table["player_id"].eq(selected_player_id)].copy()
+    if selected_player_ids:
+        table = table.loc[table["player_id"].isin(selected_player_ids)].copy()
     st.subheader("Bowling Leaderboard")
     st.caption(
         "Player-year rows are ranked by wickets taken, highest first." if by_year
