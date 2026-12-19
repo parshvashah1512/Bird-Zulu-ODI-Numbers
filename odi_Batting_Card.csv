@@ -99889,3 +99889,88 @@ Match ID,innings,team,batsman,runs,balls,fours,sixes,strikeRate,isOut,wicketType
 1408449,2,Sri Lanka,67342,0,1,0,0,0.0,True,hit wicket,,Mohammed Siraj
 1408449,2,Sri Lanka,78275,0,3,0,0,0.0,True,caught,,Nitish Kumar Reddy
 1408449,2,Sri Lanka,79067,0,0,0,0,0,False,,,
+1408450,1,Kuwait,200551,15,22,1,1,68.18181818181819,True,caught,,JT Smuts
+1408450,1,Kuwait,200552,8,12,1,0,66.66666666666667,True,caught,,Ali Hasan
+1408450,1,Kuwait,200562,45,59,5,2,76.27118644067797,True,caught,,Rakibul Hasan
+1408450,1,Kuwait,104173,0,1,0,0,0.0,True,bowled,,Ali Hasan
+1408450,1,Kuwait,200550,6,23,0,0,26.08695652173913,True,bowled,,CJPF Kalugamage
+1408450,1,Kuwait,115970,44,67,5,0,65.67164179104478,True,caught,,JT Smuts
+1408450,1,Kuwait,105796,51,71,3,1,71.83098591549296,True,bowled,,Jaspreet Singh
+1408450,1,Kuwait,79361,6,13,0,0,46.15384615384615,True,run out,,
+1408450,1,Kuwait,112933,34,25,3,1,136.0,False,,,
+1408450,1,Kuwait,200549,11,7,0,1,157.14285714285714,False,,,
+1408450,2,Italy,200523,6,20,0,0,30.0,True,stumped,,Yasin Patel
+1408450,2,Italy,200517,4,9,0,0,44.44444444444444,True,caught,,Mohamed Shafeeq
+1408450,2,Italy,200521,4,10,1,0,40.0,True,caught,,Yasin Patel
+1408450,2,Italy,200518,8,13,0,0,61.53846153846154,True,bowled,,Yasin Patel
+1408450,2,Italy,200522,11,22,0,0,50.0,True,bowled,,Ansal Nazar
+1408450,2,Italy,200560,63,82,2,2,76.82926829268293,True,caught,,MNM Aslam
+1408450,2,Italy,200556,11,21,0,0,52.38095238095238,True,run out,,
+1408450,2,Italy,72423,42,55,4,0,76.36363636363636,True,run out,,
+1408450,2,Italy,200519,14,13,1,1,107.6923076923077,True,caught,,MNM Aslam
+1408450,2,Italy,103313,2,9,0,0,22.22222222222222,True,caught,,MNM Aslam
+1408450,2,Italy,112544,2,5,0,0,40.0,False,,,
+1408451,1,Jersey,200537,21,38,2,0,55.26315789473684,True,caught,,Sukhjinder Singh
+1408451,1,Jersey,200536,58,80,5,3,72.5,True,caught,,H Thaker
+1408451,1,Jersey,200538,52,80,6,0,65.0,True,caught,,Sheel Patel
+1408451,1,Jersey,200539,52,45,2,4,115.55555555555556,True,caught,,H Thaker
+1408451,1,Jersey,200541,56,33,1,4,169.6969696969697,True,caught,,Zahid Shirzad
+1408451,1,Jersey,200540,11,12,1,0,91.66666666666667,True,caught,,Kaleem Sana
+1408451,1,Jersey,200543,12,7,2,0,171.42857142857142,True,caught,,Kaleem Sana
+1408451,1,Jersey,200572,2,4,0,0,50.0,False,,,
+1408451,1,Jersey,200545,2,1,0,0,200.0,False,,,
+1408451,2,Canada,200143,1,4,0,0,25.0,True,bowled,,H Carlyon
+1408451,2,Canada,200547,49,73,4,1,67.12328767123287,True,lbw,,B Ward
+1408451,2,Canada,200459,10,18,1,0,55.55555555555556,True,caught,,H Carlyon
+1408451,2,Canada,200135,22,34,3,0,64.70588235294117,True,lbw,,B Ward
+1408451,2,Canada,200265,48,39,6,1,123.07692307692308,True,caught,,JAD Lawrenson
+1408451,2,Canada,60163,22,20,4,0,110.0,True,caught,,ZM Tribe
+1408451,2,Canada,200713,25,30,2,1,83.33333333333333,True,caught,,CW Perchard
+1408451,2,Canada,58923,18,20,2,1,90.0,True,caught,,SA van Breda
+1408451,2,Canada,200132,10,15,0,0,66.66666666666667,False,,,
+1408451,2,Canada,200133,1,5,0,0,20.0,True,bowled,,B Ward
+1408451,2,Canada,200149,18,8,1,2,225.0,True,caught,,B Ward
+1408452,1,Nepal,200255,24,33,5,0,72.72727272727273,True,caught,,JT Brassell
+1408452,1,Nepal,94925,3,27,0,0,11.11111111111111,True,caught,,JT Brassell
+1408452,1,Nepal,200169,57,87,4,0,65.51724137931035,True,caught,,JT Brassell
+1408452,1,Nepal,200151,16,43,0,0,37.2093023255814,True,caught,,BM Scholtz
+1408452,1,Nepal,200152,20,15,1,1,133.33333333333334,True,caught,,MG Erasmus
+1408452,1,Nepal,110886,51,57,3,1,89.47368421052632,True,run out,,
+1408452,1,Nepal,200603,27,23,0,2,117.3913043478261,True,caught,,MG Erasmus
+1408452,1,Nepal,108705,31,15,0,4,206.66666666666666,False,,,
+1408452,1,Nepal,79527,0,0,0,0,0,True,run out,,
+1408452,2,Namibia,200185,4,24,0,0,16.666666666666668,True,caught,,Rashid Khan
+1408452,2,Namibia,200095,11,17,2,0,64.70588235294117,True,run out,,
+1408452,2,Namibia,200097,36,46,4,0,78.26086956521739,True,caught,,Gulsan Jha
+1408452,2,Namibia,200116,13,21,2,0,61.904761904761905,True,bowled,,Gulsan Jha
+1408452,2,Namibia,200115,44,74,3,0,59.45945945945946,True,caught,,LN Rajbanshi
+1408452,2,Namibia,200118,42,57,4,0,73.6842105263158,True,lbw,,LN Rajbanshi
+1408452,2,Namibia,67403,34,26,1,2,130.76923076923077,True,caught,,LN Rajbanshi
+1408452,2,Namibia,200430,12,10,0,1,120.0,True,caught,,LN Rajbanshi
+1408452,2,Namibia,200531,14,22,0,0,63.63636363636363,False,,,
+1408452,2,Namibia,200120,0,1,0,0,0.0,True,caught,,DS Airee
+1408452,2,Namibia,200121,1,2,0,0,50.0,True,stumped,,DS Airee
+1408453,1,Uganda,200534,0,2,0,0,0.0,True,caught,,Khuzaima Tanveer
+1408453,1,Uganda,200529,12,26,2,0,46.15384615384615,True,lbw,,Muhammad Rohid
+1408453,1,Uganda,200707,4,8,0,0,50.0,True,caught,,Khuzaima Tanveer
+1408453,1,Uganda,200530,0,3,0,0,0.0,True,caught,,Khuzaima Tanveer
+1408453,1,Uganda,200533,4,11,1,0,36.36363636363637,True,bowled,,Muhammad Rohid
+1408453,1,Uganda,200553,1,11,0,0,9.090909090909092,True,caught,,Khuzaima Tanveer
+1408453,1,Uganda,101619,30,43,0,2,69.76744186046511,True,caught,,Muhammad Rohid
+1408453,1,Uganda,200527,29,31,5,0,93.54838709677419,True,caught,,Ali Naseer
+1408453,1,Uganda,200528,0,2,0,0,0.0,True,caught,,Ali Naseer
+1408453,1,Uganda,200526,13,24,2,0,54.166666666666664,True,bowled,,Awais Ali Shah
+1408453,1,Uganda,200561,0,8,0,0,0.0,False,,,
+1408453,2,United Arab Emirates,200099,75,48,10,4,156.25,False,,,
+1408453,2,United Arab Emirates,200101,9,14,2,0,64.28571428571429,True,caught,,Riazat Ali Shah
+1408453,2,United Arab Emirates,200293,10,19,1,0,52.63157894736842,False,,,
+1408454,1,Sri Lanka,93033,63,72,8,0,87.5,True,caught,,Jasprit Bumrah
+1408454,1,Sri Lanka,78233,20,22,0,1,90.9090909090909,True,caught,,Ravindra Jadeja
+1408454,1,Sri Lanka,70888,108,113,8,2,95.57522123893806,True,caught,,Nitish Kumar Reddy
+1408454,1,Sri Lanka,200018,0,3,0,0,0.0,True,caught,,Jasprit Bumrah
+1408454,1,Sri Lanka,72825,14,23,0,1,60.869565217391305,True,bowled,,Washington Sundar
+1408454,1,Sri Lanka,61690,79,61,5,4,129.50819672131146,False,,,
+1408454,1,Sri Lanka,78239,12,7,2,0,171.42857142857142,False,,,
+1408454,2,India,48405,25,16,5,0,156.25,True,caught,,Asitha Fernando
+1408454,2,India,95316,172,157,22,3,109.55414012738854,False,,,
+1408454,2,India,49752,107,111,9,0,96.3963963963964,False,,,
